@@ -143,6 +143,8 @@ md("""## Scope and limitations
 * Fuzzers do not improve with any fix, and a report does not help reliably: +4 points on average over nine runs, mostly against port scanning.
 * The fixes mainly help naming, privacy noise and malicious members. In the last round average detection was the same before and after them (81%).
 * Reported flows are repeated in training, so the privacy guarantee per record is weaker for those flows.
+* The calibration check (experiment 6) is not exact. It also rejected clean data in 5 of 9 cases, which for denial of service raised false alarms from 1.4% to 2.5%. In 4 of the 9 cases there was almost no detection to protect. For port scanning it missed poison below 2%.
+* Training uses exact label counts for the class weights. The privacy accounting does not include them.
 * 3 runs per experiment, 5 for experiment 4, 3 + 3 + 3 for experiment 8. No raw-versus-cleaned comparison. Optional extensions not implemented.""")
 
 nb = nbf.v4.new_notebook(); nb.cells = cells

@@ -77,7 +77,8 @@ def tamper():
     shares = sorted(t.poison_share.unique())
     cal = {h: {k: dict(det=[pc(m.detection[h, d, s]) for s in shares], fa=[round(100 * m.false_alarm[h, d, s], 2) for s in shares])
                for k, d in (("off", "no defence"), ("on", "checked window"))} for h in ("dos", "password", "scan")}
-    return dict(shares=[round(100 * s, 1) for s in shares], cal=cal, sig=csv("signature_tests.csv").to_dict("records"))
+    clean = t[(t.defence == "checked window") & (t.poison_share == 0)].window_rejected                  # clean data that the check rejects
+    return dict(shares=[round(100 * s, 1) for s in shares], cal=cal, clean=[int(clean.sum()), len(clean)], sig=csv("signature_tests.csv").to_dict("records"))
 
 
 def results():

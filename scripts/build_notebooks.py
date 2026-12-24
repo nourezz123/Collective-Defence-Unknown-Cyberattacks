@@ -2,6 +2,7 @@
 Each notebook runs the jobs it needs if their shards are missing, collects the shards, draws the figures and judges the
 experiment against the success level written in the proposal."""
 import nbformat as nbf
+import sys
 from pathlib import Path
 
 SETUP = '''import sys, pathlib, warnings
@@ -359,6 +360,9 @@ print('files for the dashboard:', sorted(p.name for p in C.RES.glob('*.csv') if 
 
 def build(out="notebooks"):
     Path(out).mkdir(exist_ok=True)
+    if any(p for p in Path(out).glob("0[1-5]_*.ipynb")) and "--force" not in sys.argv:
+        sys.exit("notebooks 01-05 already exist and are newer than the texts in this script: they were edited and run by hand afterwards.\n"
+                 "Nothing was written. Use --force only if you want to throw those versions away.")
     for old in [p for p in Path(out).glob("*.ipynb") if not p.name.startswith("06_")]:
         old.unlink()
     for name, cells in NB.items():
