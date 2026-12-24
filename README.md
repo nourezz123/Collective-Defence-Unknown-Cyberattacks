@@ -94,8 +94,8 @@ number changes the rounding, and that moved some detection rates by up to 50 poi
 Secure aggregation, evasion attacks on flow features, a language-model report for analysts, and the comparison of raw against
 cleaned data. Protection across two different networks was tested and not found.
 
-The current proposal is [version 3](AID_413_Project_Proposal_Revised_v3.pdf). It replaces version 2, which is still in the Git history, and
-`Proposal_addendum.md`, which is kept as a record only.
+The current proposal is [version 3](AID_413_Project_Proposal_Revised_v3.pdf). It replaces version 2 and its addendum, which are
+still in the Git history.
 
 ## Team
 
