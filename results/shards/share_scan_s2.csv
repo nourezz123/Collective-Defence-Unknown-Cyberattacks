@@ -1,0 +1,16 @@
+hidden,seed,org,is_victim,arm,phase,detection,false_alarm,known_f1
+scan,2,A,True,alone,control,0.99905,0.012066666666666667,0.84997500249975
+scan,2,B,False,alone,control,0.3311,0.0149,0.9252647368124038
+scan,2,C,False,alone,control,0.99975,0.010733333333333333,0.9083566048510967
+scan,2,A,True,same network,control,0.9996,0.013,0.9981102015180894
+scan,2,B,False,same network,control,0.0061,0.0174,0.7458930335902828
+scan,2,C,False,same network,control,0.99985,0.018466666666666666,0.4867615955547965
+scan,2,A,True,same network,after,0.9996,0.0125,0.9979093143969908
+scan,2,B,False,same network,after,0.00665,0.017466666666666665,0.7804383562676295
+scan,2,C,False,same network,after,0.99985,0.0192,0.5971137582314378
+scan,2,A,True,all six,control,0.9978,0.009633333333333334,0.48643304679544974
+scan,2,B,False,all six,control,0.0015,0.0096,0.8147259183323085
+scan,2,C,False,all six,control,0.9992,0.008533333333333334,0.4660781554204873
+scan,2,A,True,all six,after,0.99785,0.0103,0.4822820119128052
+scan,2,B,False,all six,after,0.0009,0.0092,0.734083993532038
+scan,2,C,False,all six,after,0.9992,0.0096,0.4437858646636415
