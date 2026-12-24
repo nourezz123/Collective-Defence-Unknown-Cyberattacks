@@ -160,6 +160,40 @@ def judge_exp8(res, leak, known):
                 attacks=pd.DataFrame(txt, columns=["attack", "without the check", "with the check", "honest group"]).set_index("attack"), false_alarm=100 * fixed.false_alarm.mean(), complete=res.groupby(["hidden", "seed"]).ngroups == 18 and len(known) == 18)
 
 
+def collect_round4():
+    """The final system, runs 30-32 (DECISIONS item 38)."""
+    res, cal, spy = collect("r4_*_s3[012].csv"), collect("r4_*_s3[012]_cal.csv"), collect("r4_*_s3[012]_spy.csv")
+    return (res, cal, spy) if len(res) else None
+
+
+def judge_round4(res, cal, spy, half=""):
+    """The nine targets of DECISIONS item 38. half="" reads the verdict half of the test flows, half="_dev" the half that chose the design."""
+    D, F, A = "detection" + half, "known_f1" + half, "false_alarm" + half; res = res.assign(dropped=res.dropped.fillna(""))
+    def pick(arm, attack="none", noise="none"):
+        return res[(res.arm == arm) & (res.attack == attack) & (res.noise == noise)].set_index(["hidden", "seed", "org"])
+    cell = lambda x, c=D: x.groupby(["hidden", "seed"])[c].mean(); runs = lambda x, c=D: cell(x, c).groupby("seed").mean()
+    alone, same, no, sh = pick("alone"), pick("alone, same detector"), pick("shared, no report"), pick("shared"); rows = []
+    add = lambda what, target, got, ok: rows.append({"target": what, "level": target, "measured": got, "result": _verdict(bool(ok))})
+    gain = 100 * (cell(sh) - cell(alone)); fam, low = gain.groupby("hidden").mean(), gain.groupby("hidden").min(); strict = (100 * (cell(sh) - cell(same))).groupby("hidden").mean()
+    add("1. All six families gain from sharing", "each family +5 points on average over training alone, above zero in every run", "; ".join(f"{h} {fam[h]:+.0f} (worst run {low[h]:+.0f})" for h in fam.index), (fam >= 5).all() and (low > 0).all())
+    add("1b. Also against training alone with the same detector", "each family above zero on average", "; ".join(f"{h} {v:+.0f}" for h, v in strict.items()), (strict > 0).all())
+    g = 100 * (runs(sh) - runs(alone)); add("2. Members gain immunity", "+20 points on average over training alone, above zero in every run", f"{100 * runs(alone).mean():.0f}% alone, {100 * runs(sh).mean():.0f}% shared, {g.mean():+.1f} points; runs " + ", ".join(f"{v:+.1f}" for v in g), g.mean() >= 20 and g.min() > 0)
+    r = 100 * (runs(sh) - runs(no)); add("3. A report helps against more attacks", "+5 points on average, above zero in every run", f"{r.mean():+.1f} points; runs " + ", ".join(f"{v:+.1f}" for v in r) + "; " + ", ".join(f"{h} {v:+.0f}" for h, v in (100 * (cell(sh) - cell(no))).groupby("hidden").mean().items()), r.mean() >= 5 and r.min() > 0)
+    f0, f1 = runs(same, F).mean(), runs(sh, F).mean(); add("4. Known attacks keep their names", "macro-F1 within 0.02 of training alone", f"{f1:.3f} shared, {f0:.3f} alone", f1 >= f0 - .02)
+    share, txt, wrong = [], [], 0
+    for a in ("reverse", "scale", "flip"):
+        on = pick("shared, tests on", a); share.append(runs(on).mean() / runs(sh.loc[on.index]).mean()); txt.append(f"{a} {100 * runs(on).mean():.0f}%"); wrong += sum(bool(set(re.findall(r"([A-F]):", d)) - {b}) for d, b in zip(on.dropped, on.bad))
+    clean = pick("shared, tests on"); wrong += int((clean.dropped != "").sum()); add("5. One malicious member", "at least 80% of the honest group's detection for each attack, no honest member left out", "; ".join(txt) + f" (honest group {100 * runs(sh.loc[on.index]).mean():.0f}%); honest members left out: {wrong}", min(share) >= .8 and wrong == 0)
+    n = pick("shared", noise="on"); cost = 100 * (runs(sh).mean() - runs(n).mean()); w, c = int((spy.spy < spy.guess).sum()), int((spy.control < spy.guess).sum())
+    add("6. Privacy noise", "costs at most 5 points; the spy wins no more often than the same attack on an unrelated update (one-sided 5% test)", f"{100 * runs(n).mean():.0f}% with noise, {100 * runs(sh).mean():.0f}% without; spy {w} wins, control {c} wins, of {len(spy):,}", cost <= 5 and w - c <= 1.645 * np.sqrt(max(w + c, 1)))
+    ev = pick("everything on", "reverse", "on"); z = 100 * (runs(ev) - runs(alone.loc[ev.index])); add("7. Every defence on together", "10 points or more above training alone", f"{100 * runs(ev).mean():.0f}%, alone {100 * runs(alone.loc[ev.index]).mean():.0f}%; runs " + ", ".join(f"{v:+.1f}" for v in z), z.mean() >= 10)
+    k = ["hidden", "seed", "org"]; base = cal[(cal.poison == 0) & (cal.defence == "no defence")].set_index(k)[D]; q = cal.set_index(k); q = q.assign(clean=base.reindex(q.index)).reset_index(); on = q[q.defence == "check"]; kept = lambda p: on[on.poison == p][D] >= .8 * on[on.poison == p].clean
+    ref = on[on.poison == 0].refused; top = kept(.05); add("8. Calibration check", "clean data refused in at most 10% of cases; with 5% poison, at least 80% of the clean detection in 90% of cases", f"clean data refused in {int(ref.sum())} of {len(ref)}; kept at 5% poison in {int(top.sum())} of {len(top)}; smaller doses: " + ", ".join(f"{100 * p:g}% {int(kept(p).sum())}" for p in (.005, .01, .02)), ref.mean() <= .1 and top.mean() >= .9)
+    fa = 100 * sh[A].mean(); add("9. False alarms", "at most 1.5% on average", f"{fa:.2f}% shared, {100 * alone[A].mean():.2f}% alone, worst member {100 * sh[A].max():.1f}%", fa <= 1.5)
+    fams = pd.DataFrame({"alone": cell(alone), "alone, same detector": cell(same), "shared, no report": cell(no), "shared": cell(sh), "with noise": cell(n), "everything on": cell(ev)}).groupby("hidden").mean() * 100
+    return dict(table=pd.DataFrame(rows), families=fams, gain=gain.unstack(), calibration=q, complete=res.groupby(["hidden", "seed"]).ngroups == 18)
+
+
 def judge_final(res, known):
     """Experiments 1 and 3 on the final system (DECISIONS item 35), runs 11, 12 and 13."""
     g = 100 * (known.groupby("org").xgboost.mean() - known.groupby("org").ours.mean()); fa = known.groupby("org").false_alarm.mean()

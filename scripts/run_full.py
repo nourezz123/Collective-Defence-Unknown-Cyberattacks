@@ -34,6 +34,7 @@ def jobs(only=None):
             J.append(("risk", "password", 0))
     J += [("share", h, s) for s in range(5) for h in C.HIDDEN_CANDIDATES]          # experiment 4: always five seeds
     J += [("last1", None, s) for s in (11, 12, 13)] + [("last", h, s) for s in (11, 12, 13) for h in C.HIDDEN_CANDIDATES]      # experiment 8. Rounds 1 and 2 (runs 5-7 and 8-10, older settings) are kept in results/shards/fix*, fin*
+    J += [("r4", h, s) for s in (30, 31, 32) for h in C.HIDDEN_CANDIDATES]          # round 4 (src/evidence.py), the final system
     if only:
         J = [j for j in J if j[0] in only]
     return J
@@ -84,6 +85,10 @@ def run_job(j):
         elif k == "last1":
             from src import improve
             improve.known_job(get_orgs(), cols, s).to_csv(out(".csv"), index=False)
+        elif k == "r4":
+            from src.evidence import round4_job
+            res, cal, spy = round4_job(get_orgs(h), cols, hit, h, s)
+            res.to_csv(out(".csv"), index=False); cal.to_csv(out("_cal.csv"), index=False); spy.to_csv(out("_spy.csv"), index=False)
         elif k == "exp5":
             util, rec, ex = E.exp5_job(get_orgs(h), cols, hit, h, s)
             util.to_csv(out("_util.csv"), index=False); rec.to_csv(out("_rec.csv"), index=False)

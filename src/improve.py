@@ -143,7 +143,7 @@ class Guard:
         return [i for i in live if names[i] not in self.out]
 
 
-def train_group(orgs, d, seed, report=None, bad=None, mode="reverse", guard=False, dp=None, start=None, first=0, last=None):
+def train_group(orgs, d, seed, report=None, bad=None, mode="reverse", guard=False, dp=None, start=None, first=0, last=None, released=None):
     """Federated rounds first..last-1 for one group. report={org:(X,y)} joins the victim's data after the first ROUNDS_PRE rounds.
     bad/mode: a member whose update is reversed, scaled 20x, or trained with half its labels wrong. Every update is signed and checked."""
     total = C.ROUNDS_PRE + C.ROUNDS_POST; last = total if last is None else last
@@ -168,6 +168,8 @@ def train_group(orgs, d, seed, report=None, bad=None, mode="reverse", guard=Fals
         keep = G(g, D, names) if G else list(range(len(D)))
         v2p(g + aggregate(torch.stack([D[i] for i in keep]), torch.tensor([W[i] for i in keep])), m.parameters())
         tail.append(p2v(m.parameters()).detach().clone())
+    if released is not None:                                           # the shared model after each round (used by src/evidence.py)
+        released += tail
     if dp and dp.get("last", 1) > 1 and last == total:                 # uses only models that were already released, so it costs no privacy
         v2p(torch.stack(tail[-dp["last"]:]).mean(0), m.parameters())
     return m, (dict(G.out) if G else {})

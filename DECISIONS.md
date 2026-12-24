@@ -123,3 +123,28 @@
     - **Differential privacy (experiments 5, 7 and 8):** the class weights in the loss come from exact label counts, which the accountant does not cover.
     - **Port scanning fix (experiment 8):** the target is met on average (73% against 63% alone), but the last round rests on one run (gains +40, 0 and -8 points). Over the nine runs of the three rounds
       the gain is +14 points on average and above zero in 7 of 9. Only the report states this one.
+
+38. **Round 4: a detector that adds up evidence** (written 24 December 2026, 21:43, before runs 30, 31 and 32 existed). Item 35 closed the rounds because nothing was left to change. This round has a real change.
+    **Cause.** The round 3 detector gives every part its own share of the 1% alarm budget. Attacks close to the threshold pay for the split: over the nine runs of rounds 1 to 3, fuzzers gained 8 points from sharing before our
+    fixes and lost 2 after them, while scanning went the other way (-10 and +14). Code: `src/evidence.py`.
+    - **Detector:** the scores of the shared model (mean of its last three released versions) and of the member's own model become p-values on half of the calibration flows. The sum of -log p is compared with ONE threshold, set on the
+      other half. The reported attack counts twice, the other parts once. All 1% is spent once.
+    - **Calibration check:** new data is refused when more than 1.5 times the expected share of flows lies above the threshold of older flows that no model was trained on. The old check compared with training data.
+    - **Spy control:** the same attack is also run on an update that has nothing to do with the flow. Wins of the control are luck. (Under noise the spy won 2 of 4,212 tries in rounds 1 to 3, both on unusual flows where every guess is poor.)
+    **How it was chosen:** on trial runs 20, 21 and 22 (about 30 designs) and only on the even blocks of 100 test flows. The verdict uses **runs 30, 31 and 32 and the odd blocks only**. The odd blocks were part of the test flows of
+    earlier rounds, so they are new to this design but not to the project.
+    **Targets** (code: `report.judge_round4`):
+    | | Target on the new runs | Compared with earlier targets |
+    |---|---|---|
+    | 1 | **Each of the six families gains at least 5 points from sharing (with a report) over training alone, and gains in every run** | new, first priority |
+    | 1b | Each family also gains on average over training alone with the same detector | new, stricter baseline |
+    | 2 | +20 points on average over training alone, above zero in every run | as in item 35 |
+    | 3 | A report adds 5 points on average, above zero in every run | as in item 33 b |
+    | 4 | Macro-F1 on known attacks within 0.02 of training alone | as in item 33 d |
+    | 5 | One malicious member: at least 80% of the honest group for each of three attacks, no honest member left out | as in item 33 f |
+    | 6 | Noise costs at most 5 points; the spy wins no more often than the control | cost as in item 33 e; the spy part is changed after seeing results |
+    | 7 | Everything on: at least 10 points above training alone | as in item 33 g |
+    | 8 | Calibration check: refuses clean data in at most 10% of cases; keeps 80% of the clean detection at 5% poison in 90% of cases | new |
+    | 9 | False alarms at most 1.5% on average | as in item 32 |
+    **Not attempted:** the original target of experiment 3 (a report alone adds 20 points in every family). Four of the six families are detected above 80% inside one network before any report, so it cannot be reached.
+    What misses is reported as missed.
