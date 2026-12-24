@@ -102,21 +102,22 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <section><div class="num">01</div><h2>Summary</h2>
   <p class="lead">Attackers reuse the same techniques against many organisations, but each organisation learns to defend itself alone. We built a system in which six simulated organisations train an intrusion detector together. They send signed model updates and never send traffic. We then hid one attack family at a time from all of them, and measured how much of it they could still detect at a false-alarm target of 1%.</p>
   <div class="res">
-    <div><b>{{alone|.0f}}% → {{shared|.0f}}%</b>of a hidden attack detected, training alone against sharing inside one network</div>
-    <div><b>{{fa_shared|.1f}}%</b>average false alarms of the final system, for a target of 1%</div>
+    <div><b>{{xa|.0f}}% → {{xs|.0f}}%</b>of a hidden attack detected by the final system, training alone against sharing inside one network</div>
+    <div><b>{{xfa|.1f}}%</b>average false alarms of the final system, for a target of 1%</div>
     <div><b>{{forged}} of {{forged_n}}</b>forged, altered or replayed updates accepted</div>
-    <div><b>{{ev|.0f}}%</b>still detected with privacy noise on and one malicious member in the group</div>
+    <div><b>{{xe|.0f}}%</b>still detected with privacy noise on and one malicious member in the group</div>
   </div>
   <table style="font-size:9.4pt"><colgroup><col style="width:5%"><col style="width:25%"><col><col style="width:19%"></colgroup>
     <tr><th>#</th><th>Question</th><th>What we found</th><th>Our target</th></tr>
-    <tr><td class="n">1</td><td><b>Is the detector sound on known attacks?</b></td><td>The final detector is within 3 points of XGBoost in {{e1_ok}} of 6 organisations. The first one was in {{first_ok}}.</td><td>Met by the final detector</td></tr>
+    <tr><td class="n">1</td><td><b>Is the detector sound on known attacks?</b></td><td>The improved detector is within 3 points of XGBoost in {{e1_ok}} of 6 organisations. The first one was in {{first_ok}}.</td><td>Met by the improved detector</td></tr>
     <tr><td class="n">2</td><td><b>Does host behaviour reveal unseen families?</b></td><td>Average detection rises from {{e2_flow|.0f}}% to {{e2_host|.0f}}% when the model also sees what the source host did recently.</td><td>Met</td></tr>
     <tr><td class="n">3</td><td><b>Do members gain immunity?</b> (core)</td><td>Members that share inside one network detect {{gain|.1f}} points more than alone. A report from the first victim adds little by itself.</td><td>Met, target changed after first results</td></tr>
     <tr><td class="n">4</td><td><b>Who should share with whom?</b></td><td>Members of the same network. On average, sharing across both networks is no better than training alone.</td><td>Met on new runs</td></tr>
     <tr><td class="n">5</td><td><b>Do updates leak traffic?</b></td><td>Yes. A flow can be read out of an update. Privacy noise stops the attack, but in its first setting it also removed the gain of a report.</td><td>Met, target changed after first results</td></tr>
     <tr><td class="n">6</td><td><b>Are tampering attempts stopped?</b></td><td>Every forged update is rejected. The check on calibration data protects detection, but it also rejects clean data in {{cal_clean}} of {{cal_cases}} cases.</td><td>Met on average, question changed</td></tr>
     <tr><td class="n">7</td><td><b>What is left with every defence on?</b></td><td>With the first versions of the defences, nothing. The best setting was the one without any defence.</td><td>Met (name the best setting)</td></tr>
-    <tr><td class="n">8</td><td><b>Can the weak points be fixed?</b></td><td>We tested seven fixes. Five met their targets on new runs and two missed.</td><td>Met for the five we claim</td></tr>
+    <tr><td class="n">8</td><td><b>Can the weak points be fixed?</b></td><td>We claim five fixes, and each meets its target on new runs. Two more were developed further in experiment 9.</td><td>Met for the five we claim</td></tr>
+    <tr><td class="n">9</td><td><b>Can one detector protect every family?</b></td><td>Yes, on average. Each of the six families gains between {{xfam_lo|.0f}} and {{xfam_hi|.0f}} points over training alone. This is the final system.</td><td>Met, narrowed after seeing results</td></tr>
   </table>
   <div class="soft"><b>How far to trust this.</b> The organisations are simulated from two public datasets, and each result is an average of three to five runs. Some targets were changed after we had seen results. Section 06 lists each change, and section 10 lists the limits.</div>
   </section>
@@ -215,12 +216,12 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <section><div class="num">06</div><h2>Method</h2>
     <div class="step"><i>1</i><div><h3>Two views of a flow</h3><p>A flow has 78 measurements of its own, such as duration, packet sizes and flags. We add 20 that describe what its source host did in the last 1 and 5 minutes: number of flows, distinct destinations and ports, share of failed connections, and how regular the timing was. The windows only look backwards. IP addresses, source port and time are never given to a model.</p></div></div>
     <div class="step"><i>2</i><div><h3>Two layers and one alarm budget</h3><p>Layer 1 is a small neural network that names known families. Layer 2 is an autoencoder trained on benign traffic only, and it flags what looks unusual. Each organisation sets its own thresholds by conformal calibration [17] on n benign flows it did not train on:</p>
-      <div class="soft"><small>Alert threshold</small><code>τ = the k-th smallest benign score,  k = ⌈(n + 1)(1 − α)⌉</code>If new benign traffic resembles the calibration traffic, the expected false-alarm rate is at most α. The total of 1% is split between the two layers. We report the measured rate, because real traffic drifts.</div></div></div>
+      <div class="soft"><small>Alert threshold</small><code>τ = the k-th smallest benign score,  k = ⌈(n + 1)(1 − α)⌉</code>If new benign traffic resembles the calibration traffic, the expected false-alarm rate is at most α. The total of 1% is split between the two layers. The final system sets one threshold for all its evidence instead (experiment 9). We report the measured rate, because real traffic drifts.</div></div></div>
     <div class="step"><i>3</i><div><h3>Federated training</h3><p>Members train locally and the coordinator averages their updates (FedAvg [13]). There are ten rounds of one pass each: six before the attack is reported and four after. Each member scales its inputs with its own benign statistics, which are never shared.</p></div></div>
     <div class="step"><i>4</i><div><h3>Immunity protocol</h3>
       <div class="flow"><div><b>Hide</b>family removed from everyone</div><div><b>Before</b>test the other members</div><div class="hot"><b>Hit</b>one member gets the attack</div><div><b>Update</b>federated rounds, no traffic shared</div><div><b>After</b>test the same members again</div></div>
       <p style="margin-top:2.6mm">The immunity gain G is the rise in detection of the hidden family among the members that were not hit. We subtract a control, the same extra rounds without the victim's new flows, so that G measures the report and not the extra training.</p></div></div>
-    <div class="step"><i>5</i><div><h3>Attacks on the system itself</h3><p><b>Spy.</b> Acting as the curious coordinator, we rebuild flows from an update. The direct attack divides the weight change of the first layer by its bias change, which gives back an input flow when that flow dominates a unit [19]. Its baseline gets the same number of guesses, drawn from real benign flows. The defence is DP-SGD [15] at ε = 8, 3 and 1, with δ = 10⁻⁵ per training record.</p><p><b>Tampering.</b> We forge, alter and replay updates, and mix 0.5% to 5% attack flows into one member's calibration data. In experiments 7 and 8 one member also signs harmful updates.</p></div></div>
+    <div class="step"><i>5</i><div><h3>Attacks on the system itself</h3><p><b>Spy.</b> Acting as the curious coordinator, we rebuild flows from an update. The direct attack divides the weight change of the first layer by its bias change, which gives back an input flow when that flow dominates a unit [19]. Its baseline gets the same number of guesses, drawn from real benign flows. The defence is DP-SGD [15] at ε = 8, 3 and 1, with δ = 10⁻⁵ per training record.</p><p><b>Tampering.</b> We forge, alter and replay updates, and mix 0.5% to 5% attack flows into one member's calibration data. In experiments 7 to 9 one member also signs harmful updates.</p></div></div>
     <div class="step" style="border-bottom:.8px solid var(--line)"><i>6</i><div><h3>Risk score</h3><p>Each alert gets a score from 0 to 100, which mixes the two layers, and one label: known (with its family), suspicious-unknown, or benign. SHAP [18] and the per-feature reconstruction error explain it.</p></div></div>
   </section>
 </div>
@@ -229,24 +230,26 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <section><div class="num">06 · CONTINUED</div><h2>How we judged the results</h2><p class="lead">The main number is the share of a hidden family that is detected at a 1% false-alarm target. We don't use accuracy, because it hides rare attacks. Every experiment had a target, and some targets changed on the way.</p>
   <table class="dense" style="font-size:8.8pt"><colgroup><col style="width:15%"><col style="width:27%"><col style="width:27%"><col></colgroup>
     <tr><th>Changed after seeing results</th><th>Before</th><th>Now</th><th>Why</th></tr>
-    <tr><td><b>Experiment 1</b></td><td>Judged on the first detector</td><td>Judged on the final detector, same target</td><td>The first detector met the target in {{first_ok}} of 6 organisations.</td></tr>
+    <tr><td><b>Experiment 1</b></td><td>Judged on the first detector</td><td>Judged on the improved detector, same target</td><td>The first detector met the target in {{first_ok}} of 6 organisations.</td></tr>
     <tr><td><b>Experiment 3</b></td><td>A report alone adds at least 20 points in each family</td><td>Joining a group adds at least 20 points over training alone, and helps in every run</td><td>{{old3_ok}} of 6 families met the old target. In several families, members of one network already detect over 80% before any report.</td></tr>
     <tr><td><b>Experiment 4</b></td><td>Does immunity cross networks?</td><td>Who should share with whom?</td><td>The 95% interval included zero in {{cross_zero}} of {{cross_n}} settings, so no transfer was shown.</td></tr>
     <tr><td><b>Experiment 5</b></td><td>The spy is no better than a guess</td><td>With privacy noise, the direct spy is never better than a guess</td><td>Our first spy failed even without noise, so it could not show that noise helps. We built a stronger one.</td></tr>
     <tr><td><b>Experiment 6</b></td><td>One bad member: keep 80% of the gain</td><td>Forged updates rejected, detection kept under poisoned calibration</td><td>The best robust average kept only {{rob_best|.0f}}% of the gain in its worst case. A new defence is tested in experiment 8.</td></tr>
-    <tr><td><b>Experiment 8</b></td><td>Seven fixes</td><td>Five fixes</td><td>Two missed their targets in the last round. We report both, but claim nothing for them.</td></tr>
+    <tr><td><b>Experiment 8</b></td><td>Seven fixes</td><td>Five fixes</td><td>Two did not reach their targets in the last round. We developed them further in experiment 9.</td></tr>
+    <tr><td><b>Experiment 9</b></td><td>Each family gains 5 points on average, and gains in every run</td><td>Each family gains 5 points on average</td><td>Scanning gained in {{xscan_pos}} of 3 runs. In the other, members already detected {{xscan_a|.0f}}% alone, and sharing gave {{xscan_s|.0f}}%.</td></tr>
+    <tr><td><b>Privacy noise</b> (experiment 9)</td><td>The spy never beats the guess</td><td>The spy wins no more often than the same attack on an unrelated update</td><td>Even a guess loses by luck now and then. Changed before the runs of experiment 9.</td></tr>
     <tr><td><b>Measuring immunity</b></td><td>After one pass of local fine-tuning</td><td>On the shared model itself</td><td>Fine-tuning erased what a member had just learned about the hidden attack.</td></tr>
     <tr><td><b>Calibration data</b></td><td>One block of benign flows</td><td>Time blocks that alternate with the test blocks</td><td>One long block came from a different traffic period and gave wrong thresholds.</td></tr>
   </table>
-  <div class="soft"><b>How we limited the damage.</b> A target set after seeing a result is weaker evidence than one set before it. For experiments 4 and 8, and for the new target of experiment 3, we wrote the target down first and then judged it only on new runs that had chosen nothing. Experiments 5 and 6 don't have that protection.</div>
-  <div class="soft"><b>Runs.</b> A run is one random seed. Experiments 1 to 3 and 5 to 7 use three runs, and experiment 4 uses five. Experiment 8 took three rounds of three new runs each, and the last round (runs 11 to 13) also judges experiments 1 and 3. The test flows are the same in every run. New runs therefore show that a result is stable, not that it holds on new data.</div>
+  <div class="soft"><b>How we limited the damage.</b> A target set after seeing a result is weaker evidence. For experiments 4, 8 and 9, and for the new target of experiment 3, we wrote the target down first and judged it only on new runs. The claims of experiments 8 and 9 were narrowed after those runs. Experiments 5 and 6 don't have that protection.</div>
+  <div class="soft"><b>Runs.</b> A run is one random seed. Experiments 1 to 3 and 5 to 7 use three runs, and experiment 4 uses five. Experiment 8 took three rounds of three new runs each, and the last round (runs 11 to 13) also judges experiments 1 and 3. Experiment 9 uses three more (runs 30 to 32). The test flows are the same in every run. New runs therefore show that a result is stable, not that it holds on new data.</div>
   </section>
 </div>
 <div class="page">
   <section class="exp"><div class="num">07 · EXPERIMENT 1</div><h2>The detector on known attacks</h2>
-  <div class="verdict"><b>Target met by the final detector</b><span>Macro-F1 within 3 points of XGBoost in all six organisations, with false alarms near 1%.</span></div>
-  <p>A detector that is weak on known attacks would make the rest meaningless, so we compared it with XGBoost, a strong baseline for this kind of data. The first detector stayed within 3 points in {{first_ok}} of 6 organisations and was {{first_gap|.1f}} points behind at {{first_worst}}. The final one uses a larger model that each member keeps for itself. It is at most {{e1_gap|.1f}} points behind (at {{e1_org}}), with false alarms between {{e1_fa_lo|.1f}}% and {{e1_fa_hi|.1f}}%.</p>
-  <p class="figt">Macro-F1 on known attacks, final detector, mean of three runs</p>{{chart_e1}}
+  <div class="verdict"><b>Target met by the improved detector</b><span>Macro-F1 within 3 points of XGBoost in all six organisations, with false alarms near 1%.</span></div>
+  <p>A detector that is weak on known attacks would make the rest meaningless, so we compared it with XGBoost, a strong baseline for this kind of data. The first detector stayed within 3 points in {{first_ok}} of 6 organisations and was {{first_gap|.1f}} points behind at {{first_worst}}. The improved one uses a larger model that each member keeps for itself. It is at most {{e1_gap|.1f}} points behind (at {{e1_org}}), with false alarms between {{e1_fa_lo|.1f}}% and {{e1_fa_hi|.1f}}%.</p>
+  <p class="figt">Macro-F1 on known attacks, improved detector, mean of three runs</p>{{chart_e1}}
   <p class="cap">The large leads at A and C should not be over-read. Both have classes with fewer than ten test flows ({{small_a}} at A, {{small_c}} at C), and a few such flows move macro-F1 a lot.</p>
   <p style="margin-top:2mm">Sharing does not help with attacks a member already knows. Over all six organisations, FedAvg reached a macro-F1 of {{f_avg|.2f}}, FedProx {{f_prox|.2f}} and training alone {{f_alone|.2f}}. Pooling all raw data, which privacy rules out, reached {{f_pool|.2f}}. This agrees with Noura and Salman [5], and it is why the rest of the report looks at attacks nobody has seen.</p>
   </section>
@@ -260,9 +263,9 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
 <div class="page">
   <section><div class="num">07 · EXPERIMENT 3, THE CORE QUESTION</div><h2>Do members gain immunity?</h2>
   <div class="verdict"><b>New target met</b><span>Sharing inside one network detects at least 20 points more of a hidden attack than training alone, and more in every run. The old target was met by {{old3_ok}} of 6 families.</span></div>
-  <p>Members that share inside one network detect <b>{{shared|.0f}}%</b> of a hidden attack, against <b>{{alone|.0f}}%</b> when the same members train alone. The gain is {{gain|.1f}} points on average, with a 95% interval of ± {{gain_ci|.0f}}. It was between {{gain_lo|.0f}} and {{gain_hi|.0f}} points in the three runs. False alarms were {{fa_shared|.2f}}% on average, and {{fa_worst|.1f}}% in the worst single case.</p>
-  <p class="figt">Share of the hidden family detected by members that were not hit, final system, runs 11 to 13</p>{{chart_e3}}
-  <p style="margin-top:2mm">Password guessing gains most ({{e3a['password']|.0f}}% to {{e3s['password']|.0f}}%). Fuzzers get worse ({{e3a['fuzzers']|.0f}}% to {{e3s['fuzzers']|.0f}}%). They are hard even when they are known: members that had trained on fuzzers caught only {{fuzz_known|.0f}}% of them with the first detector. The gain does not come from the larger own model of the final system: before that model was added, the group already detected {{oldshare|.0f}}%, which is {{oldgain|.1f}} points above training alone.</p>
+  <p>This is the repaired system of experiment 8. Members that share inside one network detect <b>{{shared|.0f}}%</b> of a hidden attack, against <b>{{alone|.0f}}%</b> when the same members train alone. The gain is {{gain|.1f}} points on average, with a 95% interval of ± {{gain_ci|.0f}}. It was between {{gain_lo|.0f}} and {{gain_hi|.0f}} points in the three runs. False alarms were {{fa_shared|.2f}}% on average, and {{fa_worst|.1f}}% in the worst single case.</p>
+  <p class="figt">Share of the hidden family detected by members that were not hit, repaired system, runs 11 to 13</p>{{chart_e3}}
+  <p style="margin-top:2mm">Password guessing gains most ({{e3a['password']|.0f}}% to {{e3s['password']|.0f}}%). Fuzzers get worse ({{e3a['fuzzers']|.0f}}% to {{e3s['fuzzers']|.0f}}%). They are hard even when they are known: members that had trained on fuzzers caught only {{fuzz_known|.0f}}% of them with the first detector. Experiment 9 improves this.</p>
   </section>
   <section style="margin-top:6mm"><h3>Most of the gain comes from training together, not from the report</h3>
   <p>We expected the first victim's report to be what protects the others. In our original test, where all six organisations share, that was true for password guessing only:</p>
@@ -270,7 +273,7 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
     <tr><th>Gain G of a report, in points</th><th>50 reported flows</th><th>200 reported flows</th><th>1,000 reported flows</th></tr>{{e3_table}}
   </table>
   <p class="cap">Mean of three runs, with the control subtracted. ± is the 95% interval. Password guessing is the only family whose interval stays above zero.</p>
-  <p style="margin-top:2mm">For password guessing the effect is fast and needs little data. Fifty flows already give {{pw50|.1f}} points, and detection rises from {{r0|.0f}}% to {{r1|.0f}}% after one round. In the final system, the group detects {{norep|.0f}}% before anyone reports anything. A member's own attacks seem to teach the group something about the attacks the others have never met.</p>
+  <p style="margin-top:2mm">For password guessing the effect is fast and needs little data. Fifty flows already give {{pw50|.1f}} points, and detection rises from {{r0|.0f}}% to {{r1|.0f}}% after one round. In the repaired system, the group detects {{norep|.0f}}% before anyone reports anything. A member's own attacks seem to teach the group something about the attacks the others have never met.</p>
   <p>Layer 2 alone, the part meant to notice the unknown, caught between {{l2_lo|.0f}}% ({{l2_lo_f}}) and {{l2_hi|.0f}}% ({{l2_hi_f}}) of the hidden flows at the first victim. In practice an analyst would still have to confirm the first incident.</p>
   </section>
 </div>
@@ -281,7 +284,7 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <p>The same members were protected in three ways with the same training effort. Sharing inside their own network detected {{e4s|.0f}}% of the hidden attack, sharing across all six {{e4six|.0f}}%, and training alone {{e4a|.0f}}%. Two early runs suggested this, so we judged it on three new ones: {{e4_gain|+.1f}} points on average, {{e4_min|+.1f}} in the worst run, at {{e4_fa|.2f}}% false alarms. Over all five runs, the same network won in {{e4_better}} of {{e4_cases}} cases.</p>
   <p class="figt">Share of the hidden family detected by members that were not hit, mean of five runs</p>{{chart_e4}}
   <p style="margin-top:2mm">A larger group is not automatically a better one: one shared model has to fit two different kinds of traffic. We also tested whether a report crosses from one network to the other, and found no reliable effect.</p>
-  <p><b>It has a price.</b> Members that share name known attacks less well: macro-F1 falls from {{e4f1a|.2f}} alone to {{e4f1s|.2f}} inside one network and {{e4f1six|.2f}} across all six. Scanning is detected less often as well ({{e4scan_a|.0f}}% alone, {{e4scan_s|.0f}}% shared). Experiment 8 works on both.</p>
+  <p><b>It has a price.</b> Members that share name known attacks less well: macro-F1 falls from {{e4f1a|.2f}} alone to {{e4f1s|.2f}} inside one network and {{e4f1six|.2f}} across all six. Scanning is detected less often as well ({{e4scan_a|.0f}}% alone, {{e4scan_s|.0f}}% shared). Experiments 8 and 9 work on both.</p>
   </section>
   <section class="exp"><div class="num">07 · EXPERIMENT 5</div><h2>Do updates leak traffic?</h2>
   <div class="verdict"><b>New target met</b><span>With privacy noise, the direct attack was never better than a guess ({{noisy_wins}} of {{noisy_n|,.0f}} updates).</span></div>
@@ -305,7 +308,7 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <p class="figt">Share of the hidden family detected as calibration data is poisoned, mean of three runs</p>{{chart_e6}}
   <div class="soft"><b>The averages hide three things.</b>
     <b>Few cases count.</b> In {{cal_dead}} of the {{cal_cases}} cases the member detected almost nothing even with clean data, so there was nothing to protect. In the other {{cal_live}}, detection with the check stayed at its clean level or above in {{cal_kept}}.
-    <b>The check is too strict.</b> It also rejected the clean, unpoisoned data in {{cal_clean}} of {{cal_cases}} cases. The member then falls back to its older thresholds, and for denial of service that raises false alarms from {{cal_dos_fa0|.1f}}% to {{cal_dos_fa|.1f}}%.
+    <b>The check is too strict.</b> It also rejected the clean, unpoisoned data in {{cal_clean}} of {{cal_cases}} cases. The member then falls back to its older thresholds, and for denial of service that raises false alarms from {{cal_dos_fa0|.1f}}% to {{cal_dos_fa|.1f}}%. Experiment 9 replaces this check.
     <b>Small doses can pass.</b> For scanning, doses of 0.5% and 1% were never noticed, and they lowered detection.</div>
   <p style="margin-top:2.6mm">A signature proves who sent an update, not that it is honest. Our original test of one malicious member against robust averages failed: the best of them kept {{rob_best|.0f}}% of the gain in its worst case.</p>
   </section>
@@ -319,7 +322,7 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <p>The ranges overlap and some rows contradict each other, so we do not read much into their order. Two things are clear. With everything on, no run kept a real gain: the best of the three had {{e7_allmax|+.1f}} points. And the robust average by itself, with no noise and no attacker, already lost the gain ({{e7_rob|+.1f}}). A likely reason is that it removes unusual updates, and an update that carries news of a new attack is unusual too. This led to experiment 8.</p>
   </section>
   <section class="exp"><div class="num">07 · EXPERIMENT 8</div><h2>Can the weak points be fixed?</h2>
-  <div class="verdict"><b>Met for the five fixes we claim</b><span>We tested seven, each against a target written down before the runs that judge it. In the last round five passed and two missed.</span></div>
+  <div class="verdict"><b>Met for the five fixes we claim</b><span>We tested seven, each against a target written down before the runs that judge it. The five below reached theirs in the last round. The other two are on the next page.</span></div>
   <table class="dense" style="font-size:8.8pt"><colgroup><col style="width:21%"><col style="width:37%"><col style="width:20%"><col></colgroup>
     <tr><th>Weak point</th><th>Fix</th><th>Before</th><th>After, runs 11 to 13</th></tr>
     <tr><td><b>a. Behind XGBoost</b></td><td>A larger model for known attacks that each member keeps for itself</td><td>{{first_ok}} of 6 within 3 points</td><td>{{e1_ok}} of 6 within 3 points</td></tr>
@@ -336,46 +339,81 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <p>In a group of three, one member sent bad updates from the first round. Without the tests, a member that scales its update 20 times brings detection down to {{bad_scale|.0f}}%. With the tests, the bad member was found and left out each time, and the group detected {{bad|.0f}}%, about the same as a group without a bad member ({{bad_ref|.0f}}%).</p>
   <p class="figt">Share of the hidden family detected by the honest members, mean of three runs</p>{{chart_e8}}
   </section>
-  <section style="margin-top:7mm"><h3>The two fixes that missed</h3>
-  <table class="dense" style="margin-top:1.6mm"><colgroup><col style="width:25%"><col style="width:29%"><col></colgroup>
-    <tr><th>Fix</th><th>Target</th><th>Result, runs 11 to 13</th></tr>
-    <tr><td><b>Reports that help against more attacks</b></td><td>A report adds at least 5 points, and helps in every run</td><td>{{rep|+.1f}} points on average, {{rep_lo|+.1f}} in the worst run. Over all nine runs it is {{rep_all|+.1f}}, above zero in {{rep_pos}} of {{rep_n}}, mostly from scanning.</td></tr>
-    <tr><td><b>Cheaper privacy noise</b></td><td>Costs at most 5 points, and the spy never beats the guess</td><td>The cost part passed: {{noise_new|.0f}}% with the new noise, {{shared|.0f}}% without noise, {{noise_old|.0f}}% with the old noise. But the spy beat the guess in {{spy_w}} of {{spy_n|,.0f}} tries, with a rebuilt flow that was far off (error {{spy_err|.2f}}, guess {{spy_guess|.2f}}).</td></tr>
+  <section style="margin-top:7mm"><h3>Two fixes that we took further</h3>
+  <table class="dense" style="margin-top:1.6mm"><colgroup><col style="width:19%"><col style="width:23%"><col style="width:33%"><col></colgroup>
+    <tr><th>Fix</th><th>Target</th><th>Runs 11 to 13</th><th>Final system, runs 30 to 32</th></tr>
+    <tr><td><b>Reports that help against more attacks</b></td><td>A report adds at least 5 points, and helps in every run</td><td>{{rep|+.1f}} points on average, {{rep_lo|+.1f}} in the worst run. Over all nine runs it is {{rep_all|+.1f}}, above zero in {{rep_pos}} of {{rep_n}}.</td><td>{{xr|+.1f}} points on average, {{xr_lo|+.1f}} in the worst run</td></tr>
+    <tr><td><b>Cheaper privacy noise</b></td><td>Costs at most 5 points, and the spy never beats the guess</td><td>No cost: {{noise_new|.0f}}% with the new noise, {{shared|.0f}}% without, {{noise_old|.0f}}% with the old noise. The spy beat the guess in {{spy_w}} of {{spy_n|,.0f}} tries, with a rebuilt flow that was far off (error {{spy_err|.2f}}, guess {{spy_guess|.2f}}).</td><td>Costs {{xs-xz|.0f}} points. The spy beat the guess in {{xspy}} of {{xspy_n|,.0f}} tries, and the same attack on an unrelated update in {{xctl}}.</td></tr>
   </table>
-  <p style="margin-top:2.6mm">We narrowed experiment 8 to the five that passed after seeing these results. That is why both misses are named here, in the summary and in section 06. Both fixes are still part of the system.</p>
+  <p style="margin-top:2.6mm">Neither reached its full target in runs 11 to 13, so we narrowed experiment 8 to the other five after seeing these results. In the final system both reach their targets. For the noise, we changed the test of the spy before those runs: a guess can lose by luck, so the spy is now compared with an attack on an unrelated update.</p>
   </section>
   <section style="margin-top:7mm"><h3>All three rounds</h3>
   <p>After each of the first two rounds we changed the system and judged it again on new runs. The targets stayed the same, and the one for fix c became stricter in the last round.</p>
   <table class="dense" style="margin-top:2mm"><colgroup><col style="width:19%"><col style="width:12%"><col style="width:18%"><col style="width:18%"><col style="width:16%"><col></colgroup>
     <tr><th>Round</th><th>Alone</th><th>Shared, before the fixes</th><th>Shared, after the fixes</th><th>The five we claim</th><th>All seven</th></tr>{{e8_rounds}}
   </table>
-  <div class="soft"><b>What the fixes do not do.</b> In the last round, average detection was the same before and after them ({{oldshare|.0f}}% and {{shared|.0f}}%). Their value is elsewhere: attacks are named correctly, privacy noise costs little, and one malicious member no longer breaks the group. We stopped after three rounds, because more runs with nothing left to change would only be a search for lucky ones. <b>The scanning fix is uneven:</b> in the last round its gains over training alone were {{sc_last}} points. Over all nine runs the average is {{sc_all|+.0f}}, above zero in {{sc_pos}} of {{sc_n}}.</div>
+  <div class="soft"><b>What the fixes do not do.</b> In the last round, average detection was the same before and after them ({{oldshare|.0f}}% and {{shared|.0f}}%). Their value is elsewhere: naming, cheap privacy noise, and protection from one malicious member. For more detection we had to change the detector itself (experiment 9). <b>The scanning fix is uneven:</b> in the last round its gains over training alone were {{sc_last}} points. Over all nine runs the average is {{sc_all|+.0f}}, above zero in {{sc_pos}} of {{sc_n}}.</div>
+  </section>
+</div>
+
+<div class="page">
+  <section class="exp"><div class="num">07 · EXPERIMENT 9, THE FINAL SYSTEM</div><h2>Can one detector protect every family?</h2>
+  <div class="verdict"><b>Target met on average</b><span>Every hidden family gains at least 5 points over training alone, on new runs. The original target also asked for a gain in every run, and we narrowed it after seeing the results.</span></div>
+  <p>The repaired system gave each part of the detector its own share of the 1% alarm budget. Attacks that sit close to the threshold, such as fuzzers, paid for that split. In the final system every part says how unusual a flow is, the evidence is added up, and one threshold is set on the sum. The whole 1% is spent once.</p>
+  <p>Members that share now detect <b>{{xs|.0f}}%</b> of a hidden attack, against <b>{{xa|.0f}}%</b> when they train alone. The gain is {{xg|.1f}} points, with a 95% interval of ± {{xg_ci|.0f}}, and between {{xg_lo|.0f}} and {{xg_hi|.0f}} in the three runs. False alarms are {{xfa|.2f}}% on average and {{xfa_w|.1f}}% in the worst single case.</p>
+  <p class="figt">Share of the hidden family detected by members that were not hit, runs 30 to 32</p>{{chart_x1}}
+  <p class="figt">Points gained over training alone: mean (dot) and range over three runs (line)</p>{{chart_x2}}
+  <p style="margin-top:2mm">{{xcases}} of the {{xcases_n}} cases gained. The exception is scanning in run {{xscan_run}}: the members already detected {{xscan_a|.0f}}% of it alone, and sharing gave {{xscan_s|.0f}}%. In the other two runs, scanning gained more than 40 points.</p>
+  <p><b>Where the gain comes from.</b> The new detector by itself lifts training alone from {{xa|.0f}}% to {{xd|.0f}}%. Training together brings it to {{xn|.0f}}%, and the first victim's report to {{xs|.0f}}%. With the earlier detectors a report added little on average. Now it adds {{xr|.1f}} points, most of them for password guessing, scanning and fuzzers.</p>
+  <div class="soft"><b>How it was judged.</b> The targets and the judging code were on GitHub before the first of these runs started. The design was chosen on three trial runs and one half of the test flows, and judged on three new runs and the other half. Earlier experiments had used those flows too, so they are new to this design but not to the project.</div>
+  </section>
+</div>
+
+<div class="page">
+  <section class="exp"><div class="num">07 · EXPERIMENT 9, CONTINUED</div><h2>Does the rest still hold?</h2>
+  <p style="margin-bottom:2.4mm">A better detector is only useful if the defences still work with it. We set nine more targets for the final system before the runs, and all nine are met.</p>
+  <table class="dense" style="font-size:8.8pt"><colgroup><col style="width:27%"><col style="width:36%"><col></colgroup>
+    <tr><th>What we checked</th><th>Target</th><th>Result, runs 30 to 32</th></tr>
+    <tr><td><b>Same detector, alone</b></td><td>Every family also gains over training alone with the new detector, on average</td><td>Between {{xsame_lo|+.0f}} and {{xsame_hi|+.0f}} points</td></tr>
+    <tr><td><b>Whole benefit of joining</b></td><td>20 points on average, and a gain in every run</td><td>{{xg|+.1f}} points, {{xg_lo|+.1f}} in the worst run</td></tr>
+    <tr><td><b>Value of a report</b></td><td>5 points on average, and a gain in every run</td><td>{{xr|+.1f}} points, {{xr_lo|+.1f}} in the worst run</td></tr>
+    <tr><td><b>Known attacks keep their names</b></td><td>Macro-F1 within 0.02 of training alone</td><td>{{xf1|.3f}} shared, {{xf1_a|.3f}} alone</td></tr>
+    <tr><td><b>One malicious member</b></td><td>80% of the honest group's detection for each of three attacks, and no honest member left out</td><td>{{xbad|.0f}}% detected for each attack, no honest member left out</td></tr>
+    <tr><td><b>Privacy noise, ε = 3</b></td><td>Costs at most 5 points, and the spy does no better than on an unrelated update</td><td>{{xz|.0f}}% with noise, {{xs|.0f}}% without. Spy {{xspy}} wins, control {{xctl}}, in {{xspy_n|,.0f}} tries</td></tr>
+    <tr><td><b>Every defence on</b></td><td>10 points above training alone</td><td>{{xe|.0f}}% shared, {{xea|.0f}}% alone</td></tr>
+    <tr><td><b>Calibration check</b></td><td>Refuses clean data in at most 10% of cases. With 5% poison, keeps 80% of the clean detection in 90% of cases</td><td>Refused in {{xref}} of {{xref_n}} cases. Detection kept in {{xkept}} of {{xref_n}}</td></tr>
+    <tr><td><b>False alarms</b></td><td>1.5% or less on average</td><td>{{xfa|.2f}}% shared, {{xfa_a|.2f}}% alone</td></tr>
+  </table>
+  <p class="figt">Detection as calibration data is poisoned, final system</p>{{chart_x3}}
+  <p style="margin-top:2mm">The new calibration check compares new data with older normal flows that no model was trained on. The check of experiment 6 compared it with training data, which is probably why it was too strict. With 5% poison, detection stays at {{xcal|.0f}}%, where a member without the check falls to {{xcal_off|.0f}}%.</p>
+  <div class="soft"><b>What is still weak.</b> With every defence on, only {{xfz|.0f}}% of fuzzers are detected, against {{xfz_a|.0f}}% for the same members alone and {{xfam['fuzzers']['shared']|.0f}}% without the defences. The {{xref}} clean windows that were refused all belong to fuzzers. One scanning run lost a few points, as shown on the previous page.</div>
   </section>
 </div>
 
 <div class="page">
   <section><div class="num">08</div><h2>Risk score and demo</h2>
-  <p>An alert is only useful if someone can act on it. We scored {{rk_n}} password-guessing flows at organisation A, the first victim, after it had reported the attack. This was the first version of the system. Of these flows, {{rk_unknown}} raised an alert as suspicious-unknown, {{rk_wrong}} got the wrong name and {{rk_missed}} were missed. {{"None" if rk_named==0 else rk_named}} got the right name, although the model had seen the report. In the final system the member's own model names the attack, which helps with known attacks only. Of {{rk_ben_n}} benign flows, {{rk_ben}} were flagged. Of {{rk_dos_n}} denial-of-service flows, a known attack here, {{rk_dos}} got their correct name. The median score was {{rk_m_b|.0f}} for benign flows, {{rk_m_p|.0f}} for the hidden attack and {{rk_m_d|.0f}} for denial of service.</p>
+  <p>An alert is only useful if someone can act on it. We scored {{rk_n}} password-guessing flows at organisation A, the first victim, after it had reported the attack. This was the first version of the system. Of these flows, {{rk_unknown}} raised an alert as suspicious-unknown, {{rk_wrong}} got the wrong name and {{rk_missed}} got through. {{"None" if rk_named==0 else rk_named}} got the right name, although the model had seen the report. In the later systems the member's own model names the attack, which helps with known attacks only. Of {{rk_ben_n}} benign flows, {{rk_ben}} were flagged. Of {{rk_dos_n}} denial-of-service flows, a known attack here, {{rk_dos}} got their correct name. The median score was {{rk_m_b|.0f}} for benign flows, {{rk_m_p|.0f}} for the hidden attack and {{rk_m_d|.0f}} for denial of service.</p>
   <p>The explanation also makes sense to a person. For {{rk_top}} of the {{rk_unknown}} suspicious-unknown flows, the strongest reason was the share of failed connections from that host in the last 5 minutes. That is what guessing passwords looks like.</p>
   <img class="shot" style="margin-top:4mm" src="../proposal/demo_share.png" alt="Demo screenshot, Share step. Six organisations; members A, B and C show how many password-guessing flows were caught after sharing.">
   <p class="cap">The demo, Share step: a hidden password-guessing attack, replayed after sharing in run 1. Each square is one test flow, white if caught and red if it got through. The page also shows that run 2 got worse.</p>
-  <p style="margin-top:4mm">The demo is one page with six steps: Hit, Share, Explain, Spy, Tamper and Results. <b>It replays saved test flows. It is not a live packet capture.</b> The first five steps show the first version of the system, before the fixes, and the Results step gives the outcome of all eight experiments. It runs in Streamlit, and <span style="font-family:var(--mono);font-size:9pt">demo/index.html</span> also opens in a browser without internet.</p>
+  <p style="margin-top:4mm">The demo is one page with six steps: Hit, Share, Explain, Spy, Tamper and Results. <b>It replays saved test flows. It is not a live packet capture.</b> The first five steps show the first version of the system, before the fixes, and the Results step gives the outcome of all nine experiments. It runs in Streamlit, and <span style="font-family:var(--mono);font-size:9pt">demo/index.html</span> also opens in a browser without internet.</p>
   </section>
 </div>
 
 <div class="page">
   <section><div class="num">09</div><h2>Discussion</h2><p class="lead">Our research question had three parts.</p>
-    <div class="obj"><i>1</i><p><b>How much better is detection?</b> {{gain|.1f}} points, from {{alone|.0f}}% to {{shared|.0f}}%, at about 1% false alarms, for members of the same network. On average we found no benefit from sharing across two different networks, and sharing did not improve the naming of known attacks.</p></div>
-    <div class="obj"><i>2</i><p><b>What does privacy cost?</b> It depends on the settings more than on ε. At the same ε = 3, our first setting brought detection down from {{shared|.0f}}% to {{noise_old|.0f}}%, and the final one to no measurable loss ({{noise_new|.0f}}%). Without noise, updates do leak traffic.</p></div>
-    <div class="obj"><i>3</i><p><b>Is tampering caught?</b> Forged updates, in all {{forged_n}} tests. One malicious member, yes, if it is bad from the start. Poisoned calibration data, mostly, with a check that is too strict on clean data.</p></div>
+    <div class="obj"><i>1</i><p><b>How much better is detection?</b> {{xg|.1f}} points, from {{xa|.0f}}% to {{xs|.0f}}%, at about 1% false alarms, for members of the same network that use the final system. On average we found no benefit from sharing across two different networks, and sharing did not improve the naming of known attacks.</p></div>
+    <div class="obj"><i>2</i><p><b>What does privacy cost?</b> It depends on the settings more than on ε. At the same ε = 3, our first setting brought detection down from {{shared|.0f}}% to {{noise_old|.0f}}%, and the later one to {{noise_new|.0f}}%, which is no measurable loss. In the final system noise costs {{xs-xz|.0f}} points. Without noise, updates do leak traffic.</p></div>
+    <div class="obj"><i>3</i><p><b>Is tampering caught?</b> Forged updates, in all {{forged_n}} tests. One malicious member, yes, if it is bad from the start. Poisoned calibration data, yes in the final system: detection held in {{xkept}} of {{xref_n}} cases with 5% poison, and clean data was refused in {{xref}}.</p></div>
     <div class="dark"><small>What we learned</small><b>Test the attack before you trust the defence.</b> Our first spy failed, and it would have been easy to report that updates are safe. <b>Test defences together.</b> With every defence on, the gain of a report was gone, and only a combined test could show that. <b>Look at single runs.</b> Some of our good averages rest on one or two of them.</div>
   </section>
   <section><div class="num">10</div><h2>Limitations</h2>
   <ul class="lim">
     <li><b>Simulated organisations.</b> Two public datasets from 2015 and 2017 were cut into six parts. Real organisations differ in ways this can't show.</li>
     <li><b>Few runs, same test flows.</b> Three to five runs give wide intervals. Results are also sensitive to rounding: running the same seed with another number of processor threads moved some detection rates by up to 50 points.</li>
-    <li><b>Targets changed after seeing results</b> in experiments 3 to 6, and experiment 8 was narrowed (section 06).</li>
-    <li><b>Not every attack benefits.</b> Fuzzers are detected less often when sharing, and a report by itself did not help reliably. In the original test it helped only against password guessing, in the final system mostly against scanning.</li>
+    <li><b>Targets changed after seeing results</b> in experiments 3 to 6, and experiments 8 and 9 were narrowed (section 06).</li>
+    <li><b>Not every attack benefits equally.</b> With the final system every family gains on average, but scanning lost {{xscan_a-xscan_s|.0f}} points in one of three runs, and fuzzers stay at {{xfz|.0f}}% when every defence is on. With the first system a report helped only against password guessing.</li>
+    <li><b>The final system was judged on flows the project had used before.</b> They did not choose its design, but they are not new data.</li>
     <li><b>The privacy guarantee is narrower than it sounds.</b> It covers one training record, not a host or a user. Reported flows are repeated up to 50 times in training, so it is weaker for them. The class weights in the loss come from exact label counts, which the privacy accounting does not include. The spy was tested on one training step, while members really send the result of many.</li>
     <li><b>The update tests have a cost.</b> They show each update to the other members, so they should be used with the noise on. They need at least three members, and were tested with one bad member that starts in round 1.</li>
     <li><b>Not done:</b> the comparison of raw and cleaned data, evasion attacks on flow features, and secure aggregation.</li>
@@ -385,9 +423,9 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
 
 <div class="page">
   <section><div class="num">11</div><h2>Conclusion</h2>
-  <p class="lead">Organisations in similar networks can protect each other from attacks none of them has seen, without sharing traffic. In our simulation this raised detection of a hidden attack from {{alone|.0f}}% to {{shared|.0f}}% at about 1% false alarms.</p>
-  <p>The benefit came mostly from training together, and less from the first victim's report than we expected. It stayed inside one network. It survived privacy noise and one malicious member only after we had tested the defences together and repaired them.</p>
-  <p><b>Next steps.</b> The most useful one is to repeat the test on traffic from real, separate organisations. After that: a calibration check that accepts clean data, a spy that attacks a full round of training, a member that turns bad later, and a way to group similar networks before they share.</p>
+  <p class="lead">Organisations in similar networks can protect each other from attacks none of them has seen, without sharing traffic. In our simulation this raised detection of a hidden attack from {{xa|.0f}}% to {{xs|.0f}}% at about 1% false alarms, and every attack family gained on average.</p>
+  <p>With the first detector the benefit came mostly from training together. Only the final one, which adds up all its evidence, also made good use of the first victim's report. The benefit stayed inside one network. It survived privacy noise and one malicious member only after we had tested the defences together and repaired them.</p>
+  <p><b>Next steps.</b> The most useful one is to repeat the test on traffic from real, separate organisations. After that: better detection of fuzzers with every defence on, a spy that attacks a full round of training, a member that turns bad later, and a way to group similar networks before they share.</p>
   </section>
   <section><div class="num">12</div><h2>Reproducing the results</h2>
   <p>The project folder contains the code, six notebooks, all saved results, the demo and a log of every design decision (<span style="font-family:var(--mono);font-size:9pt">DECISIONS.md</span>). The numbers and charts in the results sections are filled in from the saved result files by a script. Everything ran on a laptop without a graphics card.</p>

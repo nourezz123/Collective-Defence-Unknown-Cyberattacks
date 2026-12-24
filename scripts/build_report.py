@@ -124,7 +124,7 @@ def numbers():
     N.update(first_ok=int(j.success.sum()), first_gap=gap1.max(), first_worst=gap1.idxmax())
     last = R.collect_exp8("last"); res, leak, known = last; fin = R.judge_final(res, known); k = known.groupby("org")[["ours", "xgboost", "false_alarm"]].mean()
     N.update(e1_ok=fin["close"], e1_gap=fin["gap"].max(), e1_org=fin["gap"].idxmax(), e1_fa_lo=100 * k.false_alarm.min(), e1_fa_hi=100 * k.false_alarm.max(), e1_ours=k.ours.mean(), e1_xgb=k.xgboost.mean())
-    N["chart_e1"] = columns([f"Organisation {o}" for o in k.index], [("Final detector", BLUE, list(k.ours)), ("XGBoost", GREY, list(k.xgboost))], "Macro-F1 on known attacks, final detector against XGBoost, per organisation",
+    N["chart_e1"] = columns([f"Organisation {o}" for o in k.index], [("Improved detector", BLUE, list(k.ours)), ("XGBoost", GREY, list(k.xgboost))], "Macro-F1 on known attacks, improved detector against XGBoost, per organisation",
                             top=1, step=.25, unit="", fmt="{:.2f}", h=190, bar=24)
     f = load("federation_check").groupby("method").macro_f1.mean(); N.update(f_alone=f["local only"], f_avg=f["FedAvg"], f_prox=f["FedProx"], f_pool=f["pooled (upper limit)"])
 
@@ -200,6 +200,22 @@ def numbers():
         out.append(f"<tr><td><b>{r}</b></td><td>{m8['alone']:.0f}%</td><td>{m8['shared, before']:.0f}%</td><td>{m8['shared, fixed']:.0f}%</td><td>{met(G['table'])} of 5</td><td>{met(G['table']) + met(G['tried'])} of 7</td></tr>")
     N.update(e8_rounds="".join(out), rep_all=np.mean(reps), rep_pos=sum(q > 0 for q in reps), rep_n=len(reps), sc_last=", ".join(f"{v:+.0f}" if abs(v) >= .5 else "0" for v in scan[-3:]), sc_all=np.mean(scan), sc_pos=sum(v > .5 for v in scan), sc_n=len(scan))
     rc1 = load("exp1_recall"); N["fuzz_known"] = 100 * rc1[rc1.family == "fuzzers"].recall_at_1pct.mean()
+
+    # experiment 9, the final system
+    r9, cal9, spy9 = R.collect_round4(); X = R.judge_exp9(r9, cal9, spy9); fx, gx = X["families"], X["gain"]; mx = fx.mean(); nine = R.collect_round4()[0]
+    arm9 = lambda arm, attack="none", noise="none": nine[(nine.arm == arm) & (nine.attack == attack) & (nine.noise == noise)].set_index(["hidden", "seed", "org"])
+    ev9 = arm9("everything on", "reverse", "on"); al9 = arm9("alone").loc[ev9.index]; c9 = lambda d: 100 * d.groupby(["hidden", "seed"]).detection.mean().groupby("hidden").mean()
+    gr = 100 * (run(arm9("shared").groupby(["hidden", "seed"]).detection.mean()) - run(arm9("alone").groupby(["hidden", "seed"]).detection.mean())); rp9 = 100 * (run(arm9("shared").groupby(["hidden", "seed"]).detection.mean()) - run(arm9("shared, no report").groupby(["hidden", "seed"]).detection.mean()))
+    sc9 = 100 * arm9("alone").groupby(["hidden", "seed"]).detection.mean().loc["scan"]; ss9 = 100 * arm9("shared").groupby(["hidden", "seed"]).detection.mean().loc["scan"]; low = gx.loc["scan"].idxmin()
+    ck = cal9[cal9.defence == "check"]; pc9 = 100 * cal9.groupby(["defence", "poison"]).detection.mean(); f9 = lambda arm: arm9(arm).groupby(["hidden", "seed"]).known_f1.mean().groupby("seed").mean().mean(); k9 = ["hidden", "seed", "org"]
+    base9 = cal9[(cal9.poison == 0) & (cal9.defence == "no defence")].set_index(k9).detection; at9 = ck[ck.poison == .05].set_index(k9).detection; bad9 = [c9(arm9("shared, tests on", a)).mean() for a in ("reverse", "scale", "flip")]
+    N.update(x_ok=int((X["table"].result == "MET").sum()), x_n=len(X["table"]), xa=mx["alone"], xd=mx["alone, same detector"], xn=mx["shared, no report"], xs=mx["shared"], xz=mx["with noise"], xe=mx["everything on"], xea=c9(al9).mean(), xg=gr.mean(), xg_lo=gr.min(), xg_hi=gr.max(), xg_ci=ci95(gr),
+             xr=rp9.mean(), xr_lo=rp9.min(), xfam_lo=X["family_gain"].min(), xfam_hi=X["family_gain"].max(), xfam=fx.T.to_dict(), xgain=X["family_gain"].to_dict(), xcases=int((gx > 0).sum().sum()), xcases_n=gx.size, xscan_run=int(low), xscan_a=sc9[low], xscan_s=ss9[low], xscan_pos=int((gx.loc["scan"] > 0).sum()), xscan_all=", ".join(f"{v:+.0f}" for v in gx.loc["scan"]),
+             xfz=fx.loc["fuzzers", "everything on"], xfz_a=c9(al9)["fuzzers"], xfa=100 * arm9("shared").false_alarm.mean(), xfa_a=100 * arm9("alone").false_alarm.mean(), xfa_w=100 * arm9("shared").false_alarm.max(), xf1=f9("shared"), xf1_a=f9("alone, same detector"), xspy=int((spy9.spy < spy9.guess).sum()), xctl=int((spy9.control < spy9.guess).sum()), xspy_n=len(spy9),
+             xbad=min(bad9), xsame_lo=(fx["shared"] - fx["alone, same detector"]).min(), xsame_hi=(fx["shared"] - fx["alone, same detector"]).max(), xref=int(ck[ck.poison == 0].refused.sum()), xref_n=int((ck.poison == 0).sum()), xref_f=", ".join(sorted(ck[(ck.poison == 0) & ck.refused].hidden.unique())), xkept=int((at9 >= .8 * base9.loc[at9.index]).sum()), xcal=pc9["check", .05], xcal0=pc9["no defence", 0.0], xcal_off=pc9["no defence", .05])
+    N["chart_x1"] = columns([NAME[h] for h in FAMS], [("Sharing", BLUE, list(fx.loc[FAMS, "shared"])), ("Sharing, every defence on", AMBER, list(fx.loc[FAMS, "everything on"])), ("Training alone", GREY, list(fx.loc[FAMS, "alone"]))], "Share of a hidden attack detected by the final system: sharing, sharing with every defence on, and training alone", h=200, bar=22)
+    N["chart_x2"] = rows([(NAME[h], gx.loc[h].mean(), gx.loc[h].min(), gx.loc[h].max(), BLUE) for h in FAMS], "Points gained over training alone for each hidden family, mean and range of three runs", -20, 100, 20, left=170)
+    pz = sorted(cal9.poison.unique()); N["chart_x3"] = panels({"Mean of six families": {"check": [pc9["check", p] for p in pz], "no defence": [pc9["no defence", p] for p in pz]}}, [f"{100 * p:g}%" for p in pz], "Detection as the calibration data is poisoned, final system, with and without the check", {"check": BLUE, "no defence": RED}, xlabel="attack flows in the calibration data", ylab="%", names={"check": "With the new check", "no defence": "No defence"}, h=180)
 
     # risk score
     rs = load("risk_samples"); ct = pd.crosstab(rs.truth, rs.verdict); md = rs.groupby("truth").risk.median(); h = rs[rs.truth == "password"]; un = h[h.verdict == "suspicious-unknown"]

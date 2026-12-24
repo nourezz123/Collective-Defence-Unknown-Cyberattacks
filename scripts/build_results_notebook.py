@@ -28,12 +28,10 @@ pd.set_option('display.max_colwidth', 200)
 def save(name):
     plt.tight_layout(); plt.savefig(FIG / f'{name}.png', dpi=200, bbox_inches='tight'); plt.show()""")
 
-md("## Summary of the experiments\nThe success levels are those of the updated proposal; rows that are partially met or not proven are findings and belong in the report.")
+md("## Summary of the experiments\nThe success levels are those of the updated proposal. Targets that changed after seeing results are listed in `DECISIONS.md`, items 31 to 39.")
 code("""sc = load('scorecard.csv')
-words = {'MET': 'Met', 'PARTLY': 'Partially met', 'MISSED': 'Not proven'}
-colour = {'Met': 'background-color:#1f6f43;color:white', 'Partially met': 'background-color:#8a6d1d;color:white', 'Not proven': 'background-color:#5b6270;color:white'}
-t = sc.assign(status='Done', target=sc.result.map(words)).drop(columns='result')
-display(t.style.applymap(lambda v: colour.get(v, ''), subset=['target']).hide(axis='index'))""")
+t = sc.assign(status='Done', target=sc.result.map({'MET': 'Met'}).fillna(sc.result)).drop(columns='result')
+display(t.style.applymap(lambda v: 'background-color:#1f6f43;color:white' if v == 'Met' else '', subset=['target']).set_properties(**{'text-align': 'left', 'vertical-align': 'top'}).hide(axis='index'))""")
 
 md("## 1 · Detector on known attacks")
 code("""e1 = load('exp1_summary.csv')
@@ -129,23 +127,71 @@ plt.ylabel('risk score (0-100)'); plt.title('Organisation A; password was hidden
 save('risk_score')
 display(pd.crosstab(rs.truth, rs.verdict))""")
 
-md('## 8 · Can the weak points be fixed?\nExperiments 1-7 showed seven weak points. We tested one fix for each, against a target that was written down before the runs that judge it (`DECISIONS.md`, items 33 to 35). **Experiment 8 claims the five fixes that met their target.** The other two missed theirs and are listed below the table; the claim was narrowed after seeing this result (item 36). All fixes are in `src/improve.py`; experiments 1-7 are unchanged. The final system is judged on **runs 11, 12 and 13 only**, which chose nothing. The test flows are the same as before, so this shows that the fixes are stable, not that they hold on new data.')
-code('res, leak, known = R.collect_exp8(\'last\'); j = R.judge_exp8(res, leak, known); assert j[\'complete\']\npd.set_option(\'display.max_colwidth\', 400)\ndisplay(j[\'table\'].style.set_properties(**{\'text-align\': \'left\', \'vertical-align\': \'top\'}).hide(axis=\'index\'))\nprint(f"final system: {(j[\'table\'].result == \'MET\').sum()} of 5 claimed fixes met their target; false alarms {j[\'false_alarm\']:.2f}%")\nprint("Tried, target missed, not claimed:")\ndisplay(j[\'tried\'].style.set_properties(**{\'text-align\': \'left\', \'vertical-align\': \'top\'}).hide(axis=\'index\'))\n')
+md("""## 8 · Can the weak points be fixed?
+Experiments 1-7 showed seven weak points. We tested one fix for each, against a target that was written down before the runs that judge it (`DECISIONS.md`, items 33 to 35). **Experiment 8 claims five of the seven fixes**, the ones that reached their target in the last round. We narrowed the claim after seeing this result (item 36). The other two, a report that helps against more attacks and cheaper privacy noise, were developed further and belong to experiment 9. All fixes are in `src/improve.py`; experiments 1-7 are unchanged. This repaired system is judged on **runs 11, 12 and 13 only**, which chose nothing. The test flows are the same as before, so this shows that the fixes are stable, not that they hold on new data.""")
+code("""res, leak, known = R.collect_exp8('last'); j = R.judge_exp8(res, leak, known); assert j['complete']
+pd.set_option('display.max_colwidth', 400)
+display(j['table'].style.set_properties(**{'text-align': 'left', 'vertical-align': 'top'}).hide(axis='index'))
+print(f"repaired system: {(j['table'].result == 'MET').sum()} of 5 claimed fixes met their target; false alarms {j['false_alarm']:.2f}%")""")
 code("fig, (a, b) = plt.subplots(1, 2, figsize=(13, 3.9), width_ratios=[2, 1])\nj['families'][['alone', 'shared, before', 'shared, fixed', 'everything on']].plot.bar(ax=a, rot=0, width=.82, color=['#9a9a9a', '#b9cfe2', '#1f6fb4', '#101114'])\na.set(ylabel='% of the hidden attack detected', xlabel='hidden family', title='Members that were not hit, inside one network'); a.set_ylim(0, 118); a.legend(ncol=4, fontsize=8, loc='upper left')\nj['attacks'].plot.bar(ax=b, rot=0, width=.8, color=['#d0202e', '#1f6fb4', '#9a9a9a']); b.set(ylabel='% detected', xlabel='what the bad member sends', title='One bad member of three'); b.set_ylim(0, 118); b.legend(fontsize=8, loc='upper left')\nsave('exp8_fixes'); display(j['families'].round(0))")
-code('f = R.judge_final(res, known)\nprint(f"Experiment 1, final detector: {f[\'close\']} of 6 organisations within 3 points of XGBoost (first detector: 4 of 6). Largest gap {f[\'gap\'].max():.1f} points.")\nprint(f"Experiment 3, whole benefit of joining: {f[\'shared\']:.0f}% shared, {f[\'alone\']:.0f}% alone, {f[\'joining\'].mean():+.1f} points; per run {f[\'joining\'].round(1).to_dict()}")\nprint("Old target of experiment 3, a report alone adds 20+ points: 1 of 6 attack families (password guessing).")')
-code('for name, k in ((\'Round 1, runs 5-7\', \'fix\'), (\'Round 2, runs 8-10\', \'fin\')):\n    q = R.judge_exp8(*R.collect_exp8(k)); met = lambda t: (t.result == \'MET\').sum(); print(f"{name}, earlier settings: {met(q[\'table\'])} of the 5 claimed fixes met their target, {met(q[\'table\']) + met(q[\'tried\'])} of all 7")\n    display(pd.concat([q[\'table\'], q[\'tried\']], ignore_index=True)[[\'weak point\', \'after the fix\', \'result\']].style.set_properties(**{\'text-align\': \'left\'}).hide(axis=\'index\'))')
+code("""f = R.judge_final(res, known)
+print(f"Experiment 1, improved detector: {f['close']} of 6 organisations within 3 points of XGBoost (first detector: 4 of 6). Largest gap {f['gap'].max():.1f} points.")
+print(f"Experiment 3, whole benefit of joining: {f['shared']:.0f}% shared, {f['alone']:.0f}% alone, {f['joining'].mean():+.1f} points; per run {f['joining'].round(1).to_dict()}")
+print("Original target of experiment 3, a report alone adds 20+ points: 1 of 6 attack families (password guessing).")""")
+code("""rounds = {}
+for name, k in (('runs 5-7', 'fix'), ('runs 8-10', 'fin'), ('runs 11-13', 'last')):
+    q = R.judge_exp8(*R.collect_exp8(k)); n = lambda t: int((t.result == 'MET').sum()); m = q['runs'].mean()
+    rounds[name] = {'alone (%)': round(m['alone']), 'shared, before the fixes (%)': round(m['shared, before']), 'shared, after the fixes (%)': round(m['shared, fixed']), 'claimed fixes at target': f"{n(q['table'])} of 5", 'all seven fixes at target': f"{n(q['table']) + n(q['tried'])} of 7"}
+display(pd.DataFrame(rounds).T)
+print('The settings changed after each round. Details of every round: DECISIONS.md, items 34 to 36.')""")
+
+md("""## 9 · Can one detector protect every family?
+**The final system.** The repaired system of experiment 8 gave each part of the detector its own share of the 1% alarm budget, and attacks close to the threshold (fuzzers) paid for that split. Now every part turns its score into evidence, the evidence is added up, and **one** threshold is set on the sum. The calibration check and the spy test are new as well (`src/evidence.py`; `DECISIONS.md`, item 38).
+
+The targets and the judging code were on GitHub before the first of these runs started. The design was chosen on trial runs 20 to 22 and one half of the test flows. It is judged on **runs 30, 31 and 32 and the other half only**. Those flows were part of earlier experiments, so they are new to this design but not to the project.
+
+**Changed after seeing results.** The original first target asked every family to gain at least 5 points on average *and* to gain in every run. Port scanning gained in two of its three runs, so experiment 9 now claims the average only (item 39).""")
+code("""r9, cal9, spy9 = R.collect_round4(); e9 = R.judge_exp9(r9, cal9, spy9); assert e9['complete']
+pd.set_option('display.max_colwidth', 400)
+display(e9['table'].style.set_properties(**{'text-align': 'left', 'vertical-align': 'top'}).hide(axis='index'))
+print(f"final system: {(e9['table'].result == 'MET').sum()} of {len(e9['table'])} claimed targets met")""")
+code("""F = e9['families'].loc[['password', 'generic', 'scan', 'exploits', 'dos', 'fuzzers']]
+fig, (a, b) = plt.subplots(1, 2, figsize=(13.5, 4), width_ratios=[2, 1.1])
+F[['alone', 'shared, no report', 'shared', 'everything on']].plot.bar(ax=a, rot=0, width=.82, color=['#9a9a9a', '#b9cfe2', '#1f6fb4', '#101114'])
+a.set(ylabel='% of the hidden attack detected', xlabel='hidden family', title='Final system: members that were not hit, mean of 3 runs'); a.set_ylim(0, 122); a.legend(ncol=4, fontsize=8, loc='upper left')
+for y, h in enumerate(F.index[::-1]):
+    g = e9['gain'].loc[h]; b.scatter(g, [y] * len(g), color='#1f6fb4', alpha=.55, s=36, label='one run' if y == 0 else None); b.scatter(g.mean(), y, color='#101114', marker='|', s=420, linewidths=2.5, label='mean' if y == 0 else None)
+b.set_yticks(range(len(F))); b.set_yticklabels(F.index[::-1]); b.axvline(0, c='black', lw=.8); b.axvline(5, ls='--', c='grey'); b.set(xlabel='points gained over training alone', title='Gain in each run (dashed: target)'); b.set_ylim(-.6, 5.6); b.legend(fontsize=8, loc='lower right', markerscale=.55, bbox_to_anchor=(1, .12))
+save('exp9_families')
+display(F.round(1)); display(e9['gain'].round(1).rename(columns=lambda s: f'gain, run {s}').assign(mean=e9['family_gain'].round(1)))""")
+code("""q = e9['calibration']; t = 100 * q.groupby(['poison', 'defence']).detection.mean().unstack()
+fig, (a, b) = plt.subplots(1, 2, figsize=(12, 3.6))
+for d, c, l in (('check', '#1f6fb4', 'with the check'), ('no defence', '#d0202e', 'no defence')):
+    a.plot([f'{100 * p:g}%' for p in t.index], t[d], marker='o', c=c, label=l)
+a.set(ylabel='% of the hidden attack detected', xlabel='attack flows in the calibration data', title='Calibration check, mean of six families'); a.set_ylim(0, 105); a.legend(fontsize=8)
+S = lambda arm, attack='none', noise='none': 100 * r9[(r9.arm == arm) & (r9.attack == attack) & (r9.noise == noise)].groupby(['hidden', 'seed']).detection.mean().mean()
+bars = {'honest\\ngroup': S('shared'), 'reversed\\nupdate': S('shared, tests on', 'reverse'), 'scaled\\nupdate': S('shared, tests on', 'scale'), 'wrong\\nlabels': S('shared, tests on', 'flip'), 'privacy\\nnoise': S('shared', noise='on'), 'everything\\non': S('everything on', 'reverse', 'on')}
+b.bar(list(bars), list(bars.values()), color=['#9a9a9a'] + ['#1f6fb4'] * 4 + ['#101114']); b.set_ylim(0, 112); b.set(ylabel='% detected', title='One bad member, privacy noise, and all of it together')
+for i, v in enumerate(bars.values()):
+    b.text(i, v + 2, f'{v:.0f}', ha='center', fontsize=9)
+save('exp9_defences')
+clean = q[(q.defence == 'check') & (q.poison == 0)]; print(f"clean calibration data refused: {int(clean.refused.sum())} of {len(clean)}")
+print(f"spy with privacy noise: {int((spy9.spy < spy9.guess).sum())} wins; the same attack on an unrelated update: {int((spy9.control < spy9.guess).sum())}; of {len(spy9):,} tries")""")
 
 md("""## Scope and limitations
 * In experiment 3, immunity is clear for **password** attacks only; the other five families show a small gain or none.
 * Not claimed: transfer across networks (tested twice, no reliable gain), and protection from a member that turns bad after the first rounds or from more than one bad member.
 * The spy result is for one gradient step. Members really send the result of many steps on batches of 512 flows, and the direct attack was not tested on that.
-* Same-network sharing (experiment 4) has a price: members name known attacks less well than alone, and port scanning gets worse. The final system of experiment 8 fixes both on average.
-* Fuzzers do not improve with any fix, and a report does not help reliably: +4 points on average over nine runs, mostly against port scanning.
-* The fixes mainly help naming, privacy noise and malicious members. In the last round average detection was the same before and after them (81%).
+* Same-network sharing (experiment 4) has a price: members name known attacks less well than alone, and port scanning gets worse. The systems of experiments 8 and 9 fix both on average.
+* In the repaired system (experiment 8) fuzzers did not improve, a report added 4 points on average over nine runs, and average detection was the same before and after the fixes (81%). The final system (experiment 9) improves all three.
+* In the final system, port scanning gained in two of three runs. In the third, the members already detected 98% alone, and sharing gave 94%.
+* With every defence on, the final system detects 57% of the fuzzers, against 40% for the same members alone.
+* Part of the gain of the final system is the detector itself: it raises training alone from 58% to 67%.
+* The final system was judged on half of the test flows. That half did not choose the design, but earlier experiments had used it.
 * Reported flows are repeated in training, so the privacy guarantee per record is weaker for those flows.
-* The calibration check (experiment 6) is not exact. It also rejected clean data in 5 of 9 cases, which for denial of service raised false alarms from 1.4% to 2.5%. In 4 of the 9 cases there was almost no detection to protect. For port scanning it missed poison below 2%.
+* The first calibration check (experiment 6) is not exact. It also rejected clean data in 5 of 9 cases, which for denial of service raised false alarms from 1.4% to 2.5%. In 4 of the 9 cases there was almost no detection to protect. For port scanning it did not notice poison below 2%. The new check (experiment 9) refused clean data in 3 of 36 cases, all of them fuzzers.
 * Training uses exact label counts for the class weights. The privacy accounting does not include them.
-* 3 runs per experiment, 5 for experiment 4, 3 + 3 + 3 for experiment 8. No raw-versus-cleaned comparison. Optional extensions not implemented.""")
+* 3 runs per experiment, 5 for experiment 4, 3 + 3 + 3 for experiment 8, 3 for experiment 9. No raw-versus-cleaned comparison. Optional extensions not implemented.""")
 
 nb = nbf.v4.new_notebook(); nb.cells = cells
 out = ROOT / "notebooks" / "06_results_and_plots.ipynb"

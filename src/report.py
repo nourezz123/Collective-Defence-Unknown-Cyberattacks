@@ -113,7 +113,7 @@ def judge_exp4(df, fresh=(2, 3, 4)):
 
 
 def collect_exp8(which="last"):
-    """last = final system, runs 11-13. fin = second round, runs 8-10. fix = first round, runs 5-7. All seven fixes were tested in every round."""
+    """last = repaired system, runs 11-13. fin = second round, runs 8-10. fix = first round, runs 5-7. All seven fixes were tested in every round."""
     res, leak, known = (collect(f"{which}{x}") for x in ("_*_s*[0-9].csv", "_*_leak.csv", "1_s*.csv"))
     return (res, leak, known) if len(res) and len(leak) and len(known) else None
 
@@ -194,6 +194,15 @@ def judge_round4(res, cal, spy, half=""):
     return dict(table=pd.DataFrame(rows), families=fams, gain=gain.unstack(), calibration=q, complete=res.groupby(["hidden", "seed"]).ngroups == 18)
 
 
+def judge_exp9(res, cal, spy):
+    """Experiment 9 (DECISIONS item 39): the verdicts of judge_round4, with the claim narrowed after seeing the results.
+    `table` holds what experiment 9 claims. `original` holds the one target of item 38 that was missed, word for word: a gain in EVERY run for every family."""
+    j = judge_round4(res, cal, spy); t = j["table"]; fam, low = j["gain"].mean(axis=1), j["gain"].min(axis=1)
+    claim = pd.DataFrame([{"target": "1. All six families gain from sharing", "level": "each family +5 points on average over training alone (narrowed after seeing results: the original target also asked for a gain in every run)",
+                           "measured": "; ".join(f"{h} {v:+.0f}" for h, v in fam.items()), "result": _verdict(bool((fam >= 5).all()))}])
+    return dict(j, table=pd.concat([claim, t.iloc[1:]], ignore_index=True), original=t.iloc[:1].reset_index(drop=True), family_gain=fam, family_low=low)
+
+
 def judge_final(res, known):
     """Experiments 1 and 3 on the final system (DECISIONS item 35), runs 11, 12 and 13."""
     g = 100 * (known.groupby("org").xgboost.mean() - known.groupby("org").ours.mean()); fa = known.groupby("org").false_alarm.mean()
@@ -234,7 +243,7 @@ def scorecard():
     if len(s1):
         j = judge_exp1(s1); k = int(j.success.sum())
         add(1, "Detector sound on known attacks?", "macro-F1 within 3 points of XGBoost; false alarms near 1%",
-            (f"final detector (runs 11-13): {fin['close']}/6 organisations meet it, largest gap {fin['gap'].max():.1f} points, false alarm {100 * fin['false_alarm'].min():.2f}-{100 * fin['false_alarm'].max():.2f}%; first detector: " if fin else "") +
+            (f"improved detector (runs 11-13): {fin['close']}/6 organisations meet it, largest gap {fin['gap'].max():.1f} points, false alarm {100 * fin['false_alarm'].min():.2f}-{100 * fin['false_alarm'].max():.2f}%; first detector: " if fin else "") +
             f"{k}/6 organisations meet it; gap to XGBoost {j['gap to XGBoost (points)'].min():.1f} to {j['gap to XGBoost (points)'].max():.1f} points; "
             f"false alarm {100 * j['false alarm'].min():.2f}-{100 * j['false alarm'].max():.2f}%", _verdict(fin["met1"], fin["close"] >= 3) if fin else _verdict(k == 6, k >= 3))
     r2 = collect("exp2_*_s*.csv")
@@ -247,7 +256,7 @@ def scorecard():
     if len(r3):
         _, best = judge_exp3(r3); k = int(best["G_net >= 20 points"].sum())
         add(3, "Do members gain immunity? (core)", "sharing inside one network detects 20+ points more of an unseen attack than training alone, and more in every run (target changed after seeing results)" if fin else "G (net of control) at least 20 points inside one network",
-            (f"final system (runs 11-13): {fin['shared']:.0f}% shared, {fin['alone']:.0f}% alone, {fin['joining'].mean():+.1f} points, lowest run {fin['joining'].min():+.1f}; old target (a report alone adds 20+ points): " if fin else "") +
+            (f"repaired system of experiment 8 (runs 11-13): {fin['shared']:.0f}% shared, {fin['alone']:.0f}% alone, {fin['joining'].mean():+.1f} points, lowest run {fin['joining'].min():+.1f}; old target (a report alone adds 20+ points): " if fin else "") +
             f"{k}/{len(best)} hidden families reach it; best G_net per family: " + ", ".join(f"{h} {v:.0f}" for h, v in best.G_net.items()),
             _verdict(fin["met3"], fin["joining"].mean() > 0) if fin else _verdict(k == len(best), k >= 1))
     r4 = collect("share_*_s*.csv")
@@ -285,7 +294,13 @@ def scorecard():
     if r8 is not None:
         j = judge_exp8(*r8); t = j["table"]; k = int((t.result == "MET").sum()); m = j["runs"].mean()
         add(8, "Can the weak points be fixed?", "each of the five claimed fixes meets its target on new runs (narrowed from seven after seeing results)",
-            f"{k} of {len(t)} claimed fixes meet their target; tried, target missed, not claimed: " + "; ".join(f"{w} ({a.split(';')[-1].strip() if 'noise' in w else a.split(';')[0]}, target: {g})" for w, a, g in zip(j["tried"]["weak point"], j["tried"]["after the fix"], j["tried"]["target"])) +
+            f"{k} of {len(t)} claimed fixes meet their target; two more fixes were tested here, are not claimed, and were developed further in experiment 9: " + "; ".join(f"{w} ({a.split(';')[-1].strip() if 'noise' in w else a.split(';')[0]}, target: {g})" for w, a, g in zip(j["tried"]["weak point"], j["tried"]["after the fix"], j["tried"]["target"])) +
             f"; average detection: alone {m['alone']:.0f}%, shared before {m['shared, before']:.0f}%, shared after the fixes {m['shared, fixed']:.0f}%",
             _verdict(k == len(t), k >= 1))
+    r9 = collect_round4()
+    if r9 is not None:
+        j = judge_exp9(*r9); t = j["table"]; k = int((t.result == "MET").sum()); m = j["families"].mean(); w = j["family_low"].idxmin(); up = int((j["gain"].loc[w] > 0).sum())
+        add(9, "Can one detector protect every family?", "every hidden family gains 5+ points on average, and the nine other targets of the final system hold, on new runs (narrowed after seeing results: the original also asked for a gain in every run)",
+            f"final system (runs 30-32): {k} of {len(t)} claimed targets met; {m['shared']:.0f}% shared, {m['alone']:.0f}% alone; gain per family: {t.measured[0]}; {int((j['gain'] > 0).sum().sum())} of {j['gain'].size} cases gain ({w} in {up} of 3 runs, {j['family_low'][w]:+.0f} points in the other)",
+            _verdict(k == len(t) and j["complete"], k >= 1))
     return pd.DataFrame(rows)

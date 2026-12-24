@@ -13,17 +13,19 @@ Course project for AID 413 Data Security, E-JUST, December 2026.
 
 | # | Question | What we found | Our target |
 |---|---|---|---|
-| 1 | Is the detector sound on known attacks? | Final detector within 3 points of XGBoost in 6 of 6 organisations (first detector: 4 of 6) | Met by the final detector |
+| 1 | Is the detector sound on known attacks? | Improved detector within 3 points of XGBoost in 6 of 6 organisations (first detector: 4 of 6) | Met by the improved detector |
 | 2 | Does host behaviour reveal unseen families? | Average detection rises from 29% to 70% | Met |
 | 3 | Do members gain immunity? (core) | 81% of a hidden attack detected when sharing inside one network, 59% alone (+22.5 points) | Met; target changed after first results |
 | 4 | Who should share with whom? | Members of the same network. On average, sharing across both networks is no better than training alone | Met on new runs |
 | 5 | Do updates leak traffic? | Yes. Privacy noise stops the attack, but its first setting also removed the gain of a report | Met; target changed after first results |
 | 6 | Are tampering attempts stopped? | All forged updates rejected. The calibration check protects detection, but also rejects clean data in 5 of 9 cases | Met on average; question changed |
 | 7 | What is left with every defence on? | With the first versions of the defences, nothing | Met (name the best setting) |
-| 8 | Can the weak points be fixed? | Seven fixes tested on new runs: five met their targets, two missed | Met for the five we claim |
+| 8 | Can the weak points be fixed? | Five fixes meet their targets on new runs. Two more were developed further in experiment 9 | Met for the five we claim |
+| 9 | Can one detector protect every family? | Final system: 93% of a hidden attack detected when sharing, 58% alone. Each of the six families gains 21 to 79 points on average | Met; narrowed after seeing results |
 
 **How far to trust this.** The organisations are simulated from two public datasets, and each result is an average of three to
-five runs on the same test flows. Several targets were changed after we had seen results. Section 06 of the report lists every
+five runs on the same test flows. Several targets were changed after we had seen results: in experiment 9, for example, scanning gained
+in two of three runs, so we claim the average gain and not a gain in every run. Section 06 of the report lists every
 change, section 10 the limits, and [DECISIONS.md](DECISIONS.md) every design decision.
 
 ## Try it without the data
@@ -72,7 +74,7 @@ number changes the rounding, and that moved some detection rates by up to 50 poi
 | `02_detector_and_federation` | Experiments 1 and 2, federation check, signature tests |
 | `03_immunity` | Experiments 3 and 4 |
 | `04_privacy_and_poisoning` | Experiments 5 and 6 |
-| `05_everything_together_and_demo` | Experiments 7 and 8, risk score, scorecard, demo data |
+| `05_everything_together_and_demo` | Experiments 7, 8 and 9, risk score, scorecard, demo data |
 | `06_results_and_plots` | Reads `results/` only: every table and figure |
 
 ## Layout
@@ -80,7 +82,7 @@ number changes the rounding, and that moved some detection rates by up to 50 poi
 | Path | Contents |
 |---|---|
 | `config.py` | All settings: organisations, hidden families, sizes, rounds |
-| `src/` | The logic. `models.py` detector and thresholds, `features.py` host behaviour, `federated.py` signed training, `experiments.py` experiments 1 to 7, `improve.py` the fixes of experiment 8, `privacy.py` and `attacks.py` the attacks, `report.py` the verdicts |
+| `src/` | The logic. `models.py` detector and thresholds, `features.py` host behaviour, `federated.py` signed training, `experiments.py` experiments 1 to 7, `improve.py` the fixes of experiment 8, `evidence.py` the final system of experiment 9, `privacy.py` and `attacks.py` the attacks, `report.py` the verdicts |
 | `scripts/` | Job runner, spy attack, and the builders of the notebooks, demo and report |
 | `results/` | Saved tables, figures, and one file per finished job in `shards/` |
 | `report/`, `proposal/` | Sources of the two PDF files |

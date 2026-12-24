@@ -15,6 +15,7 @@ V = ["benign", "suspicious-unknown", "dos", "scan", "password", "web", "botnet",
 PRIV = ["no privacy", "eps=8", "eps=3", "eps=1"]
 csv = lambda n: pd.read_csv(RES / n)
 pc = lambda v: None if pd.isna(v) else round(100 * float(v), 1)
+px = lambda v: round(100 * float(v), 3)          # for values the page rounds itself, so that they match the report
 
 
 def setting(df, noise):
@@ -87,15 +88,15 @@ def results():
     im = {k: int(v) for k, v in (p.split(" ") for p in s.split(", "))}
     g = csv("exp4_sharing_groups.csv"); g = g[~g.is_victim]; g = g[(g.arm == "alone") | (g.phase == "after")]                    # experiment 4
     k = g.groupby(["hidden", "seed", "arm"]).detection.mean().groupby(["hidden", "arm"]).mean().unstack(); f1 = g.groupby("arm").known_f1.mean()
-    share = dict(rows=[dict(h=h, alone=pc(r["alone"]), near=pc(r["same network"])) for h, r in k.sort_values("same network", ascending=False).iterrows()],
+    share = dict(rows=[dict(h=h, alone=px(r["alone"]), near=px(r["same network"])) for h, r in k.sort_values("same network", ascending=False).iterrows()],
                  mean={n: pc(k[a].mean()) for n, a in (("alone", "alone"), ("all", "all six"), ("near", "same network"))}, f1={n: round(float(f1[a]), 2) for n, a in (("alone", "alone"), ("near", "same network"))})
-    x = csv("exp8_fixes.csv"); avg = lambda q: q.groupby(["hidden", "seed"]).detection.mean().groupby("seed").mean().mean(); key = ["hidden", "seed", "org"]      # experiment 8
-    pick = lambda arm: x[(x.arm == arm) & (x.attack == "none") & ~x.check & (x.noise == "none")]; fam = lambda q: q.groupby(["hidden", "seed"]).detection.mean().groupby("hidden").mean()
-    ev, al, fx = x[x.arm == "everything on"], pick("alone"), pick("shared, fixed"); n1 = lambda q: float(q.groupby(["hidden", "seed"]).f1_own_names.mean().groupby("seed").mean().mean())
-    fixed = dict(rows=[dict(h=h, alone=pc(fam(al)[h]), near=pc(v)) for h, v in fam(fx).sort_values(ascending=False).items()], alone=pc(avg(al)), fixed=pc(avg(fx)), all=pc(avg(ev)),
-                 all_alone=pc(avg(al.set_index(key).loc[ev.set_index(key).index].reset_index())), names=[round(n1(fx), 2), round(n1(al), 2)], met=int((csv("exp8_table.csv").result == "MET").sum()))
+    x = csv("exp9_members.csv"); avg = lambda q: q.groupby(["hidden", "seed"]).detection.mean().groupby("seed").mean().mean(); key = ["hidden", "seed", "org"]      # experiment 9, the final system
+    pick = lambda arm: x[(x.arm == arm) & (x.attack == "none") & (x.noise == "none")]; fam = lambda q: q.groupby(["hidden", "seed"]).detection.mean().groupby("hidden").mean()
+    ev, al, fx = x[x.arm == "everything on"], pick("alone"), pick("shared"); gain = fam(fx) - fam(al)
+    fixed = dict(rows=[dict(h=h, alone=px(fam(al)[h]), near=px(v)) for h, v in fam(fx).sort_values(ascending=False).items()], alone=px(avg(al)), fixed=px(avg(fx)), all=px(avg(ev)),
+                 all_alone=px(avg(al.set_index(key).loc[ev.set_index(key).index].reset_index())), gains=int((gain >= .05).sum()), least=px(gain.min()))
     e1 = csv("exp1_summary.csv"); e1 = e1[e1.model == "two-layer (ours)"]
-    return dict(host=[dict(h=h, flow=pc(r["flow only"]), host=pc(r["flow + host"])) for h, r in e2.sort_values("flow + host", ascending=False).iterrows()],
+    return dict(host=[dict(h=h, flow=px(r["flow only"]), host=px(r["flow + host"])) for h, r in e2.sort_values("flow + host", ascending=False).iterrows()],
                 mean=dict(flow=pc(mean["flow only"]), host=pc(mean["flow + host"])), immunity=im, share=share, fixed=fixed,
                 fa=[round(100 * float(f(e1.groupby("org").false_alarm.mean())), 2) for f in (min, max)],
                 score=csv("scorecard.csv")[["experiment", "question", "result"]].to_dict("records"))

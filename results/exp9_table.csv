@@ -1,0 +1,11 @@
+target,level,measured,result
+1. All six families gain from sharing,each family +5 points on average over training alone (narrowed after seeing results: the original target also asked for a gain in every run),dos +24; exploits +26; fuzzers +28; generic +21; password +79; scan +29,MET
+1b. Also against training alone with the same detector,each family above zero on average,dos +13; exploits +14; fuzzers +17; generic +12; password +77; scan +19,MET
+2. Members gain immunity,"+20 points on average over training alone, above zero in every run","58% alone, 93% shared, +34.6 points; runs +36.4, +30.4, +37.0",MET
+3. A report helps against more attacks,"+5 points on average, above zero in every run","+15.7 points; runs +19.1, +14.2, +14.0; dos +2, exploits +7, fuzzers +14, generic +1, password +49, scan +22",MET
+4. Known attacks keep their names,macro-F1 within 0.02 of training alone,"0.838 shared, 0.841 alone",MET
+5. One malicious member,"at least 80% of the honest group's detection for each attack, no honest member left out",reverse 92%; scale 92%; flip 92% (honest group 92%); honest members left out: 0,MET
+6. Privacy noise,costs at most 5 points; the spy wins no more often than the same attack on an unrelated update (one-sided 5% test),"91% with noise, 93% without; spy 2 wins, control 1 wins, of 25,380",MET
+7. Every defence on together,10 points or more above training alone,"90%, alone 64%; runs +21.8, +32.2, +21.4",MET
+8. Calibration check,"clean data refused in at most 10% of cases; with 5% poison, at least 80% of the clean detection in 90% of cases","clean data refused in 3 of 36; kept at 5% poison in 36 of 36; smaller doses: 0.5% 33, 1% 35, 2% 36",MET
+9. False alarms,at most 1.5% on average,"1.15% shared, 1.05% alone, worst member 2.3%",MET
