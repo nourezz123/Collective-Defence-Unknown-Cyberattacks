@@ -1,0 +1,13 @@
+scope,hidden,hit_n,G,G_control,G_net,ci95,G_local,G_pooled,seeds,CI lower bound,CI above zero
+inside,dos,50,-0.75,-1.9,1.15,12.77,28.83,,3,-11.63,False
+inside,dos,200,0.56,-1.9,2.45,18.15,28.83,21.61,3,-15.69,False
+inside,dos,1000,2.39,-1.9,4.29,17.45,28.83,,3,-13.16,False
+inside,scan,50,3.84,2.66,1.18,10.55,34.96,,3,-9.37,False
+inside,scan,200,1.34,2.66,-1.32,22.92,34.96,27.79,3,-24.24,False
+inside,scan,1000,-2.11,2.66,-4.77,24.99,34.96,,3,-29.76,False
+cross-network,dos,50,5.58,-1.9,7.47,10.0,28.83,,3,-2.52,False
+cross-network,dos,200,3.27,-1.9,5.17,19.06,28.83,21.37,3,-13.89,False
+cross-network,dos,1000,2.71,-1.9,4.61,11.11,28.83,,3,-6.5,False
+cross-network,scan,50,4.53,2.66,1.87,14.43,34.96,,3,-12.56,False
+cross-network,scan,200,4.45,2.66,1.78,9.92,34.96,24.87,3,-8.14,False
+cross-network,scan,1000,-1.93,2.66,-4.59,15.29,34.96,,3,-19.88,False

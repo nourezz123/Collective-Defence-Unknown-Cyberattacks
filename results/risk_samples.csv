@@ -1,0 +1,707 @@
+truth,verdict,risk,p_benign,s2,top_features,err_1,err_2,err_3,top1,top2,top3
+benign,benign,25.61366794904073,0.9998933,0.14374584,"Flow IAT Min, hs_60s_ndst, hs_300s_ndst",2.0855124,1.3902618,1.3338966,Flow IAT Min,hs_60s_ndst,hs_300s_ndst
+benign,benign,8.593836275736491,0.9999566,0.09960499,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.623119,1.1761642,0.9453998,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,30.992590538660686,0.9999815,0.18326528,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",2.7551334,1.6274381,1.3727063,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,35.16010132789612,0.999998,0.29375955,"Flow IAT Min, Fwd IAT Std, Bwd IAT Min",2.669987,1.7638787,1.4394944,Flow IAT Min,Fwd IAT Std,Bwd IAT Min
+benign,benign,9.091617549260457,0.9999343,0.10075755,"hs_300s_ndst, Flow IAT Min, hp_60s_nflows",1.2367041,1.1317112,1.0157858,hs_300s_ndst,Flow IAT Min,hp_60s_nflows
+benign,benign,41.11166666666667,1.0,0.60446715,"FIN Flag Count, Bwd IAT Min, hs_300s_nports",4.222748,3.505131,3.291106,FIN Flag Count,Bwd IAT Min,hs_300s_nports
+benign,benign,8.310795005162557,0.99995077,0.098926544,"Flow IAT Min, Flow IAT Std, hs_300s_ndst",1.9793379,1.1893358,0.7658418,Flow IAT Min,Flow IAT Std,hs_300s_ndst
+benign,benign,19.986051305135092,0.99994564,0.12590039,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",1.9243808,1.7392482,1.2360874,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,17.851388788223264,0.9999722,0.120612904,"Flow IAT Min, Flow IAT Std, hs_300s_ndst",2.8471932,1.8870069,0.5779724,Flow IAT Min,Flow IAT Std,hs_300s_ndst
+benign,benign,12.592230043411254,0.9998554,0.10907107,"Flow IAT Min, hs_300s_ndst, hp_60s_nports",1.3303493,1.1487862,1.1354394,Flow IAT Min,hs_300s_ndst,hp_60s_nports
+benign,benign,35.292901312510175,0.9998753,0.29774287,"hp_300s_ndst, hs_300s_nports, Packet Length Std",10.513667,3.4818444,2.0082695,hp_300s_ndst,hs_300s_nports,Packet Length Std
+benign,benign,35.728667119344074,0.9999933,0.32069755,"Flow IAT Min, Fwd IAT Std, Bwd Packet Length Std",3.9882288,1.4773817,1.453251,Flow IAT Min,Fwd IAT Std,Bwd Packet Length Std
+benign,benign,30.345,1.0,0.17395724,"hp_60s_cv, hs_60s_ndst, hs_300s_cv",2.2302532,1.7438214,1.4862912,hp_60s_cv,hs_60s_ndst,hs_300s_cv
+benign,benign,22.183122188250223,0.9994709,0.13191128,"hs_300s_ndst, hs_60s_ndst, hp_60s_nports",1.868775,1.379674,1.2940075,hs_300s_ndst,hs_60s_ndst,hp_60s_nports
+benign,benign,5.508967405954997,0.999954,0.091283895,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.1617827,0.9037286,0.809747,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,13.367692696253458,0.9998795,0.11070739,"hs_60s_ndst, Flow IAT Min, hp_60s_nports",1.7670913,1.2117597,0.91399074,hs_60s_ndst,Flow IAT Min,hp_60s_nports
+benign,benign,43.26333333333333,1.0,0.70806473,"hs_60s_cv, FIN Flag Count, RST Flag Count",6.076282,5.6057653,5.399378,hs_60s_cv,FIN Flag Count,RST Flag Count
+benign,benign,2.2116666666666664,1.0,0.07873073,"hs_60s_cv, hp_60s_cv, Flow IAT Std",0.78815216,0.7497959,0.6109604,hs_60s_cv,hp_60s_cv,Flow IAT Std
+benign,benign,27.505000000000003,1.0,0.15273473,"hp_60s_cv, hs_60s_ndst, hs_300s_ndst",2.8626966,2.3929787,1.3208507,hp_60s_cv,hs_60s_ndst,hs_300s_ndst
+benign,benign,26.347977968851726,0.9999738,0.1467614,"hs_60s_ndst, hs_300s_ndst, Flow IAT Min",1.7026474,1.2874544,1.2352351,hs_60s_ndst,hs_300s_ndst,Flow IAT Min
+benign,benign,0.743351214726766,0.99999964,0.06784766,"hs_300s_cv, hs_60s_ndst, hs_300s_fail",0.7451881,0.65878594,0.41046515,hs_300s_cv,hs_60s_ndst,hs_300s_fail
+benign,benign,3.101666666666667,1.0,0.08291026,"hs_60s_nports, hp_60s_cv, hs_60s_ndst",1.5031223,0.9127074,0.7071498,hs_60s_nports,hp_60s_cv,hs_60s_ndst
+benign,benign,37.57833929379781,0.9999999,0.458375,"Bwd Segment Size Avg, Bwd Packet Length Mean, Idle Std",3.9603353,3.6671038,2.6985908,Bwd Segment Size Avg,Bwd Packet Length Mean,Idle Std
+benign,benign,34.08835717519124,0.9999995,0.26673216,"Flow IAT Min, Fwd IAT Std, Bwd IAT Min",4.4610567,1.5824552,1.3934802,Flow IAT Min,Fwd IAT Std,Bwd IAT Min
+benign,benign,32.93833333333333,1.0,0.24062943,"Packet Length Std, Packet Length Variance, hs_60s_nflows",2.5505273,2.4856663,1.8497183,Packet Length Std,Packet Length Variance,hs_60s_nflows
+benign,benign,1.1983333333333335,1.0,0.07201763,"hs_60s_ndst, hp_60s_nports, hs_300s_ndst",1.0189455,0.8452208,0.70279264,hs_60s_ndst,hp_60s_nports,hs_300s_ndst
+benign,benign,33.90761068344116,0.9999478,0.26282135,"Flow IAT Min, Bwd IAT Min, Fwd IAT Std",3.7326818,1.3750328,1.3603696,Flow IAT Min,Bwd IAT Min,Fwd IAT Std
+benign,benign,16.35852037111918,0.9999629,0.11725626,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",1.4762712,0.8944812,0.88461757,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,10.649585973421733,0.9997416,0.104720786,"Flow IAT Min, hs_300s_ndst, hp_60s_nports",1.3510169,1.1709397,1.0067716,Flow IAT Min,hs_300s_ndst,hp_60s_nports
+benign,benign,7.505555152893066,0.9998889,0.096664354,"Flow IAT Min, hs_60s_nflows, Flow IAT Std",1.8809437,0.97654176,0.8114802,Flow IAT Min,hs_60s_nflows,Flow IAT Std
+benign,benign,43.34667262713114,0.9999999,0.71213,"Fwd IAT Min, hp_60s_ndst, Bwd IAT Min",6.219514,4.703064,4.665888,Fwd IAT Min,hp_60s_ndst,Bwd IAT Min
+benign,benign,3.4549999999999996,1.0,0.08429881,"hp_60s_cv, hs_300s_nflows, hs_300s_nports",1.3640134,1.0419769,0.66790575,hp_60s_cv,hs_300s_nflows,hs_300s_nports
+benign,benign,41.449999999999996,1.0,0.6185387,"hs_300s_nports, Down/Up Ratio, hs_60s_nports",4.2736773,3.2686617,2.371064,hs_300s_nports,Down/Up Ratio,hs_60s_nports
+benign,benign,20.640598309834797,0.9999547,0.12758848,"Flow IAT Min, Flow IAT Std, hs_60s_ndst",2.1951473,1.231307,1.1989478,Flow IAT Min,Flow IAT Std,hs_60s_ndst
+benign,benign,20.01137924353282,0.99980575,0.1259514,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.5919812,1.4292294,1.2617908,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,33.8037289873759,0.99995875,0.26092744,"hp_60s_cv, Fwd IAT Std, hs_60s_cv",2.1770275,1.5721081,1.4374269,hp_60s_cv,Fwd IAT Std,hs_60s_cv
+benign,benign,25.170560283660887,0.9999888,0.14206776,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",2.6789389,1.3393582,1.1519856,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,24.105121472676593,0.99996424,0.13822863,"hs_60s_ndst, Flow IAT Min, hs_300s_ndst",1.8836585,1.4355958,1.3543155,hs_60s_ndst,Flow IAT Min,hs_300s_ndst
+benign,benign,19.256639466285705,0.9995672,0.12400125,"hs_300s_ndst, hs_60s_ndst, hp_60s_nports",1.9529274,1.4170678,1.173941,hs_300s_ndst,hs_60s_ndst,hp_60s_nports
+benign,benign,1.6650059604644778,0.9999999,0.07548994,"hs_300s_ndst, hp_60s_nflows, hs_60s_ndst",1.2893087,0.59928906,0.581696,hs_300s_ndst,hp_60s_nflows,hs_60s_ndst
+benign,benign,15.268018371264139,0.99977297,0.114995666,"hs_300s_ndst, Flow IAT Min, hp_60s_nports",1.5558112,1.2990861,1.2490915,hs_300s_ndst,Flow IAT Min,hp_60s_nports
+benign,benign,41.571666666666665,1.0,0.6241622,"Bwd Init Win Bytes, Bwd Segment Size Avg, Bwd Packet Length Mean",9.063813,3.3432672,3.1771495,Bwd Init Win Bytes,Bwd Segment Size Avg,Bwd Packet Length Mean
+benign,benign,45.25666666666667,1.0,0.8202446,"hs_300s_fail, hs_60s_fail, Fwd Packet/Bulk Avg",7.81152,6.1477776,5.302235,hs_300s_fail,hs_60s_fail,Fwd Packet/Bulk Avg
+benign,benign,44.68666666666667,1.0,0.7864647,"RST Flag Count, hp_300s_fail, hs_60s_fail",14.312752,3.548682,3.13801,RST Flag Count,hp_300s_fail,hs_60s_fail
+benign,benign,37.805,1.0,0.4701735,"FIN Flag Count, Fwd IAT Min, Bwd Segment Size Avg",2.966459,2.951591,2.448376,FIN Flag Count,Fwd IAT Min,Bwd Segment Size Avg
+benign,benign,2.3377216688791913,0.9999789,0.079473734,"Flow IAT Min, Flow IAT Std, hp_60s_cv",1.8896921,0.9220657,0.7566699,Flow IAT Min,Flow IAT Std,hp_60s_cv
+benign,benign,4.013333333333334,1.0,0.08650513,"hp_300s_nports, hs_60s_fail, hs_300s_nflows",0.81210935,0.62386614,0.59748954,hp_300s_nports,hs_60s_fail,hs_300s_nflows
+benign,benign,13.120350346565246,0.999793,0.11025791,"hs_60s_ndst, Flow IAT Min, hp_60s_nports",1.4737954,1.3051223,0.82824475,hs_60s_ndst,Flow IAT Min,hp_60s_nports
+benign,benign,13.694465821584064,0.99997735,0.11142832,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.786429,1.177461,1.1351842,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,2.9716666666666667,1.0,0.082387485,"hp_60s_cv, hp_60s_nports, hs_300s_nflows",1.0558766,0.8260601,0.81330687,hp_60s_cv,hp_60s_nports,hs_300s_nflows
+benign,benign,34.92435709953308,0.99991286,0.28717503,"hp_300s_fail, hp_300s_nports, hs_300s_fail",6.4755096,1.7342674,1.4364121,hp_300s_fail,hp_300s_nports,hs_300s_fail
+benign,benign,43.105,1.0,0.7007912,"Idle Std, Bwd Bulk Rate Avg, Active Std",4.4245605,4.38833,3.9248652,Idle Std,Bwd Bulk Rate Avg,Active Std
+benign,benign,34.1083690961202,0.9999993,0.2673133,"Flow IAT Min, Fwd IAT Std, Idle Std",4.0663185,1.784822,1.2529364,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,3.810131130218506,0.9999974,0.08566409,"Flow IAT Min, Flow IAT Std, hs_300s_ndst",1.7000128,0.64545983,0.56444913,Flow IAT Min,Flow IAT Std,hs_300s_ndst
+benign,benign,36.005482797622676,0.99999034,0.33978593,"hs_60s_fail, Packet Length Std, Packet Length Variance",8.965926,2.1656446,2.0593774,hs_60s_fail,Packet Length Std,Packet Length Variance
+benign,benign,23.109203561147055,0.9999826,0.13510239,"Flow IAT Min, hp_60s_cv, hs_300s_ndst",2.1827462,1.4083731,1.2181386,Flow IAT Min,hp_60s_cv,hs_300s_ndst
+benign,benign,40.275,1.0,0.57143205,"RST Flag Count, hs_60s_cv, Bwd IAT Min",5.236291,5.191221,2.9169161,RST Flag Count,hs_60s_cv,Bwd IAT Min
+benign,benign,28.914867436091107,0.999936,0.16173068,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",2.4303932,2.1228878,1.4291601,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,37.26,1.0,0.44292653,"FIN Flag Count, hs_300s_nports, Fwd Seg Size Min",3.6983118,3.2386858,2.850273,FIN Flag Count,hs_300s_nports,Fwd Seg Size Min
+benign,benign,25.073339293797808,0.9999999,0.14164814,"hs_60s_cv, hs_300s_nflows, hp_60s_cv",2.2800045,1.1257415,0.8104227,hs_60s_cv,hs_300s_nflows,hp_60s_cv
+benign,benign,20.623345254262286,0.99999976,0.12755628,"hs_60s_nflows, hp_300s_nports, hs_300s_nports",2.4298556,1.972197,1.1136943,hs_60s_nflows,hp_300s_nports,hs_300s_nports
+benign,benign,5.120441074371338,0.9999912,0.090160504,"Flow IAT Min, Flow IAT Std, hs_300s_ndst",1.8038458,0.7811379,0.5939744,Flow IAT Min,Flow IAT Std,hs_300s_ndst
+benign,benign,32.2645933675766,0.99980813,0.21462294,"hs_60s_fail, hs_300s_fail, hs_300s_cv",2.8736432,2.3956614,1.5624964,hs_60s_fail,hs_300s_fail,hs_300s_cv
+benign,benign,22.49909506479899,0.99965143,0.13294294,"hs_300s_ndst, hs_60s_ndst, hp_60s_nports",2.0806897,1.7654895,1.2938106,hs_300s_ndst,hs_60s_ndst,hp_60s_nports
+benign,benign,44.13333929379781,0.9999999,0.75611514,"hs_60s_nports, hs_60s_fail, hs_300s_nports",8.19762,8.041554,4.5268245,hs_60s_nports,hs_60s_fail,hs_300s_nports
+benign,benign,25.21333929379781,0.9999999,0.14223425,"hs_300s_ndst, hp_60s_cv, hp_300s_nports",1.4331099,1.2829146,0.97205687,hs_300s_ndst,hp_60s_cv,hp_300s_nports
+benign,benign,10.358242492675782,0.99993515,0.10398683,"Flow IAT Min, hs_300s_ndst, hp_60s_nports",1.440498,1.0302514,0.94900656,Flow IAT Min,hs_300s_ndst,hp_60s_nports
+benign,suspicious-unknown,27.954794510205588,0.9980708,0.1546721,"hs_60s_fail, hs_300s_fail, hp_60s_cv",2.117372,2.1078627,1.4474578,hs_60s_fail,hs_300s_fail,hp_60s_cv
+benign,benign,38.39833333333333,1.0,0.4958623,"hs_60s_cv, FIN Flag Count, Fwd IAT Min",4.691738,4.1398706,2.5330386,hs_60s_cv,FIN Flag Count,Fwd IAT Min
+benign,benign,24.533546589215597,0.99979573,0.13958848,"hs_300s_ndst, hp_60s_nports, hs_60s_ndst",2.2195284,1.4427938,1.3829676,hs_300s_ndst,hp_60s_nports,hs_60s_ndst
+benign,benign,13.044968763987223,0.99993396,0.11008662,"Flow IAT Min, hs_300s_ndst, hp_60s_nports",1.3700067,1.3177693,0.94959587,Flow IAT Min,hs_300s_ndst,hp_60s_nports
+benign,benign,11.286081107457479,0.99994504,0.10618683,"Flow IAT Min, hs_60s_ndst, hp_60s_nports",1.7207404,1.2383251,0.76857525,Flow IAT Min,hs_60s_ndst,hp_60s_nports
+benign,benign,36.983333333333334,1.0,0.42707103,"FIN Flag Count, Down/Up Ratio, hp_60s_nflows",2.5918748,2.1641636,2.1528628,FIN Flag Count,Down/Up Ratio,hp_60s_nflows
+benign,benign,31.430461332003272,0.9998241,0.19111346,"hs_300s_ndst, hs_60s_ndst, Flow IAT Min",3.0147436,1.9394557,1.8741485,hs_300s_ndst,hs_60s_ndst,Flow IAT Min
+benign,benign,42.99,1.0,0.6958513,"hs_300s_nports, Down/Up Ratio, hs_60s_nports",6.7609615,3.9074986,2.881329,hs_300s_nports,Down/Up Ratio,hs_60s_nports
+benign,benign,17.58670838991801,0.99999917,0.11996431,"Flow IAT Min, hs_60s_nports, hs_60s_nflows",2.6137702,1.6748523,1.1288743,Flow IAT Min,hs_60s_nports,hs_60s_nflows
+benign,benign,7.3511297337214145,0.99971074,0.09621404,"Flow IAT Min, hp_60s_nports, Flow IAT Std",1.4712737,1.0418183,0.97732925,Flow IAT Min,hp_60s_nports,Flow IAT Std
+benign,benign,39.51833333333333,1.0,0.5396837,"Bwd Segment Size Avg, Bwd Packet Length Mean, hs_300s_nports",4.5165796,4.2547,2.6644928,Bwd Segment Size Avg,Bwd Packet Length Mean,hs_300s_nports
+benign,benign,3.9297303454081214,0.9999387,0.08620908,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",1.275095,1.1560547,0.72552335,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,41.394999999999996,1.0,0.61584467,"hs_300s_cv, hs_60s_cv, Down/Up Ratio",6.5466046,6.5000887,2.999471,hs_300s_cv,hs_60s_cv,Down/Up Ratio
+benign,benign,37.11833333333333,1.0,0.4355731,"hs_300s_nports, FIN Flag Count, hs_60s_nports",2.806986,2.590443,2.430528,hs_300s_nports,FIN Flag Count,hs_60s_nports
+benign,benign,34.03666666666666,1.0,0.26562527,"Flow IAT Min, Fwd IAT Std, Bwd IAT Min",3.6286242,1.7473553,1.2643733,Flow IAT Min,Fwd IAT Std,Bwd IAT Min
+benign,benign,47.05833333333334,1.0,0.9670471,"FIN Flag Count, hs_60s_cv, Bwd Packet Length Mean",5.845872,5.5822587,4.280762,FIN Flag Count,hs_60s_cv,Bwd Packet Length Mean
+benign,benign,30.34833929379781,0.9999999,0.17400336,"hs_300s_ndst, Fwd Act Data Pkts, hp_300s_nports",1.799195,1.0876826,1.0101635,hs_300s_ndst,Fwd Act Data Pkts,hp_300s_nports
+benign,benign,41.25843466122945,0.999998,0.60964155,"hs_60s_cv, hs_300s_nports, Down/Up Ratio",9.846883,2.9525692,2.380777,hs_60s_cv,hs_300s_nports,Down/Up Ratio
+benign,benign,24.939030707677208,0.99998605,0.14110413,"Packet Length Std, Packet Length Variance, hp_60s_cv",2.6481698,2.5517375,0.86253875,Packet Length Std,Packet Length Variance,hp_60s_cv
+benign,benign,30.606666666666666,1.0,0.17704132,"hs_300s_cv, hp_300s_nports, hs_60s_cv",3.8401666,2.079889,1.4373832,hs_300s_cv,hp_300s_nports,hs_60s_cv
+benign,benign,6.875000000000001,1.0,0.09499249,"hs_60s_ndst, hs_300s_ndst, hp_60s_cv",1.3549374,1.3318119,1.0127332,hs_60s_ndst,hs_300s_ndst,hp_60s_cv
+benign,benign,30.86867767969767,0.9989598,0.18022276,"hs_300s_ndst, hs_60s_ndst, hp_60s_nports",3.2933147,2.091209,1.5634973,hs_300s_ndst,hs_60s_ndst,hp_60s_nports
+benign,benign,25.124999999999996,1.0,0.14189224,"hs_300s_ndst, hs_60s_ndst, hs_300s_cv",1.24708,1.2042013,0.9784235,hs_300s_ndst,hs_60s_ndst,hs_300s_cv
+benign,benign,26.781923796335853,0.99989486,0.14878647,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.9404849,1.920107,1.3022568,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,26.264024747212726,0.9999862,0.14646244,"Flow IAT Min, hs_60s_ndst, hs_300s_ndst",1.8719721,1.6501782,1.0138458,Flow IAT Min,hs_60s_ndst,hs_300s_ndst
+benign,benign,37.82833333333333,1.0,0.47109893,"FIN Flag Count, hs_300s_ndst, Bwd Segment Size Avg",4.7329774,1.79742,1.5399266,FIN Flag Count,hs_300s_ndst,Bwd Segment Size Avg
+benign,benign,27.561666666666667,1.0,0.15306924,"hp_60s_cv, hp_300s_cv, hs_300s_cv",2.3318336,1.5056826,1.1757526,hp_60s_cv,hp_300s_cv,hs_300s_cv
+benign,benign,26.39,1.0,0.14698227,"hs_60s_ndst, hp_60s_cv, hs_300s_ndst",2.6354299,2.2732103,1.4416746,hs_60s_ndst,hp_60s_cv,hs_300s_ndst
+benign,benign,15.301666666666666,1.0,0.11508547,"hs_300s_ndst, Dst Port, Flow Bytes/s",1.2923317,0.7172497,0.61301047,hs_300s_ndst,Dst Port,Flow Bytes/s
+benign,benign,26.55685740152995,0.9999962,0.14782806,"hs_300s_ndst, hs_60s_ndst, hp_60s_nflows",2.9932766,1.9850631,0.9134094,hs_300s_ndst,hs_60s_ndst,hp_60s_nflows
+benign,benign,6.376666666666667,1.0,0.09362868,"hs_300s_nflows, hs_300s_fail, hs_60s_nports",1.5968504,0.91315866,0.7215284,hs_300s_nflows,hs_300s_fail,hs_60s_nports
+benign,benign,41.25,1.0,0.6093837,"hs_60s_cv, FIN Flag Count, Fwd Seg Size Min",4.9019933,4.271865,3.3076968,hs_60s_cv,FIN Flag Count,Fwd Seg Size Min
+benign,benign,36.074062773386636,0.9999521,0.3471053,"hp_300s_ndst, hs_60s_nports, hs_300s_nports",9.188168,4.6135864,3.5059426,hp_300s_ndst,hs_60s_nports,hs_300s_nports
+benign,benign,1.03,1.0,0.0707682,"hs_300s_ndst, Dst Port, hs_60s_nflows",0.8711584,0.49428654,0.35092372,hs_300s_ndst,Dst Port,hs_60s_nflows
+benign,benign,49.075,1.0,1.8681772,"Down/Up Ratio, SYN Flag Count, Bwd IAT Std",77.95211,11.636904,6.047758,Down/Up Ratio,SYN Flag Count,Bwd IAT Std
+benign,benign,12.984847291310627,0.9999697,0.10996414,"Flow IAT Min, hs_60s_ndst, hs_300s_ndst",1.7083182,1.1530981,0.8936204,Flow IAT Min,hs_60s_ndst,hs_300s_ndst
+benign,benign,13.623333333333335,1.0,0.111310825,"Bwd IAT Min, hs_300s_nflows, hp_60s_nports",1.050372,0.8915455,0.82404625,Bwd IAT Min,hs_300s_nflows,hp_60s_nports
+benign,benign,46.03,1.0,0.87401587,"hs_300s_ndst, Subflow Bwd Bytes, Subflow Fwd Bytes",8.538644,6.155526,5.653875,hs_300s_ndst,Subflow Bwd Bytes,Subflow Fwd Bytes
+benign,benign,33.9353695487976,0.9999926,0.263282,"Flow IAT Min, Fwd IAT Std, Bwd IAT Std",6.3167977,1.3358587,1.0840333,Flow IAT Min,Fwd IAT Std,Bwd IAT Std
+benign,benign,48.971851441065475,0.9999963,1.7388879,"Subflow Fwd Packets, Down/Up Ratio, hp_300s_ndst",36.847908,15.958506,12.07323,Subflow Fwd Packets,Down/Up Ratio,hp_300s_ndst
+benign,benign,13.631744152704876,0.99999845,0.11132147,"hs_300s_ndst, hs_60s_ndst, hp_60s_nflows",2.5999885,1.5387828,0.88225037,hs_300s_ndst,hs_60s_ndst,hp_60s_nflows
+benign,benign,41.25833333333333,1.0,0.6096744,"Bwd IAT Min, Bwd Init Win Bytes, hs_60s_cv",5.4625216,3.6137567,3.4318647,Bwd IAT Min,Bwd Init Win Bytes,hs_60s_cv
+benign,benign,44.71333333333333,1.0,0.78804475,"Bwd Init Win Bytes, hs_60s_cv, hp_60s_fail",6.373686,4.406134,3.3288822,Bwd Init Win Bytes,hs_60s_cv,hp_60s_fail
+benign,benign,18.620102157592775,0.99989796,0.12245684,"Flow IAT Min, Flow IAT Std, hs_300s_ndst",2.3004029,1.7791123,1.0451366,Flow IAT Min,Flow IAT Std,hs_300s_ndst
+benign,benign,46.02,1.0,0.87322384,"FIN Flag Count, Idle Std, Bwd Packet Length Mean",5.8419895,3.8361347,3.8158083,FIN Flag Count,Idle Std,Bwd Packet Length Mean
+benign,benign,2.1857055981953937,0.99995255,0.07853784,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",1.1221542,0.99798685,0.6187523,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,13.123333333333335,1.0,0.11028315,"hs_60s_nports, hs_300s_nports, hp_60s_cv",2.045398,1.4539028,0.9871026,hs_60s_nports,hs_300s_nports,hp_60s_cv
+benign,benign,23.686666666666667,1.0,0.13681184,"hs_300s_fail, hs_300s_ndst, hp_60s_nports",2.3270195,1.5639663,1.30996,hs_300s_fail,hs_300s_ndst,hp_60s_nports
+benign,benign,4.550005960464477,0.9999999,0.088309325,"hs_60s_ndst, hs_300s_cv, Bwd IAT Min",1.2923857,0.88324344,0.8665929,hs_60s_ndst,hs_300s_cv,Bwd IAT Min
+benign,benign,43.525000000000006,1.0,0.72195536,"Fwd Bulk Rate Avg, hs_300s_fail, Fwd Packet/Bulk Avg",5.031616,4.7283278,4.621214,Fwd Bulk Rate Avg,hs_300s_fail,Fwd Packet/Bulk Avg
+benign,benign,48.010000000000005,1.0,1.1099972,"hs_60s_cv, FIN Flag Count, Active Std",8.868893,6.050541,5.1749225,hs_60s_cv,FIN Flag Count,Active Std
+benign,benign,21.83931680997213,0.99998033,0.13097411,"hs_60s_cv, hs_300s_nflows, hs_300s_nports",2.396303,2.2875104,1.7197117,hs_60s_cv,hs_300s_nflows,hs_300s_nports
+benign,benign,39.82001788139343,0.99999964,0.55280966,"hs_60s_cv, Idle Std, Active Std",7.2583103,5.2439566,4.6247163,hs_60s_cv,Idle Std,Active Std
+benign,benign,7.056738192240397,0.99999857,0.09549189,"hs_60s_ndst, hs_300s_ndst, hp_60s_nflows",1.5443969,1.3267337,0.59113246,hs_60s_ndst,hs_300s_ndst,hp_60s_nflows
+benign,benign,9.352763392130534,0.99997807,0.10149762,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.6809765,1.2489455,1.0595186,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,3.7533333333333334,1.0,0.08541736,"hs_300s_nflows, hs_60s_cv, hp_300s_cv",0.89248085,0.8165301,0.8009784,hs_300s_nflows,hs_60s_cv,hp_300s_cv
+benign,benign,21.471029726664227,0.99991274,0.12985085,"Flow IAT Min, hp_60s_cv, Flow IAT Std",2.5893865,1.6257985,1.2589399,Flow IAT Min,hp_60s_cv,Flow IAT Std
+benign,benign,10.54322472413381,0.9998022,0.104479656,"hs_300s_ndst, Flow IAT Min, hp_60s_nports",1.3298954,1.1014235,1.0977448,hs_300s_ndst,Flow IAT Min,hp_60s_nports
+benign,benign,33.201767994562786,0.999998,0.24745211,"Flow IAT Min, Fwd IAT Std, Idle Std",4.047964,1.694057,1.2449967,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,1.645,1.0,0.075403385,"hp_60s_nports, hs_60s_ndst, hs_300s_nflows",0.8570267,0.84268755,0.74742836,hp_60s_nports,hs_60s_ndst,hs_300s_nflows
+benign,benign,20.032250792185465,0.9999883,0.12607041,"hs_300s_ndst, Flow IAT Min, Flow IAT Std",1.9225621,1.2423694,0.7999827,hs_300s_ndst,Flow IAT Min,Flow IAT Std
+benign,benign,9.595908479690552,0.99968183,0.10211643,"Flow IAT Min, hs_60s_ndst, Flow IAT Std",1.4708527,1.36613,0.7857899,Flow IAT Min,hs_60s_ndst,Flow IAT Std
+benign,benign,31.9832649008433,0.99986804,0.2053179,"Packet Length Std, hp_60s_nflows, Packet Length Variance",2.305844,2.2204738,2.1382134,Packet Length Std,hp_60s_nflows,Packet Length Variance
+benign,benign,28.59333333333333,1.0,0.15943122,"hp_60s_cv, hs_300s_cv, hs_60s_ndst",1.7920151,1.7047222,1.1906724,hp_60s_cv,hs_300s_cv,hs_60s_ndst
+benign,benign,15.275059604644776,0.9999988,0.11502677,"hs_300s_cv, hp_60s_cv, hs_60s_cv",2.3598242,1.9831449,0.94982415,hs_300s_cv,hp_60s_cv,hs_60s_cv
+benign,benign,10.446666666666667,1.0,0.104244955,"hs_300s_ndst, hp_300s_nports, hs_60s_ndst",0.9946026,0.869079,0.84334326,hs_300s_ndst,hp_300s_nports,hs_60s_ndst
+benign,benign,6.926666666666667,1.0,0.09516428,"hs_60s_nflows, hp_60s_nflows, hp_300s_nports",1.9129657,1.2868972,0.9986934,hs_60s_nflows,hp_60s_nflows,hp_300s_nports
+benign,benign,47.876666666666665,1.0,1.0800154,"hs_60s_cv, Bwd Packet Length Mean, Bwd Segment Size Avg",12.107083,5.0173416,4.9118896,hs_60s_cv,Bwd Packet Length Mean,Bwd Segment Size Avg
+benign,benign,30.690935792922975,0.9999813,0.1781051,"Flow IAT Min, Flow IAT Std, Dst Port",3.3775084,1.6462796,1.2847866,Flow IAT Min,Flow IAT Std,Dst Port
+benign,suspicious-unknown,34.179539079666135,0.9988092,0.2677847,"Bwd IAT Std, Down/Up Ratio, Fwd IAT Min",1.8425751,1.3002086,1.2015109,Bwd IAT Std,Down/Up Ratio,Fwd IAT Min
+benign,benign,46.09666666666667,1.0,0.87928563,"Bwd Init Win Bytes, Bwd Segment Size Avg, hs_60s_cv",8.635237,5.030711,4.8779416,Bwd Init Win Bytes,Bwd Segment Size Avg,hs_60s_cv
+benign,benign,20.700431416829428,0.99995804,0.12779167,"Flow IAT Min, hp_60s_nports, hs_300s_ndst",1.2063807,1.0304295,0.9911741,Flow IAT Min,hp_60s_nports,hs_300s_ndst
+benign,benign,14.545015014012655,0.99986637,0.113360524,"hs_300s_ndst, hp_60s_nflows, hs_60s_ndst",2.177644,1.2269328,0.9902822,hs_300s_ndst,hp_60s_nflows,hs_60s_ndst
+benign,benign,29.96340485890706,0.99999857,0.16984257,"hs_60s_cv, hs_300s_cv, hp_60s_cv",2.9462292,2.2293074,1.1385161,hs_60s_cv,hs_300s_cv,hp_60s_cv
+benign,benign,26.948351214726767,0.99999964,0.14970951,"hp_60s_cv, hp_300s_cv, hs_60s_fail",2.2813818,1.2843455,1.13131,hp_60s_cv,hp_300s_cv,hs_60s_fail
+benign,benign,46.19333333333333,1.0,0.8870563,"RST Flag Count, Subflow Fwd Bytes, Fwd Segment Size Avg",15.577725,10.909191,5.6416397,RST Flag Count,Subflow Fwd Bytes,Fwd Segment Size Avg
+benign,benign,37.95,1.0,0.4770612,"FIN Flag Count, hs_60s_cv, Bwd PSH Flags",4.729952,1.5580552,1.5440727,FIN Flag Count,hs_60s_cv,Bwd PSH Flags
+benign,benign,16.211622188886007,0.9997342,0.11695529,"hs_300s_ndst, hs_60s_ndst, hs_300s_cv",1.3273774,1.1581107,1.1216658,hs_300s_ndst,hs_60s_ndst,hs_300s_cv
+benign,benign,34.20007748603821,0.99999845,0.26959264,"Flow IAT Min, Fwd IAT Std, Idle Std",2.936414,1.4092543,1.2897137,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,12.696791836420696,0.9999975,0.10927915,"Flow IAT Min, Flow IAT Std, hp_300s_nports",2.4559753,1.0610237,0.78409034,Flow IAT Min,Flow IAT Std,hp_300s_nports
+benign,benign,40.18833333333333,1.0,0.56785244,"hs_60s_cv, Bwd Init Win Bytes, hp_60s_nports",6.849406,5.646189,3.0326953,hs_60s_cv,Bwd Init Win Bytes,hp_60s_nports
+benign,benign,13.131857401529947,0.9999962,0.11029543,"hs_300s_fail, hs_60s_cv, Fwd Act Data Pkts",1.0331688,0.78191566,0.7208006,hs_300s_fail,hs_60s_cv,Fwd Act Data Pkts
+benign,benign,46.31166666666667,1.0,0.89882994,"Fwd PSH Flags, Bwd PSH Flags, Down/Up Ratio",7.2644243,6.434969,4.833301,Fwd PSH Flags,Bwd PSH Flags,Down/Up Ratio
+benign,benign,39.8356377696991,0.99998724,0.5535068,"Down/Up Ratio, hs_300s_ndst, hs_300s_nflows",4.6266136,4.079959,2.7640812,Down/Up Ratio,hs_300s_ndst,hs_300s_nflows
+benign,benign,35.41012516975403,0.9999975,0.30291966,"Flow IAT Min, Fwd IAT Std, Idle Std",6.7301736,1.8056506,1.607759,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,8.513794552485148,0.99995744,0.09941113,"Flow IAT Min, Flow IAT Std, hp_60s_nports",2.2445745,1.3022062,0.8233643,Flow IAT Min,Flow IAT Std,hp_60s_nports
+benign,benign,38.86000596046448,0.9999999,0.51354146,"hs_300s_nports, hs_300s_ndst, Packet Length Std",9.220732,4.687774,4.30733,hs_300s_nports,hs_300s_ndst,Packet Length Std
+benign,benign,39.373333333333335,1.0,0.53327197,"FIN Flag Count, Bwd Segment Size Avg, Fwd IAT Min",4.546648,3.2013874,3.0569346,FIN Flag Count,Bwd Segment Size Avg,Fwd IAT Min
+benign,benign,18.271096725463867,0.99997807,0.12164647,"Flow IAT Min, hp_60s_cv, Flow IAT Std",1.6558068,1.162626,1.1352092,Flow IAT Min,hp_60s_cv,Flow IAT Std
+benign,benign,2.0183333333333335,1.0,0.07752594,"hs_300s_ndst, hs_300s_cv, hp_60s_nports",0.6873163,0.65039337,0.49711946,hs_300s_ndst,hs_300s_cv,hp_60s_nports
+benign,benign,15.909060509999593,0.99998546,0.11634999,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.5305232,1.2955284,1.0146455,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,12.38999034245809,0.99996686,0.10863788,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",1.7612002,1.0896626,1.029404,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,31.393333333333334,1.0,0.19055463,"hs_300s_ndst, Fwd Act Data Pkts, hs_60s_ndst",1.5445122,1.1664081,0.8977355,hs_300s_ndst,Fwd Act Data Pkts,hs_60s_ndst
+benign,benign,15.321666666666667,1.0,0.115133636,"hp_60s_cv, hs_60s_cv, hs_60s_ndst",2.4717665,1.3741288,0.899304,hp_60s_cv,hs_60s_cv,hs_60s_ndst
+benign,benign,8.811672627131143,0.9999999,0.10015372,"hp_60s_cv, hs_60s_nports, hs_60s_ndst",3.2960186,1.1198306,0.8592058,hp_60s_cv,hs_60s_nports,hs_60s_ndst
+benign,benign,33.8084763844808,0.99999714,0.26109114,"Flow IAT Min, Fwd IAT Std, SYN Flag Count",2.8906515,1.4601234,1.1464884,Flow IAT Min,Fwd IAT Std,SYN Flag Count
+benign,benign,19.090550964673362,0.99955565,0.12353104,"hp_60s_nports, hs_300s_ndst, Flow IAT Min",1.2588091,1.2454904,1.0340644,hp_60s_nports,hs_300s_ndst,Flow IAT Min
+benign,benign,25.51336313565572,0.9999994,0.14333758,"hs_60s_cv, hs_60s_nflows, hp_300s_cv",2.8281276,1.3958188,1.2403442,hs_60s_cv,hs_60s_nflows,hp_300s_cv
+benign,benign,14.233333333333334,1.0,0.112651914,"hs_300s_cv, hp_60s_cv, hp_300s_cv",1.1282862,1.0235589,1.0179147,hs_300s_cv,hp_60s_cv,hp_300s_cv
+benign,benign,39.17666666666666,1.0,0.52669096,"FIN Flag Count, Fwd IAT Min, Idle Std",4.477846,3.6206431,3.4283476,FIN Flag Count,Fwd IAT Min,Idle Std
+benign,benign,16.96036358833313,0.9999927,0.11863862,"hs_300s_cv, hp_60s_cv, hs_300s_fail",2.4380317,1.1039757,1.0802941,hs_300s_cv,hp_60s_cv,hs_300s_fail
+benign,benign,12.55716591199239,0.99992335,0.10898946,"Flow IAT Min, hs_60s_ndst, hs_300s_ndst",1.582903,1.2497705,1.1282771,Flow IAT Min,hs_60s_ndst,hs_300s_ndst
+benign,benign,36.103351214726764,0.99999964,0.3494991,"Idle Std, Flow IAT Min, Bwd IAT Std",5.243292,3.7161891,2.2468085,Idle Std,Flow IAT Min,Bwd IAT Std
+benign,benign,32.71501788139343,0.99999964,0.23256932,"Packet Length Std, Packet Length Variance, hs_60s_nports",2.446988,2.4063995,1.8743682,Packet Length Std,Packet Length Variance,hs_60s_nports
+benign,benign,15.27628602663676,0.9999076,0.11502104,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",2.16799,1.39742,1.0199475,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,41.125,1.0,0.60490644,"Bwd Segment Size Avg, Bwd Packet Length Mean, Idle Std",4.5359793,4.3439817,3.2025602,Bwd Segment Size Avg,Bwd Packet Length Mean,Idle Std
+benign,benign,16.02166666666667,1.0,0.11657442,"hs_60s_fail, hs_60s_nports, Bwd IAT Min",1.2566754,1.048071,0.9609172,hs_60s_fail,hs_60s_nports,Bwd IAT Min
+benign,benign,30.73171435038249,0.99999905,0.17881052,"Flow IAT Min, hp_60s_cv, hs_300s_nports",2.4273524,1.5862021,1.4439751,Flow IAT Min,hp_60s_cv,hs_300s_nports
+benign,benign,5.198333333333333,1.0,0.09040588,"hs_60s_cv, hs_300s_nflows, hp_300s_cv",1.1901724,0.79560715,0.7615218,hs_60s_cv,hs_300s_nflows,hp_300s_cv
+benign,benign,20.961052134831746,0.9998456,0.12849517,"hs_300s_ndst, hs_60s_ndst, Flow IAT Min",2.0110567,1.6933256,1.1734508,hs_300s_ndst,hs_60s_ndst,Flow IAT Min
+benign,suspicious-unknown,49.79002859433492,0.9996661,4.110904,"Subflow Bwd Packets, hs_300s_fail, Fwd Seg Size Min",101.53658,41.7489,39.701366,Subflow Bwd Packets,hs_300s_fail,Fwd Seg Size Min
+benign,benign,40.415,1.0,0.57636946,"hs_60s_cv, RST Flag Count, Bwd IAT Min",8.801731,4.2633944,3.0218468,hs_60s_cv,RST Flag Count,Bwd IAT Min
+benign,benign,43.765,1.0,0.73534673,"hs_300s_fail, hs_60s_fail, Fwd Packet/Bulk Avg",5.7572484,5.1103086,4.9185305,hs_300s_fail,hs_60s_fail,Fwd Packet/Bulk Avg
+benign,benign,42.983333333333334,1.0,0.69553906,"hs_300s_fail, hs_60s_fail, Fwd Packet/Bulk Avg",6.1508718,5.938459,4.4064617,hs_300s_fail,hs_60s_fail,Fwd Packet/Bulk Avg
+benign,benign,38.403333333333336,1.0,0.49614263,"hs_60s_cv, FIN Flag Count, hs_300s_cv",4.2159553,3.225588,2.3213334,hs_60s_cv,FIN Flag Count,hs_300s_cv
+benign,benign,11.973345254262288,0.99999976,0.10773103,"hp_60s_cv, hs_300s_cv, hs_60s_ndst",2.3081844,1.822315,0.97893035,hp_60s_cv,hs_300s_cv,hs_60s_ndst
+benign,benign,34.33001788139343,0.99999964,0.27306247,"Flow IAT Min, Fwd IAT Std, Idle Std",3.143735,1.682677,1.3414007,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,5.083228308359782,0.99996877,0.090025894,"Flow IAT Min, hs_300s_ndst, hp_60s_nflows",1.0221874,0.95514846,0.91219914,Flow IAT Min,hs_300s_ndst,hp_60s_nflows
+benign,benign,40.51699449221293,0.99999344,0.5809835,"Fwd Bulk Rate Avg, Fwd Bytes/Bulk Avg, Fwd Packet/Bulk Avg",3.933616,3.6159706,3.5091567,Fwd Bulk Rate Avg,Fwd Bytes/Bulk Avg,Fwd Packet/Bulk Avg
+benign,benign,48.8,1.0,1.5677263,"hp_300s_nports, hs_300s_nports, hs_300s_fail",16.906588,11.5566025,11.510515,hp_300s_nports,hs_300s_nports,hs_300s_fail
+benign,benign,12.075096197128296,0.9998981,0.10791129,"Flow IAT Min, hs_60s_ndst, hs_300s_ndst",1.5632422,1.1735432,1.1523877,Flow IAT Min,hs_60s_ndst,hs_300s_ndst
+benign,benign,16.560303983688353,0.9999939,0.117743425,"hp_60s_cv, hs_300s_cv, hp_300s_cv",2.6179245,1.3755596,1.3135377,hp_60s_cv,hs_300s_cv,hp_300s_cv
+benign,benign,3.068895880381266,0.9999554,0.082738616,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.3068068,1.058375,0.82772595,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,49.07171435038249,0.99999905,1.8590753,"Subflow Fwd Packets, Down/Up Ratio, hs_300s_fail",39.24945,18.529198,15.181184,Subflow Fwd Packets,Down/Up Ratio,hs_300s_fail
+benign,benign,13.49143239657084,0.9995047,0.11100763,"Flow IAT Min, hp_60s_nports, Flow IAT Std",1.6347127,1.2175586,1.193676,Flow IAT Min,hp_60s_nports,Flow IAT Std
+benign,benign,35.457071978251136,0.9999919,0.30490103,"Flow IAT Min, Fwd IAT Std, Idle Std",4.1539965,1.3112968,1.0856434,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,41.870000000000005,1.0,0.6397234,"FIN Flag Count, FWD Init Win Bytes, RST Flag Count",4.0497985,2.970453,2.6198502,FIN Flag Count,FWD Init Win Bytes,RST Flag Count
+benign,benign,16.186184811592103,0.9997763,0.11688401,"Flow IAT Min, hs_60s_ndst, Flow IAT Std",1.4370987,1.2866348,0.93355924,Flow IAT Min,hs_60s_ndst,Flow IAT Std
+benign,benign,6.300399351119995,0.999992,0.09339124,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.4124593,1.4038901,0.843139,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,17.078033498128256,0.999506,0.11885433,"hs_300s_ndst, hs_60s_ndst, hp_60s_nports",1.7598785,1.4948484,1.2202334,hs_300s_ndst,hs_60s_ndst,hp_60s_nports
+benign,benign,10.16972664833069,0.99990547,0.10352004,"Flow IAT Min, hp_60s_cv, hs_300s_ndst",1.3262254,0.91865057,0.8837766,Flow IAT Min,hp_60s_cv,hs_300s_ndst
+benign,benign,9.753333333333334,1.0,0.10250728,"hs_60s_nflows, hs_300s_ndst, hs_300s_cv",0.93738645,0.855518,0.73133665,hs_60s_nflows,hs_300s_ndst,hs_300s_cv
+benign,benign,3.961690508524577,0.9999995,0.08633827,"hs_300s_ndst, hs_60s_ndst, hs_300s_fail",1.7149345,1.1706843,0.5822449,hs_300s_ndst,hs_60s_ndst,hs_300s_fail
+benign,benign,42.089999999999996,1.0,0.65084493,"Bwd Segment Size Avg, Bwd Packet Length Mean, FIN Flag Count",5.9031343,5.278716,4.0122814,Bwd Segment Size Avg,Bwd Packet Length Mean,FIN Flag Count
+benign,benign,20.40441681702932,0.99977833,0.12699565,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.631545,1.6243056,1.19596,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,40.52691104571024,0.9999951,0.5813721,"Fwd Bulk Rate Avg, hp_300s_fail, hp_60s_fail",3.9846482,3.9394684,3.6376855,Fwd Bulk Rate Avg,hp_300s_fail,hp_60s_fail
+benign,benign,26.586762034098303,0.9999981,0.14793222,"hp_60s_cv, hs_60s_nflows, hp_300s_cv",3.5317147,1.6684384,1.0377446,hp_60s_cv,hs_60s_nflows,hp_300s_cv
+benign,benign,10.253333333333334,1.0,0.103749275,"hs_60s_nflows, hp_60s_nflows, hs_300s_cv",1.518703,1.0097657,0.93582314,hs_60s_nflows,hp_60s_nflows,hs_300s_cv
+benign,benign,18.248333333333335,1.0,0.12156782,"hp_60s_cv, hs_300s_ndst, hs_60s_nflows",2.3781102,1.577081,1.0284106,hp_60s_cv,hs_300s_ndst,hs_60s_nflows
+benign,benign,8.561672627131143,0.9999999,0.099543855,"hp_300s_nports, hp_60s_nflows, hs_60s_nflows",2.4743667,1.0337795,0.886866,hp_300s_nports,hp_60s_nflows,hs_60s_nflows
+benign,benign,49.0504768371582,0.99999046,1.831616,"Subflow Fwd Packets, Dst Port, hs_300s_fail",40.099262,25.035236,20.396734,Subflow Fwd Packets,Dst Port,hs_300s_fail
+benign,benign,2.183333333333333,1.0,0.0785817,"hp_60s_nports, Bwd IAT Min, Flow Bytes/s",0.8912968,0.56592464,0.4589713,hp_60s_nports,Bwd IAT Min,Flow Bytes/s
+benign,benign,24.185000000000002,1.0,0.13847746,"hp_300s_nports, hs_60s_nflows, hp_60s_nflows",2.991864,2.2334285,1.463118,hp_300s_nports,hs_60s_nflows,hp_60s_nflows
+benign,benign,44.765,1.0,0.79075986,"hp_300s_nports, hs_60s_fail, hs_300s_fail",10.945392,8.369854,5.6759267,hp_300s_nports,hs_60s_fail,hs_300s_fail
+benign,benign,40.04,1.0,0.5619174,"FIN Flag Count, Fwd Act Data Pkts, Fwd Seg Size Min",3.901947,3.2883103,2.58545,FIN Flag Count,Fwd Act Data Pkts,Fwd Seg Size Min
+benign,benign,8.540298023223878,0.99999404,0.09951101,"hp_60s_cv, hs_60s_fail, Bwd IAT Min",1.414396,0.7923031,0.75817597,hp_60s_cv,hs_60s_fail,Bwd IAT Min
+benign,benign,48.95666666666666,1.0,1.7203888,"Fwd Bulk Rate Avg, hs_300s_nports, Fwd Bytes/Bulk Avg",21.38849,16.089537,10.830264,Fwd Bulk Rate Avg,hs_300s_nports,Fwd Bytes/Bulk Avg
+benign,benign,18.6384171183904,0.9995983,0.122459956,"hs_300s_ndst, hp_60s_nflows, hp_60s_nports",1.9517018,1.3214128,1.2831329,hs_300s_ndst,hp_60s_nflows,hp_60s_nports
+benign,benign,12.321905085245769,0.99999523,0.108464204,"hs_300s_nflows, hp_60s_cv, hs_60s_nports",1.6447002,1.6413554,1.1860352,hs_300s_nflows,hp_60s_cv,hs_60s_nports
+benign,benign,19.57267862478892,0.99977976,0.12474035,"hs_60s_ndst, hs_300s_ndst, hp_60s_nflows",1.6547751,1.5496736,1.3774656,hs_60s_ndst,hs_300s_ndst,hp_60s_nflows
+benign,benign,32.21055432319641,0.9999889,0.21273185,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",2.5459595,2.1971285,1.5557178,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,8.026551984151205,0.9999356,0.09814827,"Flow IAT Min, hs_300s_ndst, hs_60s_ndst",1.5431246,1.2064241,0.9752784,Flow IAT Min,hs_300s_ndst,hs_60s_ndst
+benign,benign,0.7583333333333333,1.0,0.06808688,"hs_300s_cv, hs_60s_nflows, Flow IAT Std",0.71191376,0.584381,0.52921593,hs_300s_cv,hs_60s_nflows,Flow IAT Std
+benign,benign,11.379999999999999,1.0,0.106411204,"hs_300s_ndst, hs_60s_ndst, hp_300s_nports",1.082626,0.9807464,0.8865099,hs_300s_ndst,hs_60s_ndst,hp_300s_nports
+benign,benign,5.738333333333333,1.0,0.09192073,"hp_60s_nports, Flow Bytes/s, Bwd IAT Min",0.877631,0.5640304,0.54219383,hp_60s_nports,Flow Bytes/s,Bwd IAT Min
+benign,benign,46.434999999999995,1.0,0.90876776,"hs_60s_cv, Bwd IAT Min, RST Flag Count",12.616376,6.0661826,5.929646,hs_60s_cv,Bwd IAT Min,RST Flag Count
+benign,benign,24.17500596046448,0.9999999,0.13843948,"hp_60s_cv, hp_300s_cv, hs_60s_nflows",1.758139,0.8784079,0.75348157,hp_60s_cv,hp_300s_cv,hs_60s_nflows
+benign,benign,2.6250178813934326,0.99999964,0.080890834,"hs_60s_ndst, hs_300s_cv, hs_300s_ndst",1.0427963,1.0034713,0.7240717,hs_60s_ndst,hs_300s_cv,hs_300s_ndst
+benign,benign,40.115,1.0,0.5649,"Bwd Segment Size Avg, hs_300s_cv, Bwd Packet Length Mean",4.1035953,4.032714,3.7300158,Bwd Segment Size Avg,hs_300s_cv,Bwd Packet Length Mean
+benign,benign,28.678600120544434,0.999928,0.16015199,"hs_60s_ndst, Flow IAT Min, hs_300s_ndst",1.5044041,1.4150529,1.2855333,hs_60s_ndst,Flow IAT Min,hs_300s_ndst
+benign,benign,10.11017141977946,0.9999299,0.10339112,"Flow IAT Min, hp_60s_cv, hs_300s_ndst",1.3154478,0.9872886,0.9535694,Flow IAT Min,hp_60s_cv,hs_300s_ndst
+benign,benign,27.40207197825114,0.9999919,0.15217066,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",2.168082,1.5939804,0.85881937,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,22.41703621546427,0.9999926,0.1327507,"hs_300s_ndst, hs_60s_ndst, hp_60s_nflows",3.56078,1.7342784,1.1328894,hs_300s_ndst,hs_60s_ndst,hp_60s_nflows
+benign,benign,10.221666666666666,1.0,0.1036635,"hs_300s_nflows, hp_300s_nflows, Flow Bytes/s",2.0798993,0.67299384,0.62321687,hs_300s_nflows,hp_300s_nflows,Flow Bytes/s
+benign,benign,30.043375056584676,0.99999917,0.17070307,"hs_300s_cv, hp_300s_cv, hs_60s_cv",5.940895,2.3535478,0.8056081,hs_300s_cv,hp_300s_cv,hs_60s_cv
+benign,benign,46.19333333333333,1.0,0.88729906,"hs_300s_fail, hs_60s_fail, Fwd Bytes/Bulk Avg",9.780988,9.10399,6.272914,hs_300s_fail,hs_60s_fail,Fwd Bytes/Bulk Avg
+benign,benign,30.49370288213094,0.9999926,0.1753542,"Fwd IAT Std, Fwd IAT Min, Bwd IAT Std",1.3901974,1.1169467,1.0334475,Fwd IAT Std,Fwd IAT Min,Bwd IAT Std
+benign,benign,40.403333333333336,1.0,0.57601786,"Bwd Init Win Bytes, Fwd PSH Flags, hs_60s_cv",5.3991957,2.9707847,2.9177606,Bwd Init Win Bytes,Fwd PSH Flags,hs_60s_cv
+benign,benign,4.845065565109253,0.9999987,0.08923954,"hs_300s_ndst, hs_60s_ndst, hp_60s_nflows",1.98913,1.1898624,0.53185064,hs_300s_ndst,hs_60s_ndst,hp_60s_nflows
+benign,benign,32.490017881393435,0.99999964,0.224487,"hs_300s_fail, hs_300s_cv, hs_300s_nflows",3.3915057,1.6761769,1.5844775,hs_300s_fail,hs_300s_cv,hs_300s_nflows
+benign,benign,21.608320430119832,0.99940026,0.13020226,"hs_300s_ndst, hs_60s_ndst, hp_60s_nports",1.5477071,1.448305,1.2896734,hs_300s_ndst,hs_60s_ndst,hp_60s_nports
+benign,benign,46.075,1.0,0.8777778,"hs_60s_cv, Bwd Packet Length Mean, Bwd Segment Size Avg",12.497429,5.3800745,5.1514506,hs_60s_cv,Bwd Packet Length Mean,Bwd Segment Size Avg
+benign,benign,21.46082850456238,0.99998343,0.12982565,"hs_300s_ndst, Flow IAT Min, Flow IAT Std",2.0653372,1.685659,1.1223348,hs_300s_ndst,Flow IAT Min,Flow IAT Std
+benign,benign,3.7533869775136313,0.9999989,0.08541585,"hs_60s_ndst, hs_300s_ndst, hs_60s_nports",1.1007885,0.85989654,0.7992525,hs_60s_ndst,hs_300s_ndst,hs_60s_nports
+benign,benign,11.458357175191242,0.9999995,0.10661458,"hs_300s_nports, hs_60s_nflows, hp_60s_cv",1.2990861,1.1885989,0.8282094,hs_300s_nports,hs_60s_nflows,hp_60s_cv
+benign,benign,3.287960087458293,0.99997413,0.083559036,"Flow IAT Min, Flow IAT Std, hp_60s_nflows",1.1229646,0.6648006,0.5463859,Flow IAT Min,Flow IAT Std,hp_60s_nflows
+benign,benign,13.986666666666666,1.0,0.11204047,"hs_300s_cv, hs_60s_ndst, hp_300s_nports",1.5898755,1.1385534,1.0271246,hs_300s_cv,hs_60s_ndst,hp_300s_nports
+benign,benign,45.78,1.0,0.8560078,"Bwd Segment Size Avg, Bwd Packet Length Mean, hs_60s_cv",5.167126,4.9951115,4.1520386,Bwd Segment Size Avg,Bwd Packet Length Mean,hs_60s_cv
+benign,benign,30.571182282765708,0.999243,0.17589203,"hs_300s_ndst, hs_300s_nports, hp_60s_nports",3.0524843,2.8314211,1.719686,hs_300s_ndst,hs_300s_nports,hp_60s_nports
+benign,benign,45.29166666666667,1.0,0.822346,"RST Flag Count, hp_60s_fail, FIN Flag Count",6.6516676,6.449324,5.1405625,RST Flag Count,hp_60s_fail,FIN Flag Count
+benign,benign,47.425,1.0,1.0132693,"Fwd Seg Size Min, Subflow Fwd Bytes, FWD Init Win Bytes",50.130566,4.833579,4.076688,Fwd Seg Size Min,Subflow Fwd Bytes,FWD Init Win Bytes
+benign,benign,25.811726271311443,0.9999988,0.14451867,"hs_300s_nflows, hs_300s_cv, hp_300s_cv",3.3872423,2.8177614,1.1404439,hs_300s_nflows,hs_300s_cv,hp_300s_cv
+benign,benign,31.393339293797812,0.9999999,0.1905866,"hs_60s_cv, hs_300s_cv, hp_60s_cv",2.630484,2.503858,2.3891459,hs_60s_cv,hs_300s_cv,hp_60s_cv
+benign,benign,3.5283333333333333,1.0,0.084505945,"hp_60s_nports, Flow Bytes/s, hs_300s_nflows",1.172016,0.63919497,0.6237856,hp_60s_nports,Flow Bytes/s,hs_300s_nflows
+benign,benign,20.776666666666664,1.0,0.12803903,"hs_60s_nflows, hp_60s_nflows, hs_300s_ndst",3.659698,1.6589904,0.70497024,hs_60s_nflows,hp_60s_nflows,hs_300s_ndst
+benign,benign,5.8295478343963625,0.99990904,0.09223173,"hs_300s_ndst, hs_60s_ndst, hp_60s_nflows",1.264954,0.9873607,0.88032347,hs_300s_ndst,hs_60s_ndst,hp_60s_nflows
+benign,benign,27.916888033548993,0.9998956,0.15497439,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.825562,1.6223053,1.41998,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,13.857976535161336,0.99990714,0.111761466,"Flow IAT Min, Flow IAT Std, hs_300s_ndst",1.8690716,1.1679486,1.0052507,Flow IAT Min,Flow IAT Std,hs_300s_ndst
+benign,benign,40.593333333333334,1.0,0.58403987,"hp_60s_ndst, FIN Flag Count, hp_300s_ndst",3.6644564,3.6360264,3.2568798,hp_60s_ndst,FIN Flag Count,hp_300s_ndst
+benign,benign,36.978655198415126,0.99999356,0.4267492,"hp_60s_ndst, hs_60s_nports, Fwd Act Data Pkts",5.6625667,2.8170683,2.482434,hp_60s_ndst,hs_60s_nports,Fwd Act Data Pkts
+benign,benign,41.11666666666667,1.0,0.60452425,"hs_300s_nports, Fwd Seg Size Min, Bwd Segment Size Avg",3.3750548,3.0010238,2.7754626,hs_300s_nports,Fwd Seg Size Min,Bwd Segment Size Avg
+benign,benign,2.085,1.0,0.07798417,"hs_300s_ndst, hs_60s_ndst, Dst Port",0.6746017,0.6426811,0.62664944,hs_300s_ndst,hs_60s_ndst,Dst Port
+benign,benign,2.244277350107829,0.9999478,0.0789101,"Flow IAT Min, hs_60s_ndst, Flow IAT Std",1.3369546,0.784505,0.62730056,Flow IAT Min,hs_60s_ndst,Flow IAT Std
+benign,benign,21.367944469451906,0.9999411,0.1295758,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.867842,1.8044187,1.157736,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,45.711666666666666,1.0,0.8506737,"hs_60s_cv, Bwd Init Win Bytes, RST Flag Count",9.142221,8.675844,5.6736946,hs_60s_cv,Bwd Init Win Bytes,RST Flag Count
+benign,benign,28.071708389918008,0.99999917,0.15589313,"hs_60s_nflows, hp_60s_cv, hp_60s_nflows",2.3978713,1.8512696,0.9173656,hs_60s_nflows,hp_60s_cv,hp_60s_nflows
+benign,benign,39.745000000000005,1.0,0.54979104,"FIN Flag Count, hs_300s_nports, Packet Length Min",5.4861655,2.856167,2.4118762,FIN Flag Count,hs_300s_nports,Packet Length Min
+benign,benign,13.663333333333332,1.0,0.111372344,"hp_300s_nports, hs_60s_nflows, hs_300s_ndst",1.0478508,0.9997419,0.95715857,hp_300s_nports,hs_60s_nflows,hs_300s_ndst
+benign,benign,14.899462237358094,0.99981076,0.11417678,"Flow IAT Min, hp_60s_nports, hs_300s_ndst",1.6020484,1.1056466,1.0193286,Flow IAT Min,hp_60s_nports,hs_300s_ndst
+benign,benign,38.5967381922404,0.99999857,0.50327665,"FIN Flag Count, Bwd Segment Size Avg, Bwd IAT Min",3.8975806,1.9745023,1.7754145,FIN Flag Count,Bwd Segment Size Avg,Bwd IAT Min
+benign,benign,45.04666666666667,1.0,0.8057564,"Fwd Bulk Rate Avg, Fwd Packet/Bulk Avg, hs_60s_fail",5.460443,5.045298,4.965146,Fwd Bulk Rate Avg,Fwd Packet/Bulk Avg,hs_60s_fail
+benign,benign,20.837364041010538,0.99998605,0.12817185,"Flow IAT Min, hp_60s_nports, hs_300s_ndst",2.0080483,1.0660632,0.921729,Flow IAT Min,hp_60s_nports,hs_300s_ndst
+benign,benign,18.565642296473186,0.9999205,0.12234179,"Flow IAT Min, Flow IAT Std, hs_60s_ndst",2.5641556,1.6419611,0.91016424,Flow IAT Min,Flow IAT Std,hs_60s_ndst
+benign,benign,7.473604760169983,0.9997279,0.09652513,"hp_60s_nports, Flow IAT Min, hs_60s_ndst",1.1771462,0.9824605,0.98187464,hp_60s_nports,Flow IAT Min,hs_60s_ndst
+benign,benign,8.318333333333333,1.0,0.098949246,"hs_300s_ndst, hs_60s_ndst, Flow IAT Min",1.6236144,0.8262152,0.71248055,hs_300s_ndst,hs_60s_ndst,Flow IAT Min
+benign,benign,1.8716726271311441,0.9999999,0.07663701,"hs_60s_ndst, hp_60s_nports, hs_300s_ndst",0.9348503,0.82124597,0.74789053,hs_60s_ndst,hp_60s_nports,hs_300s_ndst
+benign,benign,22.116666666666667,1.0,0.13179295,"hp_60s_cv, hp_60s_nports, hs_300s_nflows",2.522157,1.8428282,0.936896,hp_60s_cv,hp_60s_nports,hs_300s_nflows
+benign,benign,17.571666666666665,1.0,0.11993811,"hs_300s_cv, hp_60s_cv, hs_60s_ndst",3.080824,1.3937092,0.7772274,hs_300s_cv,hp_60s_cv,hs_60s_ndst
+benign,benign,47.98001788139344,0.99999964,1.1018943,"hp_300s_nports, hs_60s_fail, hs_300s_nports",16.907034,12.285818,8.8746605,hp_300s_nports,hs_60s_fail,hs_300s_nports
+benign,benign,22.95833929379781,0.9999999,0.13453972,"hp_60s_cv, Bwd IAT Min, hs_60s_cv",1.9096663,1.451556,1.162022,hp_60s_cv,Bwd IAT Min,hs_60s_cv
+benign,benign,29.208369096120197,0.9999993,0.16397965,"hs_60s_nflows, hp_60s_nflows, hp_60s_fail",3.7084386,1.8710601,1.7195835,hs_60s_nflows,hp_60s_nflows,hp_60s_fail
+benign,benign,6.8966666666666665,1.0,0.09508672,"hs_300s_nports, hp_60s_nflows, hp_60s_cv",0.87783414,0.8429258,0.80231756,hs_300s_nports,hp_60s_nflows,hp_60s_cv
+benign,benign,46.39833333333333,1.0,0.9058419,"hs_300s_ndst, hp_300s_cv, hs_300s_nports",6.987461,6.9099345,5.956391,hs_300s_ndst,hp_300s_cv,hs_300s_nports
+benign,benign,9.22024437904358,0.9999951,0.101109244,"Flow IAT Min, hs_300s_ndst, hs_60s_nports",1.3622887,1.1033922,0.8585716,Flow IAT Min,hs_300s_ndst,hs_60s_nports
+benign,benign,6.867417685190837,0.999985,0.09498141,"hs_300s_ndst, Flow IAT Min, hs_60s_ndst",1.4674075,1.3569733,0.80322945,hs_300s_ndst,Flow IAT Min,hs_60s_ndst
+benign,benign,1.827036215464274,0.9999926,0.076383136,"Flow IAT Min, hs_60s_nports, Flow IAT Std",0.9792375,0.87854755,0.5980649,Flow IAT Min,hs_60s_nports,Flow IAT Std
+benign,benign,8.890369548797608,0.9999926,0.10028772,"Flow IAT Min, hs_300s_ndst, Flow IAT Std",2.1154385,1.0646361,0.9896201,Flow IAT Min,hs_300s_ndst,Flow IAT Std
+benign,benign,20.204534479777017,0.99984264,0.12642255,"Flow IAT Min, Flow IAT Std, hp_60s_nports",1.7930841,1.3506988,1.0517728,Flow IAT Min,Flow IAT Std,hp_60s_nports
+benign,benign,12.105,1.0,0.107982926,"hs_60s_nports, hp_60s_nports, hs_300s_nports",1.3521436,1.1744348,0.9765969,hs_60s_nports,hp_60s_nports,hs_300s_nports
+benign,benign,25.361666666666665,1.0,0.14280514,"hp_60s_cv, hs_60s_nflows, hs_300s_ndst",1.9832445,1.6036013,1.4400822,hp_60s_cv,hs_60s_nflows,hs_300s_ndst
+benign,benign,6.016696468989054,0.9999994,0.092652395,"hp_60s_cv, hp_300s_cv, hs_300s_cv",1.6028541,1.151593,0.7406197,hp_60s_cv,hp_300s_cv,hs_300s_cv
+benign,benign,38.85333333333333,1.0,0.5131571,"Bwd IAT Min, FIN Flag Count, Fwd IAT Min",4.859329,4.824077,3.457049,Bwd IAT Min,FIN Flag Count,Fwd IAT Min
+benign,benign,25.490000000000002,1.0,0.1432408,"hp_300s_nports, hs_60s_nflows, hp_60s_nflows",2.487695,2.0539334,1.6275084,hp_300s_nports,hs_60s_nflows,hp_60s_nflows
+benign,benign,5.292083899180095,0.99999166,0.09069832,"Flow IAT Min, hp_300s_nports, hs_60s_ndst",1.941396,0.9628161,0.88706607,Flow IAT Min,hp_300s_nports,hs_60s_ndst
+benign,benign,34.836696468989054,0.9999994,0.28495398,"Flow IAT Min, Fwd IAT Std, Idle Std",3.8583136,1.7634696,1.6323192,Flow IAT Min,Fwd IAT Std,Idle Std
+benign,benign,41.28,1.0,0.6107524,"Bwd Init Win Bytes, hs_60s_cv, FIN Flag Count",4.0255733,4.0079308,3.7395325,Bwd Init Win Bytes,hs_60s_cv,FIN Flag Count
+benign,benign,2.502024294535319,0.99999285,0.08033568,"hs_300s_ndst, hp_60s_nflows, hs_300s_fail",1.5449252,0.6664809,0.5726473,hs_300s_ndst,hp_60s_nflows,hs_300s_fail
+benign,benign,38.35667262713115,0.9999999,0.49418396,"hs_300s_nports, Flow IAT Min, Packet Length Std",6.8661747,4.520113,4.358382,hs_300s_nports,Flow IAT Min,Packet Length Std
+benign,benign,15.913333333333332,1.0,0.11636473,"hs_300s_nports, Dst Port, Packet Length Variance",1.2885445,0.7182916,0.5618402,hs_300s_nports,Dst Port,Packet Length Variance
+benign,benign,17.266666666666666,1.0,0.119359754,"hs_300s_nflows, Flow Bytes/s, Dst Port",1.810811,0.8258013,0.6505587,hs_300s_nflows,Flow Bytes/s,Dst Port
+benign,benign,11.228333333333333,1.0,0.10606217,"hp_300s_nports, hs_300s_nports, hs_300s_nflows",2.4390159,0.833125,0.6018203,hp_300s_nports,hs_300s_nports,hs_300s_nflows
+benign,benign,23.684303568204243,0.9997806,0.13677618,"Flow IAT Min, Flow IAT Std, hp_60s_nports",2.240143,1.3393389,1.2140142,Flow IAT Min,Flow IAT Std,hp_60s_nports
+benign,suspicious-unknown,49.90833333333333,1.0,4.8757334,"ECE Flag Count, CWR Flag Count, Fwd Bulk Rate Avg",102.97435,98.75209,43.73463,ECE Flag Count,CWR Flag Count,Fwd Bulk Rate Avg
+password,suspicious-unknown,52.944494005839026,0.92354345,1.9265692,"hs_300s_fail, Dst Port, hs_60s_fail",25.589907,12.617716,11.466987,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.3837837600708,0.9361243,1.9954977,"hs_300s_fail, Dst Port, hs_60s_fail",26.811724,12.3916235,12.2330265,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.870005895296735,0.9261332,1.9864386,"hs_300s_fail, Dst Port, hs_60s_fail",26.632872,12.6456175,12.059431,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.27748810450236,0.9167836,1.9125668,"hs_300s_fail, Dst Port, hs_60s_fail",25.209267,12.707225,11.274241,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.01225098609924,0.924055,2.0372403,"hs_300s_fail, hs_60s_fail, Dst Port",27.64857,12.709348,12.586298,hs_300s_fail,hs_60s_fail,Dst Port
+password,suspicious-unknown,53.63096594333649,0.9097807,1.9195683,"hs_300s_fail, Dst Port, hs_60s_fail",25.26185,12.727097,11.283138,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.41973078568776,0.91667205,2.0757153,"hs_300s_fail, hs_60s_fail, Dst Port",28.383282,13.168822,12.647832,hs_300s_fail,hs_60s_fail,Dst Port
+password,suspicious-unknown,53.3346377547582,0.9156739,1.9146979,"hs_300s_fail, Dst Port, hs_60s_fail",25.071854,12.689244,11.181815,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.29129034519195,0.8979742,1.9960703,"hs_300s_fail, Dst Port, hs_60s_fail",26.835629,12.808526,12.17138,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.604889628092444,0.91033554,1.9261287,"hs_300s_fail, Dst Port, hs_60s_fail",25.299603,12.716014,11.30601,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.62749725818634,0.91125005,1.9968739,"hs_300s_fail, Dst Port, hs_60s_fail",25.854311,12.729665,11.613196,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.508056944211326,0.9137055,2.0015936,"hs_300s_fail, Dst Port, hs_60s_fail",25.971128,12.695139,11.683903,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.7969280608495,0.9068281,1.9514655,"hs_300s_fail, Dst Port, hs_60s_fail",25.047754,12.751955,11.14563,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.62481929937999,0.89043695,1.9582065,"hs_300s_fail, Dst Port, hs_60s_fail",25.30568,12.877786,11.281761,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.376743570963534,0.91529846,1.954785,"hs_300s_fail, Dst Port, hs_60s_fail",25.017971,12.674528,11.141243,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.19930941104889,0.9198138,1.9962052,"hs_300s_fail, Dst Port, hs_60s_fail",25.69281,12.62781,11.528731,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.53264106591542,0.91211385,1.9506992,"hs_300s_fail, Dst Port, hs_60s_fail",24.924803,12.726711,11.094712,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.423139939308165,0.9142372,1.9489354,"hs_300s_fail, Dst Port, hs_60s_fail",24.884224,12.705402,11.078879,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.62681640466054,0.91023034,1.9534138,"hs_300s_fail, Dst Port, hs_60s_fail",24.973066,12.732312,11.107384,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.59748323758443,0.932217,2.0285206,"hs_300s_fail, Dst Port, hs_60s_fail",26.277283,12.403356,11.937114,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.71214969952901,0.9099237,2.0276582,"hs_300s_fail, Dst Port, hs_60s_fail",26.367968,12.778978,11.912184,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.14443631966908,0.92127794,2.0272357,"hs_300s_fail, Dst Port, hs_60s_fail",26.284407,12.641975,11.870303,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.49163526058197,0.9138673,1.9917871,"hs_300s_fail, Dst Port, hs_60s_fail",25.785595,12.721783,11.572478,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.32623888492585,0.8962752,1.9544089,"hs_300s_fail, Dst Port, hs_60s_fail",25.131445,12.83,11.185333,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.774503483772286,0.92730993,1.954481,"hs_300s_fail, Dst Port, hs_60s_fail",25.136566,12.489757,11.31202,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.5775768216451,0.91231513,1.9990246,"hs_300s_fail, Dst Port, hs_60s_fail",25.86886,12.799456,11.60186,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.75848484834036,0.92749697,1.9468536,"hs_300s_fail, Dst Port, hs_60s_fail",25.020374,12.48604,11.2586775,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.48967671712239,0.91277313,1.9438684,"hs_300s_fail, Dst Port, hs_60s_fail",24.965841,12.777887,11.120352,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.621821236610415,0.9115636,2.019324,"hs_300s_fail, Dst Port, hs_60s_fail",26.357779,12.805188,11.918116,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.394207240740464,0.9146492,1.940939,"hs_300s_fail, Dst Port, hs_60s_fail",24.923346,12.769489,11.107374,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.40360678037008,0.91459453,1.9462084,"hs_300s_fail, Dst Port, hs_60s_fail",24.990316,12.733295,11.131393,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.7903633260727,0.90699273,1.9544623,"hs_300s_fail, Dst Port, hs_60s_fail",25.201132,12.812041,11.226934,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.56325925509135,0.91146815,1.9499258,"hs_300s_fail, Dst Port, hs_60s_fail",25.042389,12.749482,11.145522,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.60925913969676,0.91054815,1.9502058,"hs_300s_fail, Dst Port, hs_60s_fail",25.089922,12.771139,11.163486,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.38973636786143,0.9162386,2.0209744,"hs_300s_fail, Dst Port, hs_60s_fail",26.266407,12.754966,11.867593,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.547052035331724,0.91175896,1.9482011,"hs_300s_fail, Dst Port, hs_60s_fail",24.962626,12.764576,11.117073,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.62384069919586,0.9102232,1.9485132,"hs_300s_fail, Dst Port, hs_60s_fail",24.954964,12.784802,11.112308,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.74683274428049,0.9278967,1.9554355,"hs_300s_fail, Dst Port, hs_60s_fail",25.094034,12.455309,11.283116,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.51790823141733,0.91247517,1.9547286,"hs_300s_fail, Dst Port, hs_60s_fail",25.080942,12.745377,11.169162,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.696938289006546,0.9088279,1.95392,"hs_300s_fail, Dst Port, hs_60s_fail",25.05995,12.80767,11.162616,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.48047549883525,0.9144238,2.020994,"hs_300s_fail, Dst Port, hs_60s_fail",26.262043,12.72994,11.863818,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.72276796181996,0.9083113,1.9528612,"hs_300s_fail, Dst Port, hs_60s_fail",25.023403,12.764633,11.130763,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.46771074612935,0.91341245,1.9524143,"hs_300s_fail, Dst Port, hs_60s_fail",24.969906,12.733544,11.111449,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.0471158138911,0.921791,1.9499028,"hs_300s_fail, Dst Port, hs_60s_fail",24.96185,12.630825,11.127089,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.52729969978333,0.913154,1.9915025,"hs_300s_fail, Dst Port, hs_60s_fail",25.771383,12.774377,11.578847,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.09500588258107,0.92086655,1.9506865,"hs_300s_fail, Dst Port, hs_60s_fail",24.958471,12.647581,11.124268,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.18773961861929,0.9189119,1.9461386,"hs_300s_fail, Dst Port, hs_60s_fail",24.896847,12.694883,11.092485,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.199085842768355,0.8987516,1.9501588,"hs_300s_fail, Dst Port, hs_60s_fail",25.137249,12.884648,11.198305,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.799899352391556,0.9067687,1.9540752,"hs_300s_fail, Dst Port, hs_60s_fail",25.127754,12.776347,11.190666,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.61688329060872,0.910429,1.9520969,"hs_300s_fail, Dst Port, hs_60s_fail",25.051014,12.779865,11.1467705,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.84050799687703,0.9059565,1.9518561,"hs_300s_fail, Dst Port, hs_60s_fail",25.011278,12.813186,11.128196,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,49.54991385936737,0.9935017,2.050339,"hs_300s_fail, RST Flag Count, Dst Port",23.288055,14.389233,13.222139,hs_300s_fail,RST Flag Count,Dst Port
+password,suspicious-unknown,53.403123153050736,0.9147042,1.951067,"hs_300s_fail, Dst Port, hs_60s_fail",24.96841,12.72925,11.132841,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.657778037389114,0.9096111,1.9517038,"hs_300s_fail, Dst Port, hs_60s_fail",24.949886,12.789853,11.11936,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.68352992534638,0.9103294,2.0209017,"hs_300s_fail, Dst Port, hs_60s_fail",26.223633,12.813766,11.850728,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.07631396770478,0.9008737,1.9228522,"hs_300s_fail, Dst Port, hs_60s_fail",24.299957,12.920861,10.739228,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.67413343906402,0.90941733,1.957729,"hs_300s_fail, Dst Port, hs_60s_fail",25.022598,12.756873,11.140215,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.57603879610697,0.91261256,2.0247438,"hs_300s_fail, Dst Port, hs_60s_fail",26.283112,12.714161,11.874759,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.35493076006572,0.9154347,1.9394712,"hs_300s_fail, Dst Port, hs_60s_fail",24.640068,12.789726,10.923746,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.52561922709147,0.91362095,2.0268424,"hs_300s_fail, Dst Port, hs_60s_fail",26.258217,12.708187,11.862636,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.10424614906311,0.9206151,1.9474324,"hs_300s_fail, Dst Port, hs_60s_fail",24.814508,12.645583,11.056813,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.73483039538065,0.9081367,1.955332,"hs_300s_fail, Dst Port, hs_60s_fail",24.921093,12.763905,11.08587,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.81518133481343,0.88786304,2.0276484,"hs_300s_fail, Dst Port, hs_60s_fail",26.538849,12.906909,12.005251,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.21562290350597,0.9207209,2.0749047,"hs_300s_fail, hs_60s_fail, Dst Port",27.412157,12.611454,12.596667,hs_300s_fail,hs_60s_fail,Dst Port
+password,suspicious-unknown,53.22592605113983,0.9181815,1.9471704,"hs_300s_fail, Dst Port, hs_60s_fail",24.854254,12.677343,11.072436,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.580301245053604,0.91256064,2.0289278,"hs_300s_fail, Dst Port, hs_60s_fail",26.434689,12.748751,11.973224,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.716216395696,0.90964234,2.015585,"hs_300s_fail, Dst Port, hs_60s_fail",26.309788,12.864952,11.905246,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.60630870978038,0.91060716,1.949715,"hs_300s_fail, Dst Port, hs_60s_fail",25.04175,12.7701845,11.147553,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.49696792284648,0.932794,1.9501082,"hs_300s_fail, Dst Port, hs_60s_fail",25.08067,12.4415,11.304208,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.22539485295614,0.91815877,1.945443,"hs_300s_fail, Dst Port, hs_60s_fail",24.949718,12.702486,11.116739,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.06162400245667,0.9227675,2.0190828,"hs_300s_fail, Dst Port, hs_60s_fail",26.195086,12.680266,11.834174,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.70871742566426,0.9299923,2.028174,"hs_300s_fail, Dst Port, hs_60s_fail",26.374506,12.459974,11.993652,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.55711318651834,0.91169107,1.9546666,"hs_300s_fail, Dst Port, hs_60s_fail",25.045248,12.752946,11.159681,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.45348651568095,0.9149636,2.0214617,"hs_300s_fail, Dst Port, hs_60s_fail",26.24947,12.755967,11.866279,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.58767147223155,0.9122799,2.0212293,"hs_300s_fail, Dst Port, hs_60s_fail",26.258324,12.775897,11.87146,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.18528808434804,0.8990609,1.9528797,"hs_300s_fail, Dst Port, hs_60s_fail",25.083477,12.823934,11.17849,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.537989149093626,0.9119402,1.9487026,"hs_300s_fail, Dst Port, hs_60s_fail",24.93854,12.7747345,11.11184,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.67935408910116,0.9092796,1.9564897,"hs_300s_fail, Dst Port, hs_60s_fail",25.011745,12.775027,11.144742,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.412876324653624,0.9158425,2.0235467,"hs_300s_fail, Dst Port, hs_60s_fail",26.16114,12.7306,11.823194,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.520371038118995,0.9137259,2.0265455,"hs_300s_fail, Dst Port, hs_60s_fail",26.219667,12.682987,11.845043,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.60565110047658,0.91205364,2.0295064,"hs_300s_fail, Dst Port, hs_60s_fail",26.274996,12.736631,11.877109,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.8224820057551,0.9063837,1.9562465,"hs_300s_fail, Dst Port, hs_60s_fail",24.815382,12.738836,11.041371,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.91358985582988,0.90466154,1.9581925,"hs_300s_fail, Dst Port, hs_60s_fail",24.83702,12.778144,11.05589,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.43750013192494,0.91401666,1.9510654,"hs_300s_fail, Dst Port, hs_60s_fail",24.740192,12.683877,11.023756,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.83170703252156,0.9065325,1.9636678,"hs_300s_fail, Dst Port, hs_60s_fail",24.975248,12.749523,11.119398,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.8760962708791,0.90544474,1.9594234,"hs_300s_fail, Dst Port, hs_60s_fail",24.89811,12.810246,11.085045,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.658690592447925,0.9097595,1.957863,"hs_300s_fail, Dst Port, hs_60s_fail",24.794346,12.689756,11.035808,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.40907040437062,0.89498526,1.9639354,"hs_300s_fail, Dst Port, hs_60s_fail",24.97611,12.837431,11.135295,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.71484699567159,0.9087697,1.9625766,"hs_300s_fail, Dst Port, hs_60s_fail",24.89236,12.723885,11.081472,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.7169872713089,0.93106025,2.0935845,"hs_300s_fail, hs_60s_fail, Dst Port",27.411139,12.705649,12.320353,hs_300s_fail,hs_60s_fail,Dst Port
+password,suspicious-unknown,53.79831126689911,0.9072338,1.9652283,"hs_300s_fail, Dst Port, hs_60s_fail",24.846195,12.727082,11.06728,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.368848444620774,0.91515636,1.9427507,"hs_300s_fail, Dst Port, hs_60s_fail",25.071974,12.733112,11.169162,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.33170282999675,0.9158993,1.9424123,"hs_300s_fail, Dst Port, hs_60s_fail",25.073315,12.723786,11.171549,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.00138247966766,0.90267235,1.9478092,"hs_300s_fail, Dst Port, hs_60s_fail",25.226526,12.846354,11.236638,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.53805697758993,0.9119055,1.9454241,"hs_300s_fail, Dst Port, hs_60s_fail",25.014227,12.755463,11.140189,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.475986399650566,0.9137803,1.9735811,"hs_300s_fail, Dst Port, hs_60s_fail",25.471563,12.710468,11.449222,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.747549422582,0.9077157,1.9461755,"hs_300s_fail, Dst Port, hs_60s_fail",25.081038,12.804738,11.174224,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.848268939654034,0.90706795,2.0211468,"hs_300s_fail, Dst Port, hs_60s_fail",26.501116,12.848877,11.99859,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.98191375732422,0.9043617,2.0176218,"hs_300s_fail, Dst Port, hs_60s_fail",26.362238,12.87731,11.936981,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.93426764965057,0.90401465,1.9490474,"hs_300s_fail, Dst Port, hs_60s_fail",25.045883,12.772809,11.1578245,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.621069800059004,0.91031194,1.9493439,"hs_300s_fail, Dst Port, hs_60s_fail",25.044752,12.7495985,11.147735,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.86073970476786,0.90771854,2.0679066,"hs_300s_fail, Dst Port, hs_60s_fail",27.54103,12.743558,12.692402,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.8840250492096,0.9063195,2.0205858,"hs_300s_fail, Dst Port, hs_60s_fail",26.328516,12.817541,11.917603,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.37475008964539,0.896505,2.0185885,"hs_300s_fail, Dst Port, hs_60s_fail",26.447458,12.924426,11.972801,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.81654862880707,0.907069,1.9786576,"hs_300s_fail, Dst Port, hs_60s_fail",25.666534,12.822302,11.524542,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.44894403775533,0.9148878,2.0006945,"hs_300s_fail, Dst Port, hs_60s_fail",26.160954,12.730808,11.809929,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.600057655970254,0.9116322,1.988659,"hs_300s_fail, Dst Port, hs_60s_fail",25.895163,12.78781,11.641843,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,56.19553500970205,0.85995597,2.008954,"hs_300s_fail, Dst Port, hs_60s_fail",26.6631,13.273231,12.007419,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.58971632321676,0.91087234,1.9453597,"hs_300s_fail, Dst Port, hs_60s_fail",25.066544,12.76247,11.161033,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.9103195587794,0.90412694,1.913526,"hs_300s_fail, Dst Port, hs_60s_fail",24.270668,12.853502,10.718837,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.87707393964132,0.9061252,1.9908915,"hs_300s_fail, Dst Port, hs_60s_fail",26.010033,12.793028,11.776763,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,56.62667739550273,0.8499998,1.9389536,"hs_300s_fail, Dst Port, hs_60s_fail",25.408155,13.353741,11.290014,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.367217467625935,0.9161223,1.9816207,"hs_300s_fail, Dst Port, hs_60s_fail",25.901438,12.792575,11.655429,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.9891740544637,0.9036832,1.9822067,"hs_300s_fail, Dst Port, hs_60s_fail",25.99752,12.849585,11.691375,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.452747942606614,0.9134784,1.9420552,"hs_300s_fail, Dst Port, hs_60s_fail",25.163794,12.793765,11.20874,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.13819034576416,0.9013362,2.022604,"hs_300s_fail, Dst Port, hs_60s_fail",26.839947,12.902205,12.191494,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.61342788060506,0.9102981,1.9436482,"hs_300s_fail, Dst Port, hs_60s_fail",25.178038,12.771895,11.206336,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.43266022364299,0.8938801,1.9426554,"hs_300s_fail, Dst Port, hs_60s_fail",25.265259,12.929227,11.274008,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.20469419956208,0.9194061,1.985051,"hs_300s_fail, Dst Port, hs_60s_fail",25.890028,12.695563,11.627669,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.5055016374588,0.91258997,1.9470855,"hs_300s_fail, Dst Port, hs_60s_fail",25.172468,12.770644,11.214236,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.056886324882505,0.9015623,1.9483057,"hs_300s_fail, Dst Port, hs_60s_fail",25.338284,12.823067,11.29753,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.94622891902924,0.9247754,1.9928195,"hs_300s_fail, Dst Port, hs_60s_fail",26.03356,12.638219,11.720369,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.42185485521953,0.91409624,1.9426274,"hs_300s_fail, Dst Port, hs_60s_fail",25.160732,12.749946,11.220119,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.38309425989787,0.91627145,2.0135252,"hs_300s_fail, Dst Port, hs_60s_fail",26.412678,12.78619,11.950069,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.31014681021373,0.9163304,1.9402859,"hs_300s_fail, Dst Port, hs_60s_fail",25.097885,12.724708,11.178186,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.2603709713618,0.9173259,1.9406106,"hs_300s_fail, Dst Port, hs_60s_fail",25.115696,12.710992,11.185457,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.22581815878551,0.91801697,1.9358724,"hs_300s_fail, Dst Port, hs_60s_fail",25.095463,12.720109,11.188347,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.49744045893352,0.9325845,1.9402995,"hs_300s_fail, Dst Port, hs_60s_fail",25.184183,12.476697,11.34327,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.35330653349559,0.9154672,1.942128,"hs_300s_fail, Dst Port, hs_60s_fail",25.199863,12.733238,11.223889,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.17723852793376,0.92028856,1.9975477,"hs_300s_fail, Dst Port, hs_60s_fail",26.212437,12.634432,11.870612,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.2874941778183,0.9166501,1.9195176,"hs_300s_fail, Dst Port, hs_60s_fail",24.703434,12.766106,10.980467,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.344529749552414,0.91564274,1.9384364,"hs_300s_fail, Dst Port, hs_60s_fail",25.091255,12.745502,11.179867,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.94369745413463,0.9236594,1.9396884,"hs_300s_fail, Dst Port, hs_60s_fail",25.101923,12.66181,11.201076,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.725216628710434,0.928029,1.9415392,"hs_300s_fail, Dst Port, hs_60s_fail",25.146862,12.52211,11.323175,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.16888708750407,0.9205556,2.0138903,"hs_300s_fail, Dst Port, hs_60s_fail",26.45742,12.676277,12.030546,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,52.61190129597981,0.93052864,1.9510815,"hs_300s_fail, Dst Port, hs_60s_fail",25.23076,12.451116,11.368868,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.44602404753367,0.91331285,1.9035741,"hs_300s_fail, Dst Port, hs_60s_fail",24.245577,12.798578,10.673942,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.00331654866537,0.92300034,1.9621862,"hs_300s_fail, Dst Port, hs_60s_fail",25.394396,12.690028,11.332795,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,54.226308870315556,0.8989738,1.9829204,"hs_300s_fail, Dst Port, hs_60s_fail",26.075039,12.951025,11.737146,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.94889802773793,0.9049887,2.0159843,"hs_300s_fail, Dst Port, hs_60s_fail",26.62643,12.884984,12.063584,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.05846171061198,0.9222641,1.9800984,"hs_300s_fail, Dst Port, hs_60s_fail",25.924036,12.692326,11.653976,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.47180313587189,0.91446394,2.0114582,"hs_300s_fail, Dst Port, hs_60s_fail",26.486385,12.813076,11.979224,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.13633193969727,0.92277336,2.1013603,"hs_300s_fail, hs_60s_fail, Dst Port",28.392006,13.159109,12.625593,hs_300s_fail,hs_60s_fail,Dst Port
+password,suspicious-unknown,53.310746367772424,0.91745174,1.9901602,"hs_300s_fail, Dst Port, hs_60s_fail",26.125734,12.686543,11.808972,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.94459868113199,0.90374136,1.9447168,"hs_300s_fail, Dst Port, hs_60s_fail",25.371078,12.853311,11.317948,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.689065457979844,0.908752,1.9400283,"hs_300s_fail, Dst Port, hs_60s_fail",25.216291,12.828989,11.236248,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.55404007593791,0.91145253,1.939357,"hs_300s_fail, Dst Port, hs_60s_fail",25.196499,12.829679,11.225247,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.19037682533264,0.92009246,2.0106418,"hs_300s_fail, Dst Port, hs_60s_fail",26.477438,12.729964,11.972792,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.74175883134207,0.9078315,1.9455435,"hs_300s_fail, Dst Port, hs_60s_fail",25.308804,12.8064575,11.283635,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.31946113109589,0.9166108,1.9609308,"hs_300s_fail, Dst Port, hs_60s_fail",25.481047,12.781907,11.375683,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.479718971252446,0.9139056,1.9826707,"hs_300s_fail, Dst Port, hs_60s_fail",25.963766,12.786947,11.677146,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.25039998372396,0.91825867,1.9680715,"hs_300s_fail, Dst Port, hs_60s_fail",25.684883,12.72665,11.51968,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.05960095564524,0.9239413,2.0794687,"hs_300s_fail, hs_60s_fail, Dst Port",27.882124,12.8693905,12.664881,hs_300s_fail,hs_60s_fail,Dst Port
+password,suspicious-unknown,53.88484574158987,0.90496975,1.9448508,"hs_300s_fail, Dst Port, hs_60s_fail",25.314528,12.819293,11.290382,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.507645632425934,0.9128804,1.9618617,"hs_300s_fail, Dst Port, hs_60s_fail",25.463367,12.839942,11.369247,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.5804716428121,0.91105723,1.945667,"hs_300s_fail, Dst Port, hs_60s_fail",25.255894,12.75919,11.270133,hs_300s_fail,Dst Port,hs_60s_fail
+password,suspicious-unknown,53.801045009295144,0.90791243,2.013051,"hs_300s_fail, Dst Port, hs_60s_fail",26.60463,12.826342,12.039151,hs_300s_fail,Dst Port,hs_60s_fail
+password,scan,79.86275783538818,0.38594484,1.9656047,"hs_300s_fail, hs_60s_fail, Dst Port",30.595999,13.501451,11.481565,hs_300s_fail,hs_60s_fail,Dst Port
+password,scan,79.59075864315032,0.39238483,2.0301654,"hs_300s_fail, hs_60s_fail, Dst Port",32.01658,13.887807,11.1760435,hs_300s_fail,hs_60s_fail,Dst Port
+password,scan,78.29854883511862,0.4143957,1.7846442,"hs_300s_fail, Dst Port, hs_60s_fail",28.66899,11.549604,11.029405,hs_300s_fail,Dst Port,hs_60s_fail
+password,scan,77.83437565962474,0.42164582,1.6610967,"hs_300s_fail, Dst Port, hs_60s_fail",27.827866,11.765635,10.308453,hs_300s_fail,Dst Port,hs_60s_fail
+password,benign,47.87185144106547,0.9999963,1.0776035,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.792693,6.942093,5.988243,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.87850618680318,0.99999654,1.0802734,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.742274,6.9477816,5.9906683,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.878518107732134,0.9999963,1.0807574,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.75422,6.9525485,5.997841,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.86516689300537,0.99999666,1.0755355,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.834009,6.939465,5.9762816,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.876833559672036,0.99999666,1.0798199,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.732322,6.952116,6.0036383,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.74184548060099,0.9999964,1.0566682,"Dst Port, Fwd PSH Flags, hs_300s_nports",8.746152,5.977282,5.526735,Dst Port,Fwd PSH Flags,hs_300s_nports
+password,benign,47.891839520136514,0.99999654,1.0830811,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.702983,6.953654,6.009239,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.876839520136514,0.99999654,1.0798881,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.736997,6.946985,6.0069427,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.768512147267664,0.9999964,1.0612242,"Dst Port, Fwd PSH Flags, hs_300s_nports",8.72382,5.984727,5.4962645,Dst Port,Fwd PSH Flags,hs_300s_nports
+password,benign,47.89183355967204,0.99999666,1.0827997,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.718104,6.9604015,6.008399,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.870166893005376,0.99999666,1.076927,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.822146,6.9396334,5.971604,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.8685002263387,0.99999666,1.076155,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.829322,6.934538,5.9740415,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.873500226338706,0.99999666,1.0792146,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.769625,6.9602456,6.00934,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.85348830540975,0.9999969,1.0741742,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.836179,6.9623337,5.9939923,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.85014305114746,0.99999714,1.073339,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.84638,6.9531107,5.985807,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.870143051147465,0.99999714,1.0765815,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.781719,6.969375,6.0113554,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.865137090682985,0.99999726,1.0756799,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.850021,6.945939,5.976846,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.868494265874226,0.9999968,1.0757613,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.813239,6.9446588,5.990087,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.84847638448079,0.99999714,1.0728695,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.8949795,6.960873,5.974716,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.84514901161194,0.999997,1.0727184,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.879002,6.9485345,5.9853005,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.85680971781412,0.99999714,1.0746831,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.873601,6.9648767,6.001591,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.8568156782786,0.999997,1.0744972,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.815402,6.9458,5.9942517,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.72683355967204,0.99999666,1.0526493,"Dst Port, Fwd PSH Flags, hs_300s_nports",8.782609,6.003818,5.498363,Dst Port,Fwd PSH Flags,hs_300s_nports
+password,benign,47.845154972076415,0.9999969,1.0725541,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.864742,6.9403515,5.9796863,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.87183952013652,0.99999654,1.0773159,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.776023,6.9457407,5.9961095,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.78683952013652,0.99999654,1.064319,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.754541,5.9971347,5.6122003,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.86516689300537,0.99999666,1.0755457,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.823839,6.9322,5.978189,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.878589633305864,0.9999949,1.0809509,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.08605,6.865506,5.935947,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.896964689890545,0.99999404,1.083783,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.093589,6.8588285,5.917517,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.89196468989054,0.99999404,1.0824691,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.094276,6.851878,5.9109225,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.89697065035502,0.9999939,1.0837992,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.09843,6.8704586,5.930446,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.90196468989054,0.99999404,1.0853385,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.052652,6.85884,5.92847,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.95525629997253,0.9999949,1.09697,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.186998,9.0581665,5.903057,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.87195872942607,0.99999416,1.0785289,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.12934,6.8482103,5.918998,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.985518560409545,0.9999896,1.1027869,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.569303,6.923851,6.0947385,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.97885189374288,0.9999896,1.1015964,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.598247,6.9234986,6.100913,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.89197065035502,0.9999939,1.0828902,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.024375,6.8606443,5.953284,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.878589633305864,0.9999949,1.0802835,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.075876,6.881439,5.961764,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.7236075146993,0.9999945,1.051928,"Dst Port, Fwd PSH Flags, hs_300s_nports",9.0911255,5.934385,5.690559,Dst Port,Fwd PSH Flags,hs_300s_nports
+password,benign,48.00528610229492,0.9999943,1.1079069,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.533549,8.9883795,5.9928393,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.87854791005452,0.9999957,1.080205,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.010763,6.8862295,5.9736104,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.87858367284139,0.999995,1.0805807,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.025067,6.878379,5.9564676,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.871869322458906,0.99999595,1.0787821,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.000875,6.885344,5.9803753,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.8385002263387,0.99999666,1.071089,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.8651085,6.9230056,5.9961863,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.888553870519004,0.9999956,1.0818846,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.574713,6.9899116,6.11716,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.871845480600996,0.9999964,1.0777797,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.565375,7.0084677,6.1641254,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.91522053718567,0.9999956,1.0864064,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.410899,7.034602,6.227954,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.75513709068298,0.99999726,1.0591822,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.70009,6.0836015,5.63504,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.736785875956215,0.9999976,1.0556635,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.88337,6.0202436,6.01037,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.83179183642069,0.9999975,1.070282,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.787364,6.975993,6.081602,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.77010132789612,0.999998,1.0614387,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.936418,6.9509883,6.0317655,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.88017881393433,0.9999964,1.0815172,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.435458,7.0361695,6.219108,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.8551311302185,0.9999974,1.0743498,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.609355,7.003487,6.161223,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.80844658215841,0.99999774,1.0677047,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.775329,6.97594,6.101025,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.79342870076497,0.9999981,1.0663258,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.798518,6.9782076,6.0858326,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.79343466122945,0.999998,1.0660592,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.820132,6.976211,6.0728493,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.89015497207642,0.9999969,1.0822895,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.368881,7.053921,6.269869,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.82510132789612,0.999998,1.0696012,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.744161,6.979921,6.1012816,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.81182163874308,0.9999969,1.0679638,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.476052,6.21761,6.100301,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.806762034098305,0.9999981,1.0676364,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.766445,6.9776783,6.111506,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.795089406967165,0.9999982,1.0667771,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.792636,6.98267,6.0858445,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.82008940696716,0.9999982,1.0692085,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.7177,6.9854145,6.1287017,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.706750113169356,0.99999833,1.0477571,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.796466,6.0865526,5.646742,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.793416779836015,0.99999833,1.066289,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.751317,6.9892573,6.1216927,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.583428700764976,0.9999981,1.0322559,"Dst Port, Down/Up Ratio, Fwd PSH Flags",9.24509,5.955683,5.898301,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.66175607363383,0.9999982,1.04044,"Dst Port, Fwd PSH Flags, hs_300s_nports",8.748064,6.1101856,5.499165,Dst Port,Fwd PSH Flags,hs_300s_nports
+password,benign,47.87841081937154,0.99999845,1.0803163,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.200207,8.885903,6.0608144,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.793416779836015,0.99999833,1.0660161,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.754355,6.98424,6.101038,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.79342274030049,0.9999982,1.0659723,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.749892,6.978895,6.1016574,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.80508940696716,0.9999982,1.0673095,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.719645,6.980329,6.1144133,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.78676203409831,0.9999981,1.0647879,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.751012,6.9678106,6.100337,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.79510132789612,0.999998,1.0667481,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.678078,6.978865,6.136695,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.891744152704874,0.99999845,1.0831726,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.23459,8.793404,6.0564623,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.81009536743164,0.9999981,1.0679086,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.638686,6.9822693,6.077005,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.93843466122945,0.999998,1.0928631,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.659729,8.712613,6.0866737,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.79842870076497,0.9999981,1.0670773,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.618894,6.9961333,6.112323,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.791762034098305,0.9999981,1.0657576,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.661105,6.9964323,6.100601,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.87840485890706,0.99999857,1.0809021,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.238352,8.841828,6.0561805,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.978422740300495,0.9999982,1.1016113,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.70373,8.539535,6.158702,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.80507748603821,0.99999845,1.0673702,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.651424,7.0065174,6.1015635,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.78007748603821,0.99999845,1.0630227,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.733521,7.0059266,6.0838094,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.78674415270488,0.99999845,1.064623,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.661703,7.011702,6.0968504,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.79341081937154,0.99999845,1.0663433,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.650527,7.0267887,6.1113553,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.791738192240395,0.99999857,1.0654114,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.688556,7.018445,6.096337,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.96507748603821,0.99999845,1.0998762,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.708622,8.60373,6.1356506,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.78341081937154,0.99999845,1.0638326,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.704052,7.003202,6.0882983,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,46.95686336199443,0.99999607,0.95639145,"Dst Port, hs_300s_nports, Fwd PSH Flags",8.1627865,5.123472,4.629571,Dst Port,hs_300s_nports,Fwd PSH Flags
+password,benign,43.73049471855164,0.9999901,0.7329205,"Dst Port, hs_300s_nports, Bwd IAT Min",8.683573,4.7814374,3.366978,Dst Port,hs_300s_nports,Bwd IAT Min
+password,benign,47.74338101704915,0.99999905,1.0569708,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.713457,6.5730305,6.087536,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.81671435038249,0.99999905,1.0687587,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.415181,6.5966535,6.220609,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.8984227403005,0.9999982,1.0848845,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.059955,6.66397,6.3517866,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.80840485890707,0.99999857,1.0677273,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.563084,6.5908227,6.127816,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.610011920928955,0.99999976,1.0356381,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.669086,6.2112303,5.424624,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.8716845480601,0.99999964,1.0777521,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.453831,8.114735,6.286646,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.77001192092896,0.99999976,1.061659,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.648998,7.151127,6.2328506,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.75501788139343,0.99999964,1.0589514,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.10456,6.475409,5.604332,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.93834525426229,0.99999976,1.0927861,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.86482,8.56079,6.282405,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.92834525426229,0.99999976,1.0911779,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.860384,8.574831,6.2756085,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.68834525426229,0.99999976,1.0453684,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.637254,6.258164,5.8144746,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.95334525426229,0.99999976,1.0956964,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.892365,8.513123,6.2948503,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.771672627131146,0.9999999,1.0621023,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.593844,7.1736403,6.2903433,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.79500596046448,0.9999999,1.066807,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.514987,7.1875973,6.317626,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.87833929379781,0.9999999,1.0805907,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.202901,7.2627215,6.4580035,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.72500596046448,0.9999999,1.0526098,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.517863,6.333072,5.852058,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.97500596046448,0.9999999,1.1012275,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.897944,8.373844,6.3790984,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.89000596046448,0.9999999,1.0823711,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.355195,8.179782,6.385946,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.73667262713114,0.9999999,1.0555053,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.421064,6.36956,5.84173,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.75500596046447,0.9999999,1.059547,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.546147,7.177393,6.3209977,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.713339293797816,0.9999999,1.0501122,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.560654,6.325769,6.232624,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.76667262713114,0.9999999,1.06102,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.455122,7.1633706,6.355092,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.68833929379781,0.9999999,1.044869,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.570654,6.3091683,6.209291,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.55001192092895,0.99999976,1.0276875,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.836298,6.1819673,5.7360044,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.73167262713115,0.9999999,1.0537204,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.665281,7.1604686,6.2771664,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.69500596046448,0.9999999,1.0462118,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.503678,6.3435836,6.212538,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.74001192092896,0.99999976,1.0562557,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.528386,7.1902785,6.3177276,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.786678587595624,0.99999976,1.0646005,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.520865,8.1675415,6.318296,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.661678587595624,0.99999976,1.0403901,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.554357,6.325897,6.203716,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.74834525426229,0.99999976,1.0573868,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.480262,7.187808,6.345695,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.81167858759562,0.99999976,1.067963,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.143186,6.7817664,6.477552,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.830005960464476,0.9999999,1.070017,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.434854,8.636534,6.3004675,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.588345254262286,0.99999976,1.0326567,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.464156,6.361823,5.519947,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.85335717519124,0.9999995,1.0739733,"Dst Port, Down/Up Ratio, Fwd PSH Flags",7.952581,6.786671,6.551969,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.72834525426229,0.99999976,1.0531892,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.518811,7.165792,6.348797,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.731678587595624,0.99999976,1.0542054,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.173449,6.4677644,6.256878,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.758351214726765,0.99999964,1.0601264,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.259268,7.2020054,6.4607835,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.588345254262286,0.99999976,1.0328981,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.679996,6.3137693,6.2028775,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.706678587595626,0.99999976,1.0475882,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.463476,6.6617866,6.329391,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.816678587595625,0.99999976,1.068608,"Down/Up Ratio, Dst Port, Fwd PSH Flags",9.396377,8.541526,6.316142,Down/Up Ratio,Dst Port,Fwd PSH Flags
+password,benign,47.49001192092896,0.99999976,1.0214142,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.598157,6.329281,5.496684,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.36334525426229,0.99999976,1.0049022,"Dst Port, Fwd PSH Flags, hs_300s_nports",8.907151,6.1646533,5.4288087,Dst Port,Fwd PSH Flags,hs_300s_nports
+password,benign,47.59001192092895,0.99999976,1.0334235,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.5002985,6.3449636,5.776203,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.78502384185791,0.9999995,1.0638653,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.044906,6.7286696,6.512299,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.63834525426229,0.99999976,1.0382283,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.35513,6.394803,5.5285277,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.63834525426229,0.99999976,1.0381231,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.369623,6.3989396,5.781501,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.66667858759563,0.99999976,1.0409521,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.3079605,6.4195194,5.805075,Dst Port,Fwd PSH Flags,Down/Up Ratio
+password,benign,47.72334525426229,0.99999976,1.052492,"Dst Port, Down/Up Ratio, Fwd PSH Flags",8.306947,6.66969,6.409425,Dst Port,Down/Up Ratio,Fwd PSH Flags
+password,benign,47.670017881393434,0.99999964,1.0415368,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.067369,6.510205,5.6143603,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.643345254262286,0.99999976,1.038461,"Dst Port, Fwd PSH Flags, Bwd PSH Flags",8.357588,6.381883,5.5220847,Dst Port,Fwd PSH Flags,Bwd PSH Flags
+password,benign,47.63834525426229,0.99999976,1.0382917,"Dst Port, Fwd PSH Flags, Down/Up Ratio",8.314504,6.4121714,5.786522,Dst Port,Fwd PSH Flags,Down/Up Ratio
+dos,dos,77.52861897786458,0.43539426,2.1313398,"hs_300s_ndst, hs_300s_nflows, hs_60s_nflows",24.93505,22.194761,17.631079,hs_300s_ndst,hs_300s_nflows,hs_60s_nflows
+dos,dos,97.63629259427388,0.03264082,2.0915444,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.938484,23.11078,15.679897,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,88.38188027699788,0.22472905,2.8326983,"hs_300s_fail, hs_60s_fail, hs_300s_nports",49.74764,26.785973,19.515633,hs_300s_fail,hs_60s_fail,hs_300s_nports
+dos,suspicious-unknown,53.983855295181286,0.9088229,2.3931315,"hs_300s_fail, hs_300s_nflows, RST Flag Count",30.257753,23.508759,18.702175,hs_300s_fail,hs_300s_nflows,RST Flag Count
+dos,dos,94.82161114851634,0.0832011,1.7460928,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.264387,20.830671,16.856009,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,88.78464144706726,0.21060714,2.1491215,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.36379,22.481197,14.7450905,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,98.52574344317118,0.018618435,2.4886966,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",33.706776,21.122932,16.007797,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,dos,92.39863568941752,0.13836063,2.150461,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.59304,22.590622,15.004558,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,76.88974614143372,0.44870508,2.176345,"hs_300s_ndst, hs_300s_nflows, hs_60s_nflows",23.48105,22.638077,18.790642,hs_300s_ndst,hs_300s_nflows,hs_60s_nflows
+dos,dos,96.83327226320903,0.049267903,2.120439,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",36.734806,21.514017,17.11488,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,93.7456879711151,0.10528622,1.7801332,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.449074,20.403717,17.19164,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,89.0062720266978,0.20130791,1.8564221,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.826447,21.450663,16.011347,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,78.53000447591145,0.4163666,2.236726,"hs_300s_fail, hs_300s_nflows, hs_60s_nflows",31.157747,25.017975,15.395301,hs_300s_fail,hs_300s_nflows,hs_60s_nflows
+dos,dos,87.41179229577382,0.23713082,2.0933778,"Fwd Bytes/Bulk Avg, Down/Up Ratio, Fwd Packet/Bulk Avg",18.649052,15.549011,11.643002,Fwd Bytes/Bulk Avg,Down/Up Ratio,Fwd Packet/Bulk Avg
+dos,dos,97.23411918163299,0.035417628,1.7777644,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.077976,22.426012,13.921805,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,suspicious-unknown,65.28887987136841,0.6817224,2.2968698,"hs_300s_fail, hs_300s_nflows, hs_60s_nflows",32.775875,22.697681,15.301884,hs_300s_fail,hs_300s_nflows,hs_60s_nflows
+dos,dos,95.58121390978496,0.067509025,1.7181864,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.376707,17.521214,15.610098,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,95.25591132481892,0.08434841,2.539317,"hs_300s_fail, hs_300s_nports, hs_60s_fail",35.13156,22.440575,16.279669,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,95.133044201533,0.08897243,2.739954,"hs_300s_fail, hs_60s_fail, hs_300s_nports",47.824486,25.469118,18.921093,hs_300s_fail,hs_60s_fail,hs_300s_nports
+dos,dos,88.84008078257243,0.20913169,2.1224246,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.566463,22.80876,14.976366,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,suspicious-unknown,59.749539752006534,0.7929092,2.3366811,"hs_300s_fail, hs_300s_nflows, hs_60s_nflows",32.748238,22.230812,14.796361,hs_300s_fail,hs_300s_nflows,hs_60s_nflows
+dos,fuzzers,88.46641827742259,0.19840495,1.2368714,"Bwd Segment Size Avg, Bwd Packet Length Mean, Bwd Packet Length Max",11.178493,10.989343,10.328435,Bwd Segment Size Avg,Bwd Packet Length Mean,Bwd Packet Length Max
+dos,dos,95.61124221801758,0.073675185,2.1158395,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",36.2173,21.615088,16.72846,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,83.71221597194672,0.31225568,2.175919,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.393837,22.495724,15.543228,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,97.1382826979955,0.04310101,2.1132388,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",35.87046,21.964003,16.617191,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,95.14172599633535,0.08923217,2.7956984,"hs_300s_fail, hs_60s_fail, hs_300s_nports",47.77796,25.425098,19.225471,hs_300s_fail,hs_60s_fail,hs_300s_nports
+dos,suspicious-unknown,63.48527372678121,0.7179612,2.3066032,"hs_300s_fail, hs_300s_nflows, hs_60s_nflows",33.41893,22.88482,15.468187,hs_300s_fail,hs_300s_nflows,hs_60s_nflows
+dos,suspicious-unknown,63.72284238974253,0.7041765,1.6864487,"hs_60s_fail, hs_300s_fail, hs_300s_nports",21.021013,13.780452,11.774282,hs_60s_fail,hs_300s_fail,hs_300s_nports
+dos,dos,94.49058775266012,0.0960549,2.1127584,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",36.069557,20.32036,16.079697,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,98.73180809656779,0.015997149,2.6376483,"hs_300s_fail, hs_300s_nports, hs_60s_fail",35.64174,21.679247,16.616102,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,97.5734248606364,0.034464832,2.1184022,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.86584,22.341253,15.957127,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,97.38459999402365,0.04127468,2.4603965,"hs_300s_fail, hs_300s_nports, hs_60s_fail",34.716167,22.253212,16.035198,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,98.65995454470317,0.016734214,2.5964704,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",34.312782,21.719963,16.023144,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,dos,98.28937183221181,0.023879249,2.569325,"hs_300s_fail, hs_300s_nports, hs_60s_fail",35.91659,20.642838,16.708363,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,92.81987637043,0.12230246,1.6919384,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.823383,18.202885,14.123606,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,suspicious-unknown,69.75983713944754,0.5920699,2.2685585,"hs_300s_fail, hs_300s_nflows, hs_60s_nflows",32.557682,24.003979,15.059332,hs_300s_fail,hs_300s_nflows,hs_60s_nflows
+dos,dos,97.17685639540355,0.036396205,1.761771,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",25.258102,17.30569,14.974755,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,97.63618700504303,0.033276238,2.1338158,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",35.087555,22.18751,16.13605,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,99.45461499214173,0.0033077283,2.8432472,"Fwd Seg Size Min, hs_300s_fail, hs_300s_nports",40.53647,36.184,20.893091,Fwd Seg Size Min,hs_300s_fail,hs_300s_nports
+dos,dos,97.16778671900431,0.036677606,1.7669826,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",25.734642,17.188951,14.851295,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,97.7445692507426,0.026541954,1.8552728,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.319414,21.485485,15.360921,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,89.61357122739156,0.18899524,1.8441448,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.53576,21.645868,15.911779,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,97.43506041844685,0.024565468,1.4372532,"hs_300s_nports, hs_60s_fail, Down/Up Ratio",11.544772,11.040461,9.624527,hs_300s_nports,hs_60s_fail,Down/Up Ratio
+dos,dos,90.37116272290548,0.1790434,2.162802,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.35088,22.439178,15.485587,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,91.27732210159301,0.16045354,2.1345096,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.783443,23.262093,15.367969,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,95.67016010920206,0.06523015,1.6826105,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.984661,19.167713,13.798704,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,93.92078428745269,0.1076843,2.138635,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.9862,21.081896,15.8239765,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,suspicious-unknown,51.191585248311355,0.96503496,2.4477,"hs_300s_fail, hs_300s_nflows, RST Flag Count",31.313227,22.265175,19.08679,hs_300s_fail,hs_300s_nflows,RST Flag Count
+dos,dos,97.45771972020466,0.03661228,2.108891,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",35.33324,22.084606,16.290556,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,suspicious-unknown,72.26870796839397,0.5441592,2.5594077,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",36.706196,20.250841,17.718159,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,94.3948209174474,0.09187027,1.7535231,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.907873,17.885817,15.339129,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,suspicious-unknown,56.78300575574239,0.85270655,2.372416,"hs_300s_fail, hs_300s_nflows, RST Flag Count",31.478601,24.252424,18.999628,hs_300s_fail,hs_300s_nflows,RST Flag Count
+dos,dos,96.7421252187093,0.051524192,2.1583335,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",35.122807,16.54884,16.274914,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,97.45899139722188,0.030586824,1.7572087,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.331959,24.29496,12.578496,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,83.33366019566854,0.31979343,2.1702335,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.65454,22.423962,15.635734,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,97.07896402994791,0.03915408,1.8168986,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",25.080742,17.468874,14.446061,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,96.68596442222595,0.045380693,1.7164886,"hs_300s_nflows, hs_300s_fail, hs_300s_nports",24.43,23.249823,13.050961,hs_300s_nflows,hs_300s_fail,hs_300s_nports
+dos,dos,97.06975660483043,0.04813818,2.5445094,"hs_300s_fail, hs_300s_nports, hs_60s_fail",36.121758,22.079346,16.926748,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,75.6448924223582,0.4739355,2.2167892,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",32.655773,21.368687,14.837601,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,98.7264196840922,0.015404967,2.6013143,"hs_300s_fail, hs_300s_nports, hs_60s_fail",34.80357,21.690666,16.037865,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,96.74639859358469,0.04560536,1.793947,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.801432,17.6533,15.215718,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,94.3523183186849,0.09362028,1.8116776,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",25.140013,21.004751,15.519648,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,suspicious-unknown,64.94049547513325,0.68835676,2.2572203,"hs_300s_fail, hs_300s_nflows, hs_60s_nflows",32.89287,23.50496,15.267135,hs_300s_fail,hs_300s_nflows,hs_60s_nflows
+dos,dos,96.28662167867024,0.054034244,1.757393,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",25.870237,17.001398,15.145179,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,95.20867852052052,0.081593074,2.108352,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.676727,21.135239,15.230886,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,89.12826786677043,0.19706795,1.7473245,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",22.906593,21.49622,16.0276,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,97.70621518135071,0.031675678,2.1108422,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.610054,22.37641,15.892665,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,95.7708198483785,0.07095024,2.1536856,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.855648,16.710566,15.34195,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,96.61574577649435,0.047551744,1.7594247,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",25.718182,16.925642,15.37397,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,98.51011129538219,0.01903111,2.4995942,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",33.917465,21.08617,16.10216,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,suspicious-unknown,56.242669951121016,0.86037993,2.082423,"hs_300s_nflows, hs_300s_fail, RST Flag Count",23.185804,22.239443,18.92121,hs_300s_nflows,hs_300s_fail,RST Flag Count
+dos,dos,97.41997806549072,0.040000424,2.3780766,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",32.732506,21.53371,15.983517,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,dos,97.49759307702382,0.03571481,2.1057024,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.595707,22.448603,15.861247,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,98.72771042982737,0.016779149,2.688666,"hs_300s_fail, hs_300s_nports, hs_60s_fail",37.139206,21.103832,17.597511,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,87.06991226673127,0.24010177,1.867358,"hs_300s_ndst, hs_300s_nflows, hs_60s_nflows",21.18108,19.332508,16.620813,hs_300s_ndst,hs_300s_nflows,hs_60s_nflows
+dos,suspicious-unknown,66.47394930203757,0.6577877,2.2670577,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",32.98326,22.905008,14.537353,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,94.50021452744801,0.08896237,1.7117071,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.920027,17.96293,14.700791,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,suspicious-unknown,55.78563364346822,0.853454,1.2707579,"hs_300s_fail, hs_60s_cv, hs_300s_nports",15.641983,8.770842,7.2399526,hs_300s_fail,hs_60s_cv,hs_300s_nports
+dos,dos,91.63198988278707,0.1533269,2.127783,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.163815,23.112682,15.607392,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,suspicious-unknown,56.982661396662394,0.8484801,2.359276,"hs_300s_fail, hs_300s_nflows, RST Flag Count",30.887024,25.599499,18.817469,hs_300s_fail,hs_300s_nflows,RST Flag Count
+dos,dos,83.79787784258525,0.3101758,2.1396918,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.03183,22.88186,15.461313,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,83.07307166894277,0.32500523,2.1650388,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.26757,22.421165,15.488203,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,97.510158273379,0.03923014,2.5352077,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",33.788837,22.207815,15.52091,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,dos,97.65750079631805,0.032949973,2.1371346,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",35.697517,21.798698,16.478004,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,96.79864615440368,0.03532708,1.3301696,"hs_300s_nports, hs_60s_fail, hp_60s_nflows",11.706083,11.592526,7.7288175,hs_300s_nports,hs_60s_fail,hp_60s_nflows
+dos,dos,98.44500149091084,0.023766607,2.8869102,"Bwd IAT Min, Fwd Bytes/Bulk Avg, hs_60s_nflows",18.224297,17.933325,15.86133,Bwd IAT Min,Fwd Bytes/Bulk Avg,hs_60s_nflows
+dos,dos,94.38080190499623,0.09215064,1.7510756,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",23.91768,17.960955,15.02966,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,95.57287802696229,0.07404247,2.0999844,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.025505,21.26451,14.822396,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,97.06539511203766,0.04109208,1.9200351,"Fwd Bytes/Bulk Avg, hs_60s_fail, Fwd Packet/Bulk Avg",23.25306,17.996834,8.433277,Fwd Bytes/Bulk Avg,hs_60s_fail,Fwd Packet/Bulk Avg
+dos,dos,97.78910319964092,0.0252513,1.835754,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.014576,21.586294,15.168387,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,85.81658274014791,0.26993498,2.1484587,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",33.76378,22.528955,15.093123,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,94.2373437468211,0.09438644,1.720046,"hs_300s_fail, hs_300s_nflows, hs_300s_nports",24.080423,23.690233,13.72494,hs_300s_fail,hs_300s_nflows,hs_300s_nports
+dos,dos,96.3769588025411,0.06152752,2.4707558,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",32.855698,22.17408,15.802013,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,suspicious-unknown,53.38604046185811,0.91504586,1.9532257,"hs_60s_fail, hs_60s_cv, hs_300s_fail",24.722569,15.568079,14.810433,hs_60s_fail,hs_60s_cv,hs_300s_fail
+dos,dos,95.36375047047933,0.08549164,2.9086854,"hs_300s_fail, hs_60s_fail, hs_300s_nports",49.589573,26.724104,19.396738,hs_300s_fail,hs_60s_fail,hs_300s_nports
+dos,dos,95.5866926574707,0.07756618,2.5120273,"hs_300s_fail, hs_300s_nports, hs_60s_fail",34.71247,22.352547,16.000427,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,98.79807374636333,0.013571849,2.5465817,"hs_300s_fail, hs_300s_nports, Subflow Fwd Bytes",34.06345,21.036697,15.974206,hs_300s_fail,hs_300s_nports,Subflow Fwd Bytes
+dos,dos,96.36290546099345,0.06187525,2.4899125,"hs_300s_fail, hs_300s_nports, hs_60s_fail",36.306625,22.312834,17.136974,hs_300s_fail,hs_300s_nports,hs_60s_fail
+dos,dos,96.53673296928406,0.05546534,2.1458046,"hs_300s_fail, hs_300s_nflows, hs_60s_fail",34.01011,16.7894,15.518818,hs_300s_fail,hs_300s_nflows,hs_60s_fail
+dos,dos,96.42989478270214,0.06093543,2.543584,"hs_300s_fail, hs_300s_nports, hs_60s_fail",34.68364,22.316631,16.00375,hs_300s_fail,hs_300s_nports,hs_60s_fail
+other,other,99.53756429990133,0.0072153974,4.766973,"hs_300s_nports, hs_60s_fail, Bwd Packet Length Mean",139.42154,23.243605,22.366314,hs_300s_nports,hs_60s_fail,Bwd Packet Length Mean
+other,other,99.70760571797689,0.00581454,6.4196653,"hs_60s_nports, hs_300s_nports, Bwd Packet Length Max",141.46867,121.37206,27.423817,hs_60s_nports,hs_300s_nports,Bwd Packet Length Max
+other,other,97.29535888989767,0.05395949,6.0532126,"hs_60s_nports, hs_300s_nports, Bwd Packet Length Mean",136.96289,124.22005,25.202219,hs_60s_nports,hs_300s_nports,Bwd Packet Length Mean
+other,other,99.3148566420873,0.0135695115,6.0448875,"hs_60s_nports, hs_300s_nports, Bwd Packet Length Mean",141.1534,125.872246,24.744799,hs_60s_nports,hs_300s_nports,Bwd Packet Length Mean
+other,other,99.73156565030416,0.004035378,5.005113,"hs_300s_nports, hs_60s_nports, Bwd Packet Length Mean",134.2222,37.374634,24.973404,hs_300s_nports,hs_60s_nports,Bwd Packet Length Mean
+other,other,98.08327751477559,0.036901142,4.994189,"hs_300s_nports, Bwd Packet Length Mean, hs_300s_fail",141.75302,22.857775,21.954882,hs_300s_nports,Bwd Packet Length Mean,hs_300s_fail

@@ -1,0 +1,3 @@
+network,rows_raw,dropped_attempted,dropped_bad_time,dropped_nan_inf,dropped_duplicate,rows_clean,ts_min,ts_max,n_benign,n_dos,n_scan,n_password,n_botnet,n_web,n_other,n_exploits,n_fuzzers,n_generic
+cic,2100814,9144,0,752,3144,2087774,2017-07-03 13:55:58,2017-07-07 22:02:40,1653925,266902,159023,6953.0,738.0,190.0,43,,,
+unsw,3540241,0,0,0,59906,3480335,2015-01-22 07:49:41,2015-02-18 08:29:24,3390752,4467,16735,,,,3185,30951.0,29613.0,4632.0

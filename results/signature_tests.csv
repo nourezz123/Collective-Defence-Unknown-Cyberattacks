@@ -1,0 +1,6 @@
+test,accepted
+legitimate update,True
+replayed update (same round),False
+altered update,False
+forged: signed with another member's key,False
+forged: old round number re-labelled,False

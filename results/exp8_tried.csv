@@ -1,0 +1,3 @@
+weak point,before,after the fix,target,result
+Reports help one attack only,a report adds +1.2 points,"+1.5 points (lowest run -1.0); dos -0, exploits +3, fuzzers -3, generic -5, password +2, scan +12","5 points or more, above zero in every run",MISSED
+Cost of privacy noise,"81% without noise, 73% with","83% with; spy beats the guess in 72% of tries without noise, in 1 of 1,404 with","costs 5 points at most, spy never wins",MISSED

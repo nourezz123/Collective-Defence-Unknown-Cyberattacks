@@ -1,0 +1,6 @@
+weak point,before,after the fix,target,result
+a. Detector behind XGBoost,4 of 6 organisations within 3 points,"6 of 6; gaps A -7.6, B -1.2, C -15.1, D -1.5, E -0.1, F 1.7",within 3 points in all six,MET
+b. Port scanning gets worse,"69% shared, 63% alone",73% shared,at least as good as alone,MET
+c. Known attacks named worse,"macro-F1 0.60 shared, 0.81 alone",0.82 shared,within 0.02 of alone,MET
+d. Malicious member,reverse 73%; scale 17%; flip 79%,reverse 85%; scale 85%; flip 85% (honest group 83%); an honest member was dropped in 0 of 18 honest groups,"80% of the honest group for each attack, nobody honest dropped",MET
+e. Everything on together,gain gone (experiment 7: about -8 points),"81%, alone 57%",10 points or more above alone,MET
