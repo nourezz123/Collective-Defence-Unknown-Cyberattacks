@@ -90,9 +90,6 @@ number changes the rounding, and that moved some detection rates by up to 50 poi
 | `tests/` | End-to-end check on fake data |
 
 
-The current proposal is [version 3](AID_413_Project_Proposal_Revised_v3.pdf). It replaces version 2 and its addendum, which are
-still in the Git history.
-
 ## Team
 
 Nour Ezz, Marwan Ayman, Mahmoud Amr, Amer Mohamed. Instructor: Dr. Ahmed Arafa.
