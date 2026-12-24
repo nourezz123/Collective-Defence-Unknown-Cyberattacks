@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Collective Defence Against Unknown Cyberattacks: AID 413 project proposal, version 3</title>
+<style>
+@page{size:A4;margin:0}
+:root{--red:#d0202e;--ink:#101114;--dim:#5a5d66;--line:#dcdee4;--soft:#f0f1f5;--head:"Space Grotesk",Bahnschrift,"Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10.2pt/1.45 var(--body);color:var(--ink);background:#888}
+.page{position:relative;width:210mm;height:297mm;padding:26mm 17mm 20mm;background:#fff;overflow:hidden;break-after:page;margin:0 auto}
+.page:last-child{break-after:auto}
+@media screen{.page{margin:8mm auto}}
+.top{position:absolute;left:17mm;right:17mm;top:11mm;height:10mm;border-bottom:.8px solid var(--line);display:flex;align-items:center;gap:3mm;font:7.6pt var(--mono);letter-spacing:.06em;color:var(--dim)}
+.top img{height:7.6mm}.top span:last-child{margin-left:auto}
+.foot{position:absolute;left:17mm;right:17mm;bottom:9mm;padding-top:2.6mm;border-top:.8px solid var(--line);display:flex;justify-content:space-between;font:7.6pt var(--mono);letter-spacing:.05em;color:var(--dim)}
+.num{font:700 8.6pt var(--mono);color:var(--red);letter-spacing:.08em;margin-bottom:.6mm}
+h1{font:600 38pt/1.06 var(--head);letter-spacing:-.01em}
+h2{font:600 20pt/1.15 var(--head);margin-bottom:2.6mm}
+h3{font:600 11.6pt/1.25 var(--head);margin-bottom:.8mm}
+p+p{margin-top:1.8mm}
+.lead{font-size:10.8pt;line-height:1.45;color:#2b2d33;margin-bottom:3.4mm}
+section+section{margin-top:8mm}
+table{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.36}
+th{font:600 7.4pt/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dim);text-align:left;vertical-align:bottom;padding:0 3mm 1.6mm 0;border-bottom:1.3px solid var(--ink)}
+td{vertical-align:top;padding:1.75mm 3mm 1.75mm 0;border-bottom:.8px solid var(--line)}
+td:last-child,th:last-child{padding-right:0}
+tr{break-inside:avoid}
+td b,p b,li b{font-weight:600}
+.n{font:700 13pt/1 var(--head);color:var(--red);width:7mm}
+.dark{background:var(--ink);color:#fff;border-radius:1.6mm;padding:4mm 5mm;margin-top:4.5mm;font-size:10.4pt;line-height:1.48}
+.dark small,.soft small,.lab{display:block;font:600 7.4pt var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:1.2mm}
+.dark small{color:#b9bcc6}.soft small,.lab{color:var(--dim)}
+.soft{background:var(--soft);border:.8px solid var(--line);border-radius:1.6mm;padding:3.2mm 4.2mm;margin-top:3.4mm;font-size:9.5pt;line-height:1.45}
+.soft code{font:10.6pt var(--mono);display:block;margin-bottom:1.2mm}
+.cols{display:grid;gap:5mm}.c4{grid-template-columns:repeat(4,1fr);gap:3mm}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:1fr 1fr;gap:4mm}
+.mem{background:var(--soft);border:.8px solid var(--line);border-radius:1.4mm;padding:3mm 3.4mm}
+.mem b{display:block;font:600 11.4pt var(--head)}.mem span{font:8.4pt var(--mono);color:#33353b}
+.prob{border-top:1.2px solid var(--ink);padding-top:2.4mm;font-size:9.6pt}.prob i{display:block;font:700 19pt/1 var(--head);color:var(--red);margin-bottom:1.6mm}
+.step{display:grid;grid-template-columns:9mm 1fr;padding:3mm 0;border-top:.8px solid var(--line);font-size:9.8pt}
+.step>i{font:700 18pt/1 var(--head);color:var(--red)}
+.tight .step{padding:2.3mm 0}.tight .soft{margin-top:2.6mm;padding:2.6mm 4.2mm}
+.obj{display:grid;grid-template-columns:8mm 1fr;padding:2mm 0;border-top:.8px solid var(--line)}.obj i{font:700 9.4pt var(--mono);color:var(--red);padding-top:.4mm}
+.net b.big{display:block;font:600 15.5pt/1.1 var(--head)}.net .c3 span{font:8.6pt/1.3 var(--body);color:var(--dim)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:5mm;margin:2.4mm 0 0}
+.flow div{position:relative;border:1px solid #54565e;border-radius:1.4mm;padding:2.2mm 1.4mm;text-align:center;font-size:8.4pt;line-height:1.35}
+.flow b{display:block;font:600 9.8pt var(--head)}.flow div+div:before{content:"";position:absolute;left:-4.6mm;top:50%;width:3.4mm;border-top:1.1px solid var(--ink)}.flow div+div:after{content:"";position:absolute;left:-1.6mm;top:calc(50% - 1mm);border:1mm solid transparent;border-left:1.5mm solid var(--ink);border-right:0}
+.flow .hot{background:#fbe6e8;border-color:var(--red)}
+ul.plain{list-style:none}ul.plain li{padding:1.15mm 0 1.15mm 6mm;border-top:.8px solid var(--line);position:relative}ul.plain li:before{content:"";position:absolute;left:0;top:2.7mm;width:1.9mm;height:1.9mm;background:var(--red)}
+ol.refs{list-style:none;font-size:8.3pt;line-height:1.36}ol.refs li{display:grid;grid-template-columns:8mm 1fr;padding:.45mm 0}ol.refs li>i{font:700 7.8pt var(--mono);color:var(--red);padding-top:.2mm}
+.star{color:var(--red);font-weight:700}
+.shot{width:100%;display:block;border:.8px solid var(--line);border-radius:1.4mm}
+.cap{font-size:8.8pt;color:var(--dim);margin-top:1.6mm}
+.done{font-weight:600;white-space:nowrap}
+/* cover */
+.cover{padding:0 17mm 0 22mm}.cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5.4mm;background:var(--red)}
+.cover .uni{display:flex;align-items:center;gap:9mm;padding:15mm 0 9mm;border-bottom:.8px solid var(--line);font-size:9.6pt;color:#33353b}.cover .uni img{height:21mm}.cover .uni b{display:block;font:700 8.2pt var(--mono);letter-spacing:.06em;color:var(--ink);margin-bottom:1mm}
+.tag{font:700 8.6pt var(--mono);letter-spacing:.09em;color:var(--red);margin:10mm 0 4mm;display:flex;align-items:center;gap:2mm}.tag:before{content:"";width:2.8mm;height:2.8mm;background:var(--red)}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .sub{font-size:13.4pt;line-height:1.45;color:#2b2d33;margin-top:5mm;max-width:142mm}
+.cover svg{width:100%;margin-top:7mm;display:block}
+.meta{position:absolute;left:22mm;right:17mm;bottom:14mm}.meta .row{border-top:1.2px solid var(--ink);padding:3.4mm 0}.meta .row+.row{border-top:.8px solid var(--line)}
+.meta b{display:block;font:600 14.5pt/1.2 var(--head)}.meta .row+.row b{font-size:11.4pt}.meta span{font-size:9.2pt;color:#33353b}
+.end{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;border-top:1mm solid var(--red);padding:4.6mm 17mm 5.4mm;font-size:9pt}
+.end img{height:12mm;background:#fff;border-radius:1mm;padding:1mm}.end .u{display:flex;gap:4.4mm;align-items:center;padding-bottom:3mm;border-bottom:.8px solid #3a3c44;margin-bottom:2.8mm}.end .u b{display:block;font:700 8pt var(--mono);letter-spacing:.05em}.end .u em{margin-left:auto;font:7.6pt var(--mono);color:#b9bcc6}
+.end .c4 b{display:block;font:600 10.6pt var(--head)}.end .c4 span{font:8.2pt var(--mono);color:#c9ccd4}
+</style>
+</head>
+<body>
+
+<div class="page cover" data-bare>
+  <div class="uni"><img src="logo.png" alt="E-JUST logo"><div><b>EGYPT-JAPAN UNIVERSITY OF SCIENCE AND TECHNOLOGY</b>Faculty of Computer Science and Information Technology</div></div>
+  <div class="tag">COURSE PROJECT PROPOSAL · UPDATED, VERSION 3</div>
+  <h1>Collective Defence<br>Against <em>Unknown</em><br>Cyberattacks</h1>
+  <p class="sub">How organisations can protect each other from a new attack by training together, without sharing their traffic</p>
+  <svg viewBox="0 0 700 262" role="img" aria-label="A first victim sends an update, not traffic, to a coordinator that protects the other members">
+    <defs><pattern id="d" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d5d8df"/></pattern></defs><rect width="700" height="262" fill="url(#d)"/>
+    <g stroke="#101114" stroke-width="1.5" stroke-dasharray="4 4"><path d="M350 131 225 46M350 131 477 46M350 131H610M350 131 225 216M350 131 477 216"/></g><path d="M92 131H330" stroke="#d0202e" stroke-width="2.6"/>
+    <g fill="#fff" stroke="#101114" stroke-width="1.8"><circle cx="225" cy="46" r="18"/><circle cx="477" cy="46" r="18"/><circle cx="610" cy="131" r="18"/><circle cx="225" cy="216" r="18"/><circle cx="477" cy="216" r="18"/></g><g fill="#8b8e98"><circle cx="225" cy="46" r="7"/><circle cx="477" cy="46" r="7"/><circle cx="610" cy="131" r="7"/><circle cx="225" cy="216" r="7"/><circle cx="477" cy="216" r="7"/></g>
+    <circle cx="92" cy="131" r="23" fill="#fff" stroke="#d0202e" stroke-width="2.4"/><circle cx="92" cy="131" r="9" fill="#d0202e"/><circle cx="350" cy="131" r="23" fill="#101114"/><path d="m340 131 7 8 13-16" fill="none" stroke="#fff" stroke-width="3"/>
+    <g font-family="Consolas,monospace" font-size="11.5" letter-spacing=".6" text-anchor="middle"><rect x="138" y="96" width="146" height="17" fill="#fff"/><text x="211" y="109" fill="#d0202e">UPDATE, NOT TRAFFIC</text><rect x="45" y="164" width="94" height="17" fill="#fff"/><text x="92" y="177" fill="#d0202e">FIRST VICTIM</text><rect x="306" y="164" width="88" height="17" fill="#fff"/><text x="350" y="177" fill="#5a5d66">COORDINATOR</text><rect x="572" y="160" width="76" height="17" fill="#fff"/><text x="610" y="173" fill="#5a5d66">PROTECTED</text></g>
+  </svg>
+  <div class="meta">
+    <div class="row cols c3"><div><span class="lab">Course</span><b>AID 413</b><span>Data Security</span></div><div><span class="lab">Instructor</span><b>Dr. Ahmed Arafa</b><span>Faculty of CSIT, E-JUST</span></div><div><span class="lab">Date</span><b>December 2026</b><span>Version 3, replaces version 2</span></div></div>
+    <div class="row"><span class="lab">Team members</span><div class="cols c4"><div><b>Nour Ezz</b><span>320230072</span></div><div><b>Marwan Ayman</b><span>320230061</span></div><div><b>Mahmoud Amr</b><span>320230087</span></div><div><b>Amer Mohamed</b><span>320230079</span></div></div></div>
+  </div>
+</div>
+
+<div class="page">
+  <section><div class="num">01</div><h2>Team members</h2><p class="lead">The project is carried out by a team of four students.</p>
+    <div class="cols c4"><div class="mem"><small class="lab">Member 01</small><b>Nour Ezz</b><span>320230072</span></div><div class="mem"><small class="lab">Member 02</small><b>Marwan Ayman</b><span>320230061</span></div><div class="mem"><small class="lab">Member 03</small><b>Mahmoud Amr</b><span>320230087</span></div><div class="mem"><small class="lab">Member 04</small><b>Amer Mohamed</b><span>320230079</span></div></div>
+  </section>
+  <section><div class="num">02</div><h2>Problem</h2><p class="lead">Attackers reuse the same techniques against many organisations, but each organisation still learns to defend itself alone. Three problems follow.</p>
+    <div class="cols c3">
+      <div class="prob"><i>1</i><h3>New attacks go unseen.</h3>A classifier has no label for an attack family it never met, so it tends to call it benign. Recent detectors built for unknown attacks still miss most families (section 03).</div>
+      <div class="prob"><i>2</i><h3>Organisations can't easily warn each other.</h3>Traffic from an attack would teach everyone else, but it exposes addresses, internal hosts and user behaviour, so it is rarely shared.</div>
+      <div class="prob"><i>3</i><h3>Sharing a model opens new doors.</h3>Training together avoids sending raw traffic, but model updates can still leak it, updates can be forged, and an alert threshold can be poisoned.</div>
+    </div>
+    <div class="dark"><small>Research question</small>How much better do organisations detect an attack that none of them has seen when they <b>train together without sharing traffic</b>, what does privacy cost, and is tampering caught?</div>
+  </section>
+  <section><h3>What this version is</h3><p>We have now run the experiments planned in version 2. Some parts of that plan did not match what we found, so we are updating it, as the course allows. The next page lists every change, what it replaces and the reason, including the results that led us to it. The rest of the document describes the project as it is now.</p><p>Changes from our first proposal are listed in version 2 and are not repeated here.</p>
+    <div class="soft"><b>How to read the starred changes.</b> A star on the next page marks a change made after we had seen results. A target set after seeing a result is weaker evidence than one set before it. For experiments 4 and 8, and for the new target of experiment 3, we therefore wrote the target down first and judge it only on new runs. Experiments 5 and 6 have no such protection.</div>
+    <div class="soft"><b>Experiment 8 took three rounds and was narrowed.</b> After each round we changed the system and judged it again on three new runs, with the same targets. We tested seven fixes. In the last round five met their targets and two missed, so experiment 8 now covers those five. The two misses are named on page 10.</div></section>
+</div>
+
+<div class="page">
+  <section><div class="num">02 · CONTINUED</div><h2>What changed from version 2</h2><p class="lead">A red star (<span class="star">*</span>) marks a change made after we had seen results (see page 2).</p>
+  <table><colgroup><col style="width:17%"><col style="width:21%"><col style="width:23%"><col></colgroup>
+    <tr><th>Part</th><th>Version 2</th><th>This version</th><th>Why we changed it</th></tr>
+    <tr><td><b>Experiment 1</b> <span class="star">*</span></td><td>Raw against cleaned data; one detector</td><td>Cleaned data only; judged on the final detector</td><td>The raw data comparison was not done. The first detector met the target in four of six organisations, so experiment 8 improves it. Same target.</td></tr>
+    <tr><td><b>Experiment 3</b> <span class="star">*</span></td><td>A report alone adds at least 20 points</td><td>Joining a group adds at least 20 points over training alone</td><td>We ran the original test, and one attack family of six reached its target: password guessing. In several families, members of one network already detect over 80% before any report, so 20 more points are impossible. The new target measures the whole benefit of joining.</td></tr>
+    <tr><td><b>Experiment 4</b> <span class="star">*</span></td><td>Does immunity cross networks?</td><td>Who should share with whom?</td><td>We ran the original test. The 95% interval included zero in all six settings, so no protection crossed between networks. The new test compares sharing inside one network with sharing across both.</td></tr>
+    <tr><td><b>Experiment 5</b> <span class="star">*</span></td><td>One attack. Success: it is no better than a guess</td><td>A second, direct attack. Success: with privacy noise it never beats a guess</td><td>The first attack failed even without noise, so it could not show that noise helps. The direct attack works without noise.</td></tr>
+    <tr><td><b>Experiment 6</b> <span class="star">*</span></td><td>Can one member break it? Success: keep 80% of the gain</td><td>Are tampering attempts stopped?</td><td>We ran the original test and missed the target: in its worst case the best robust average kept 11% of the gain. We keep the two checks that worked, signatures and the calibration check. A new defence is tested in experiment 8.</td></tr>
+    <tr><td><b>Experiment 8</b> <span class="star">*</span></td><td>Not included</td><td>Can the weak points be fixed?</td><td>We tested seven fixes for weak points. After seeing the results we kept the five that passed.</td></tr>
+    <tr><td><b>Measuring immunity</b> <span class="star">*</span></td><td>After one local fine-tuning pass</td><td>On the shared model itself</td><td>Fine-tuning on local data erased what a member had just learned about the hidden attack.</td></tr>
+    <tr><td><b>Threshold data</b> <span class="star">*</span></td><td>Benign flows not used in training</td><td>The same, in time blocks that alternate with the test blocks</td><td>One long block came from a different traffic period than the test data and gave wrong thresholds.</td></tr>
+    <tr><td><b>Experiment 2</b></td><td>Families that study [1] missed</td><td>Families that our own flow-only detector misses</td><td>This can be judged on our own data. The same two families, password guessing and scanning, pass under either rule.</td></tr>
+    <tr><td><b>Hidden families</b></td><td>Eight</td><td>Six</td><td>After cleaning, only 190 web attack and 738 botnet flows are left, too few to hide and test.</td></tr>
+    <tr><td><b>Random runs</b></td><td>Five</td><td>Three, and five in experiment 4</td><td>Three was the fallback in version 2. A set of three runs takes about 11 hours.</td></tr>
+    <tr><td><b>UNSW-NB15 data</b></td><td>~448K flows</td><td>~3.5M flows</td><td>We use all benign flows of the same capture. The 89,583 attack flows are the same.</td></tr>
+    <tr><td><b>Demo</b></td><td>Four panels</td><td>Six steps, one page</td><td>It follows the experiments as they are now.</td></tr>
+  </table>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">03</div><h2>Related work and the gap</h2><p class="lead">Passing attack knowledge between members has been shown before, and so have most of the parts around it. We have not found a study that tests it at a fixed false-alarm rate, with members from two networks, and with privacy and tampering tested on the same system.</p>
+  <table style="font-size:8.7pt"><colgroup><col style="width:25%"><col style="width:40%"><col></colgroup>
+    <tr><th>Study</th><th>What it found</th><th>What it means for us</th></tr>
+    <tr><td><b>Younas, 2027</b> [1]<br>Unknown attacks, same two datasets</td><td>Hides one attack family at a time. At a 1% false-alarm target on CIC-IDS2017, the best method detects 64% of DoS and 50% of DDoS, but only about 3% of web attacks and 2% of botnet. Most methods found almost no brute force or port scans.</td><td>Looking at one flow at a time is not enough. The paper itself points to host, sequence and graph features, so we add host behaviour over time.</td></tr>
+    <tr><td><b>Chennoufi et al., 2025</b> [2]<br>PROTEAN, shared prototypes</td><td>Members detect attacks they never trained on by sharing class prototypes. Also runs a reconstruction attack and adds privacy noise.</td><td><b>The closest study to ours.</b> It reports no false-alarm rate, trains each dataset separately, and leaves malicious members as future work.</td></tr>
+    <tr><td><b>Abhijit et al., 2025</b> [3]<br>Passing on new classes</td><td>A class found by one member is passed to the others. On UNSW-NB15, one member went from 0 to 85% F1 on Exploits.</td><td>The gain is possible, but data of the new class is sent to the server. We send only updates, and test privacy and tampering.</td></tr>
+    <tr><td><b>Alshammari et al., 2026</b> [4]<br>Federated detection</td><td>Treats CICIDS2017, UNSW-NB15 and BoT-IoT as separate members of one federation.</td><td>Federated training on these datasets already exists. It is our method, not our contribution.</td></tr>
+    <tr><td><b>Noura and Salman, 2026</b> [5]<br>When federation helps</td><td>Across three IoT testbeds, federation matched local models on average and did not beat them. One member sending reversed updates cut the score of honest members from 0.909 to 0.538.</td><td>Known attacks are the wrong place to look for a benefit. We measure unseen ones, and always compare with training alone.</td></tr>
+    <tr><td><b>Tory et al., 2026</b> [6]<br>Privacy with robustness</td><td>On UNSW-NB15, privacy noise and robust aggregation together hurt the detection of rare attacks most.</td><td>The two defences can work against each other. Experiment 7 tests this for unseen families.</td></tr>
+    <tr><td><b>Chen et al., 2023</b> [7]<br>Leakage from updates</td><td>Traffic features can be recovered from the gradients that members share, and the existing defences tested gave little protection.</td><td>"We only share the model" is not a privacy argument. We run the attack on our own system.</td></tr>
+    <tr><td><b>Ha Thanh, 2026</b> [8]<br>Moving between networks</td><td>A Random Forest trained on one network and tested on UNSW-NB15 labelled everything benign and found no attacks.</td><td>Protection that works inside one network may not reach another. Our own test showed no transfer, so experiment 4 asks who should share with whom.</td></tr>
+  </table>
+  <div class="dark"><small>Our contribution</small>We do not claim to invent collaborative detection. We give it a <b>stricter test</b>: detection of unseen attacks at a fixed 1% false-alarm target, sharing inside one network against sharing across two, and privacy and tampering tested on the same system.</div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">04</div><h2>Objectives</h2>
+    <div class="obj"><i>1</i><p><b>Detect the unseen.</b> Flag attack families that were never in training, using each flow and the recent behaviour of its host, at a false-alarm rate fixed in advance.</p></div>
+    <div class="obj"><i>2</i><p><b>Share protection, not traffic.</b> Let six simulated organisations train together. Measure how much a report from the first victim helps the others, and who should share with whom.</p></div>
+    <div class="obj"><i>3</i><p><b>Test confidentiality.</b> Try to rebuild traffic from the shared updates, then defend with differential privacy.</p></div>
+    <div class="obj"><i>4</i><p><b>Test integrity.</b> Forge, alter and replay updates, and poison a member's alert threshold. Then test signatures and a check on the calibration data.</p></div>
+    <div class="obj"><i>5</i><p><b>Report the full price.</b> Combine privacy noise, a malicious member and robust averaging, and report what is left of the protection.</p></div>
+    <div class="obj"><i>6</i><p><b>Fix what fails.</b> Give each weak point we find a fix, and test it on new runs against a target set in advance.</p></div>
+    <div class="dark">The organisations are simulated from public datasets. The system does not claim to detect every attack, and weak results will be reported as they are.</div>
+  </section>
+  <section><div class="num">05</div><h2>Proposed system</h2><p class="lead">Each organisation runs its own detector. Only signed model updates go to the coordinator, which combines them and returns one shared model. Every organisation works the same way as A.</p>
+    <svg viewBox="0 0 700 232" width="100%" role="img" aria-label="Inside each organisation: clean flows with host behaviour feed Layer 1 and Layer 2, which feed a local alert. Signed updates go to the coordinator, which returns a shared model to all organisations." font-family="Segoe UI,Arial" font-size="11">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#101114"/></marker><marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#d0202e"/></marker></defs>
+      <rect x="1" y="1" width="392" height="230" rx="6" fill="none" stroke="#9b9ea8" stroke-dasharray="4 4"/><text x="14" y="20" font-family="Consolas" font-size="10" fill="#5a5d66">INSIDE EACH ORGANISATION (A SHOWN)</text>
+      <g fill="#fff" stroke="#54565e"><rect x="14" y="88" width="98" height="62" rx="5"/><rect x="142" y="36" width="116" height="58" rx="5"/><rect x="142" y="144" width="116" height="58" rx="5"/></g><rect x="290" y="82" width="92" height="74" rx="5" fill="#fbe6e8" stroke="#d0202e"/>
+      <g text-anchor="middle"><text x="63" y="109" font-weight="600">Clean flows</text><text x="63" y="124">plus host</text><text x="63" y="138">behaviour</text><text x="200" y="58" font-weight="600">Layer 1</text><text x="200" y="73">names known</text><text x="200" y="87">families</text><text x="200" y="166" font-weight="600">Layer 2</text><text x="200" y="181">flags unknown,</text><text x="200" y="195">benign-trained</text><text x="336" y="104" font-weight="600">Local alert</text><text x="336" y="119">own 1%</text><text x="336" y="133">threshold,</text><text x="336" y="147">risk score</text></g>
+      <g fill="none" stroke="#101114" stroke-width="1.2" marker-end="url(#a)"><path d="M112 112h15V65h14"/><path d="M112 126h15v47h14"/><path d="M258 65h16v42h15"/><path d="M258 173h16v-42h15"/></g>
+      <path d="M394 104h74" stroke="#d0202e" stroke-width="2" marker-end="url(#r)"/><path d="M470 138h-74" stroke="#101114" stroke-width="1.2" marker-end="url(#a)"/>
+      <g font-family="Consolas" font-size="10" text-anchor="middle"><text x="431" y="82" fill="#d0202e">SIGNED</text><text x="431" y="95" fill="#d0202e">UPDATE</text><text x="433" y="155" fill="#5a5d66">SHARED</text><text x="433" y="168" fill="#5a5d66">MODEL</text></g>
+      <rect x="472" y="80" width="110" height="80" rx="5" fill="#101114"/><g text-anchor="middle" fill="#fff"><text x="527" y="104" font-weight="600">Coordinator</text><text x="527" y="120">checks signature,</text><text x="527" y="134">tests the update,</text><text x="527" y="148">then averages</text></g>
+      <g fill="none" stroke="#101114" stroke-width="1.2" marker-end="url(#a)"><path d="M582 120h22V24h20"/><path d="M582 120h22V70h20"/><path d="M582 120h42"/><path d="M582 120h22v46h20"/><path d="M582 120h22v92h20"/></g>
+      <g fill="#f0f1f5" stroke="#9b9ea8"><rect x="626" y="9" width="72" height="30" rx="4"/><rect x="626" y="55" width="72" height="30" rx="4"/><rect x="626" y="105" width="72" height="30" rx="4"/><rect x="626" y="151" width="72" height="30" rx="4"/><rect x="626" y="197" width="72" height="30" rx="4"/></g><g text-anchor="middle" font-weight="600"><text x="662" y="28">Org B</text><text x="662" y="74">Org C</text><text x="662" y="124">Org D</text><text x="662" y="170">Org E</text><text x="662" y="216">Org F</text></g>
+    </svg>
+    <div class="dark" style="margin-top:3.4mm"><b>Raw traffic never leaves an organisation.</b> We attack this claim ourselves with reconstruction, threshold poisoning and forged updates.</div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">05 · CONTINUED</div><h2>Threat model</h2><p class="lead">Each attacker targets one or more of the security objectives taught in the course.</p>
+  <table><colgroup><col style="width:19%"><col style="width:33%"><col style="width:19%"><col></colgroup>
+    <tr><th>Attacker</th><th>What they do</th><th>Objective at risk</th><th>Our defence</th></tr>
+    <tr><td><b>External attacker</b></td><td>Launches an attack family no member has trained on</td><td>Depends on the attack (section 07)</td><td>Layer 2, host behaviour and the shared model</td></tr>
+    <tr><td><b>Curious coordinator</b></td><td>Follows the protocol but inspects every update to rebuild traffic</td><td>Confidentiality</td><td>Differential privacy during local training</td></tr>
+    <tr><td><b>Threshold poisoner</b></td><td>Slips attack flows into the "benign" data that sets a member's threshold, so real attacks fall below it</td><td>Integrity, availability</td><td>The new calibration data is compared with an older trusted window before use</td></tr>
+    <tr><td><b>Impostor</b></td><td>Sends an update in another member's name, alters one, or replays an old one</td><td>Authenticity, integrity</td><td>Digital signature over the update, member ID and round number</td></tr>
+    <tr><td><b>Malicious member</b></td><td>Signs a reversed, oversized or wrongly trained update</td><td>Integrity</td><td>Two tests on every update: its size, and the harm it does to normal traffic (experiment 8)</td></tr>
+  </table>
+  <div class="soft"><b>Out of scope:</b> more than one malicious member, a member that turns bad after the first round, a coordinator that colludes with members, and live packet crafting.</div>
+  </section>
+  <section><div class="num">06</div><h2>Datasets and organisations</h2><p class="lead">We keep the same two datasets. For UNSW-NB15 we use the version that the University of New Brunswick rebuilt with CICFlowMeter, the tool behind CIC-IDS2017, so both can feed one model. Counts are after our cleaning.</p>
+    <div class="cols c2">
+      <div class="mem net"><small class="lab" style="color:var(--red)">Network 1</small><b>CIC-IDS2017</b><div class="cols c3" style="gap:3mm;margin:2.4mm 0"><div><b class="big">~2.1M</b><span>network flows</span></div><div><b class="big">~21%</b><span>attack flows</span></div><div><b class="big">5</b><span>days, Monday to Friday</span></div></div><p style="font-size:9.2pt">Monday is benign only and each later day adds attacks [12]. We start from the published label corrections [9] and drop 9,144 attempted attacks that carried no payload.</p></div>
+      <div class="mem net"><small class="lab" style="color:var(--red)">Network 2</small><b>CIC-UNSW-NB15</b><div class="cols c3" style="gap:3mm;margin:2.4mm 0"><div><b class="big">~3.5M</b><span>network flows</span></div><div><b class="big">~2.6%</b><span>attack flows</span></div><div><b class="big">9</b><span>attack categories</span></div></div><p style="font-size:9.2pt">Built from the original UNSW-NB15 packet captures [10, 11], with 3,390,752 benign and 89,583 attack flows.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">06 · CONTINUED</div><h2>The six organisations</h2><p class="lead">Each dataset gives three organisations with separate benign hosts and different attacks.</p>
+  <table><colgroup><col style="width:6%"><col style="width:16%"><col style="width:29%"><col style="width:6%"><col style="width:16%"><col></colgroup>
+    <tr><th>Org</th><th>Network</th><th>Attack families in its own training data</th><th>Org</th><th>Network</th><th>Attack families in its own training data</th></tr>
+    <tr><td><b>A</b></td><td>CIC-IDS2017</td><td>DoS and DDoS, password guessing</td><td><b>D</b></td><td>UNSW-NB15</td><td>Exploits, DoS</td></tr>
+    <tr><td><b>B</b></td><td>CIC-IDS2017</td><td>Port scan, DoS and DDoS</td><td><b>E</b></td><td>UNSW-NB15</td><td>Reconnaissance, fuzzers</td></tr>
+    <tr><td><b>C</b></td><td>CIC-IDS2017</td><td>Web attacks, botnet, password guessing</td><td><b>F</b></td><td>UNSW-NB15</td><td>Generic, exploits, fuzzers</td></tr>
+  </table>
+  <p style="margin-top:3mm">When a family is the hidden one, it is removed from <b>all six</b> organisations first. Each organisation trains on 100,000 benign flows and at most 20,000 flows per attack family. Another 30,000 benign flows set its threshold and 30,000 test it.</p>
+  <p>Data are separated by time, not at random. The earlier half of each attack is for training and the later half for testing, so near-identical flows from one burst do not land on both sides.</p>
+  </section>
+  <section><div class="num">07</div><h2>Attack coverage</h2><p class="lead">Each family is tied to a security concept, so results read as security findings.</p>
+  <table style="font-size:8.7pt"><colgroup><col style="width:16%"><col style="width:22%"><col style="width:9%"><col style="width:23%"><col style="width:15%"><col></colgroup>
+    <tr><th>Attack family</th><th>Labels in the data</th><th>Flows</th><th>Security concept</th><th>Objective violated</th><th>Hidden and tested</th></tr>
+    <tr><td><b>Denial of service</b></td><td>DoS Hulk, GoldenEye, Slowloris, Slowhttptest, DDoS; UNSW DoS</td><td>266,902<br>4,467</td><td>Active attack: denial of service (Lecture 1)</td><td>Availability</td><td>Both networks</td></tr>
+    <tr><td><b>Scanning</b></td><td>PortScan; UNSW Reconnaissance</td><td>159,023<br>16,735</td><td>Active probing that prepares a later attack</td><td>Confidentiality</td><td>Both networks</td></tr>
+    <tr><td><b>Password guessing</b></td><td>FTP-Patator, SSH-Patator</td><td>6,953</td><td>Specific-account and popular-password attacks (Lecture 2)</td><td>Authenticity, confidentiality</td><td>CIC</td></tr>
+    <tr><td><b>Exploits</b></td><td>UNSW Exploits</td><td>30,951</td><td>Use of a known software weakness</td><td>Integrity, confidentiality</td><td>UNSW</td></tr>
+    <tr><td><b>Fuzzers</b></td><td>UNSW Fuzzers</td><td>29,613</td><td>Malformed input sent to find weaknesses</td><td>Availability, integrity</td><td>UNSW</td></tr>
+    <tr><td><b>Generic</b></td><td>UNSW Generic</td><td>4,632</td><td>Attacks on block ciphers</td><td>Confidentiality</td><td>UNSW</td></tr>
+    <tr><td><b>Botnet</b></td><td>Bot</td><td>738</td><td>Compromised host (Lecture 1)</td><td>Integrity, availability</td><td>No, too few flows</td></tr>
+    <tr><td><b>Web attacks</b></td><td>Brute Force, XSS, SQL Injection</td><td>190</td><td>Application security (Lecture 1)</td><td>Integrity, confidentiality</td><td>No, too few flows</td></tr>
+  </table>
+  <p class="cap">Flow counts are after our cleaning. Botnet, web attacks and the remaining small classes (Heartbleed, Infiltration, Analysis, Backdoor, Shellcode, Worms) stay in training but are never the hidden family.</p>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">08</div><h2>Methodology</h2><p class="lead">The work runs in nine steps. Step 5 is the core experiment.</p>
+    <div class="step"><i>1</i><div><h3>Data audit and common features</h3><p>Remove duplicates, missing and infinite values, and constant columns. Keep only the columns that exist in both datasets with the same meaning and unit, and record what each fix removes. This leaves 78 flow measurements. Flow ID, IP addresses, source port and timestamp are never given to a model.</p></div></div>
+    <div class="step"><i>2</i><div><h3>Host behaviour over time</h3><p>For each flow, summarise what its source host did in the past 1 and 5 minutes: number of flows, distinct destinations and ports, share of failed connections, and how regular the timing is. Addresses and times are used only to build these numbers. Windows look backwards only, so no future information leaks in.</p><p>In CIC-IDS2017, outside attackers reach the victims through one gateway address. We therefore also build the same features per source and destination pair, and check that the model is not simply learning that one host. Host behaviour adds 20 measurements, 98 in total.</p></div></div>
+    <div class="step"><i>3</i><div><h3>Two-layer detector with a fixed false-alarm rate</h3><p>Layer 1 is a small neural network that names known families, with XGBoost and logistic regression as local baselines. Layer 2 is an autoencoder trained on benign traffic only, with Isolation Forest as its baseline. Each organisation sets its own threshold by conformal calibration [17] on n benign flows it did not train on:</p>
+      <div class="soft"><small>Alert threshold</small><code>τ = the k-th smallest benign score,  k = ⌈(n + 1)(1 − α)⌉,  α = 1%</code>If new benign traffic resembles the calibration traffic, the expected false-alarm rate is at most α. The 1% is split equally between the two layers, and we report the real rate next to every detection result.</div>
+      <p style="margin-top:2.4mm">The benign flows that follow the training period are cut into 40 time blocks, which alternate between calibration and test.</p></div></div>
+    <div class="step" style="border-bottom:.8px solid var(--line)"><i>4</i><div><h3>Federated training</h3><p>Members train locally and the coordinator combines their updates with FedAvg [13], with FedProx as a comparison. There are ten rounds, each with one pass over the local data: six before the attack is reported and four after. Inputs are scaled with each member's own benign statistics, which are never shared. Thresholds are set again whenever the model changes.</p><p>When a family is hidden, members do not fine-tune the shared model on their own data, because that erases what the model has learned about attacks they do not have.</p></div></div>
+  </section>
+</div>
+
+<div class="page tight">
+  <section><div class="num">08 · CONTINUED</div><h2>Methodology</h2>
+    <div class="step"><i>5</i><div><h3>Immunity protocol</h3><p>Repeated for every hidden family, with each suitable member taking a turn as the first victim, hit by 50, 200 or 1,000 flows:</p>
+      <div class="flow"><div><b>Hide</b>family removed from everyone</div><div><b>Before</b>test the other members</div><div class="hot"><b>Hit</b>one member gets the attack</div><div><b>Update</b>federated rounds, no traffic shared</div><div><b>After</b>test the same members again</div></div>
+      <div class="soft"><small>Immunity gain</small><code>G = mean over other members ( rate after − rate before )</code>The rate is the share of hidden-family flows detected at the same 1% false-alarm target, averaged over members whose network contains that family. We subtract a control, the same extra rounds without the victim's new flows, so that G measures shared knowledge and not extra training.</div>
+      <p style="margin-top:2.4mm">The victim's flows stand for a confirmed incident. We also report how often Layer 2 alone spots it.</p>
+      <p><b>Who should share with whom.</b> We repeat the test with one fixed victim and 200 flows per family, and protect the other members of its network in three ways: each alone, sharing across all six organisations, or sharing only inside their own network. Each way uses the same ten passes over the local data.</p></div></div>
+    <div class="step"><i>6</i><div><h3>Privacy attack and defence</h3><p>Acting as the curious coordinator, we try to rebuild flows from a member's update in two ways. The <b>direct attack</b> divides the weight change of the first layer by its bias change, which gives back an input flow when that flow dominates a unit [19]. The <b>optimisation attack</b> adjusts fake flows until their gradients match the update [16]. The direct attack is tested on one training step made from 1 to 512 flows. Its baseline gets the same number of guesses, drawn from real benign flows.</p><p>We then train with differential privacy (DP-SGD [15]) at ε = 8, 3 and 1 and repeat the attacks. The guarantee covers one training record. One event can affect several records, so we will not claim privacy for a whole host or user.</p></div></div>
+    <div class="step"><i>7</i><div><h3>Tampering and checks</h3><p>Updates are signed with Ed25519. Forged, altered and replayed updates must all be rejected. Separately, we mix 0.5% to 5% attack flows into one member's calibration data and measure detection with and without a check. The check rejects data that raises a threshold above 1.5 times that of an older trusted window.</p><p>A signature proves who sent an update, not that it is honest. In experiment 7 one member signs a reversed update, and we compare plain averaging with norm clipping plus Multi-Krum [14].</p></div></div>
+    <div class="step" style="border-bottom:.8px solid var(--line)"><i>8</i><div><h3>Risk score and explanation</h3><p>Each alert gets a score from 0 to 100 and one label: known (with its family), suspicious-unknown, or benign. SHAP [18] explains Layer 1, and per-feature reconstruction error explains Layer 2.</p>
+      <div class="soft"><small>Risk score</small><code>Risk = 100 × [ w · (1 − P<sub>benign</sub>) + (1 − w) · A ]</code>A is the share of benign calibration flows with a lower anomaly score than this flow. The weight w is tuned between 0.2 and 0.8 on validation data that excludes the hidden family.</div></div></div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">08 · CONTINUED</div><h2>Methodology</h2>
+    <div class="step" style="padding-bottom:1mm"><i>9</i><div><h3>Fixing the weak points</h3><p>Experiments 1 to 7 showed several weak points. Each fix was chosen on trial runs and got one target, written down before the runs that judge it. Experiments 1 to 7 stay as they are, so every fix can be compared with the original. Experiment 8 covers the five fixes below.</p></div></div>
+  <table style="margin-top:2mm"><colgroup><col style="width:23%"><col style="width:45%"><col></colgroup>
+    <tr><th>Weak point</th><th>Fix</th><th>Target on new runs</th></tr>
+    <tr><td><b>a. The detector trails XGBoost</b></td><td>A larger own model for known attacks, trained longer. It also sees how each measurement ranks within the member's own data. It is never shared.</td><td>Within 3 points of XGBoost in all six organisations</td></tr>
+    <tr><td><b>b. Port scanning gets worse</b></td><td>The victim reports 200 flows spread over the whole incident, not its first burst. The reported attack gets its own alarm threshold, inside the same 1% budget.</td><td>At least as good as training alone</td></tr>
+    <tr><td><b>c. Known attacks are named less well</b></td><td>The member's own model names the attack. It also gets 10% of the Layer 1 alarm budget, so it can catch known attacks that the shared model misses.</td><td>Macro-F1 within 0.02 of training alone with the same own model</td></tr>
+    <tr><td><b>d. One malicious member breaks it</b></td><td>Two tests on every update. Is it more than 5 times the usual size? Does it make the other members' normal traffic look like attacks? A member that fails is left out.</td><td>At least 80% of the honest group's detection for each of three attacks, and no honest member left out</td></tr>
+    <tr><td><b>e. Nothing is left with every defence on</b></td><td>All of the above together, with one member sending reversed updates and privacy noise on at ε = 3. The noise uses a higher clipping limit, larger batches, and the average of the last three shared models.</td><td>At least 10 points better than training alone</td></tr>
+  </table>
+  <div class="soft"><b>Limits of the fixes.</b> The test flows are the same as in the other experiments, so new runs show that a fix is stable, not that it holds on new data. The second test in d shows each update to the other members, so it should be used with the noise on, and it needs at least three members. Reported flows are repeated in training, so the privacy guarantee is weaker for them.</div>
+  <div class="soft"><b>Tried, target missed, not claimed.</b> Two other fixes stay in the system, but we claim nothing for them. <b>Reports against more attacks:</b> a report added 1.5 points on average, and the target was 5. <b>Cheaper privacy noise:</b> the noise cost no detection in the last round, but the direct attack beat the guess in 1 of 1,404 tries, and the target was never. New reports did not reliably protect the other network either.</div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">09</div><h2>Evaluation plan</h2><p class="lead">Eight experiments answer one question each. The main number is the detection rate on a hidden family at a 1% false-alarm target, not accuracy, because accuracy hides rare attacks.</p>
+  <table><colgroup><col style="width:6%"><col style="width:20%"><col style="width:22%"><col style="width:21%"><col></colgroup>
+    <tr><th>#</th><th>Question</th><th>Metrics</th><th>Compared against</th><th>We call it a success if</th></tr>
+    <tr><td class="n">1</td><td><b>Is the detector sound on known attacks?</b></td><td>Macro-F1, recall per family, real false-alarm rate</td><td>Logistic Regression, XGBoost</td><td>Macro-F1 is within 3 points of XGBoost and false alarms stay near 1% (final detector)</td></tr>
+    <tr><td class="n">2</td><td><b>Does host behaviour reveal unseen families?</b></td><td>Detection rate per hidden family</td><td>Flow features only; Isolation Forest</td><td>At least two families that flow features miss (under 20% detected) gain 20 points or more</td></tr>
+    <tr><td class="n">3</td><td><b>Do members gain immunity?</b> (core)</td><td>Detection after joining, immunity gain G of a report, rounds and flows needed</td><td>Each member alone; control rounds; pooled data as the upper limit</td><td>Members that share inside one network detect at least 20 points more of an unseen attack than alone, and more in every new run</td></tr>
+    <tr><td class="n">4</td><td><b>Who should share with whom?</b></td><td>Detection of the hidden family, false alarms, macro-F1 on known attacks</td><td>Each member alone; all six sharing</td><td>In three new runs, sharing inside one network detects at least 10 points more than training alone, wins in every run, and keeps false alarms at 1.5% or less</td></tr>
+    <tr><td class="n">5</td><td><b>Do updates leak traffic, and what does the fix cost?</b></td><td>Reconstruction error, G at each ε</td><td>The best of as many random benign flows; no privacy</td><td>With noise, the direct attack never beats the guess, at a stated cost in G</td></tr>
+    <tr><td class="n">6</td><td><b>Are tampering attempts stopped?</b></td><td>Forged updates accepted, detection with poisoned calibration data</td><td>No check; clean calibration data</td><td>No forged update is accepted, and with 5% poison detection keeps at least 80% of its clean level</td></tr>
+    <tr><td class="n">7</td><td><b>What is left with every defence on?</b></td><td>G, false alarms, training time</td><td>Each defence alone</td><td>We can name the best setting and its price</td></tr>
+    <tr><td class="n">8</td><td><b>Can the weak points be fixed?</b></td><td>Those of the experiment that showed each weak point</td><td>The system before the fixes; each member alone</td><td>All five fixes meet their targets on new runs (section 08)</td></tr>
+  </table>
+  <div class="soft"><b>How we keep it fair.</b> Results are averaged over three runs with different random seeds, five in experiment 4. Immunity gains carry a 95% confidence interval. Thresholds and the risk weight never use the hidden family. The fixes in experiment 8 were chosen by looking at it in trial runs, so they are judged on new runs only. Experiments 5 and 6 use three hidden families and experiment 7 uses two, to limit computing time. The success levels are our targets, not results. Those of experiments 1 and 7 are the same as in version 2, and a missed target will be reported.</div>
+  <div class="soft"><b>What we will not claim.</b> Protection that crosses from one network to the other. Protection from two malicious members, or from one that turns bad later. That sharing helps against every attack: fuzzers do not improve. That a report always helps: in our runs it helped mostly against scanning. That the calibration check notices every small dose of poison: with scanning it can miss doses under 2%. That results from simulated organisations and a few runs hold in every real network.</div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">10</div><h2>Demo</h2><p class="lead">The demo is one full-screen page that replays held-out test flows at the six organisations. It is a replay, not a live packet capture, and the report will state that plainly. It runs in Streamlit and also opens directly in a browser, without internet.</p>
+    <img class="shot" src="demo_share.png" alt="Demo screenshot, Share step. Six organisations; members A, B and C show how many password-guessing flows were caught after sharing.">
+    <p class="cap">Screenshot of the Share step: a hidden password-guessing attack, replayed after sharing in run 1. Each square is one test flow, white if caught and red if it got through. The page also shows that run 2 got worse.</p>
+    <h3 style="margin:7mm 0 2.6mm">Six steps</h3>
+    <div class="cols c3" style="gap:5mm 6mm">
+      <div class="prob"><h3><span class="star">1</span>  Hit</h3>Pick one of six hidden attacks and launch it. See which members notice it.</div>
+      <div class="prob"><h3><span class="star">2</span>  Share</h3>The first victim sends a signed update, and the same flows are replayed.</div>
+      <div class="prob"><h3><span class="star">3</span>  Explain</h3>Click a flow to see its risk score and the reasons behind it.</div>
+      <div class="prob"><h3><span class="star">4</span>  Spy</h3>Compare a real flow with the one rebuilt from an update, with privacy noise off and then on.</div>
+      <div class="prob"><h3><span class="star">5</span>  Tamper</h3>Send forged updates, and poison the calibration data with the check off and on.</div>
+      <div class="prob"><h3><span class="star">6</span>  Results</h3>The main results, the outcome of each experiment, and what we do not claim.</div>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">11</div><h2>Implementation plan</h2><p class="lead">The plan has eight stages. Stages 1 to 7 are finished, and stage 8 is what remains.</p>
+  <table><colgroup><col style="width:6%"><col style="width:25%"><col style="width:39%"><col style="width:18%"><col></colgroup>
+    <tr><th>#</th><th>Stage</th><th>Work</th><th>Output</th><th>Status</th></tr>
+    <tr><td class="n">1</td><td><b>Data and literature</b></td><td>Download both datasets, compare their columns, clean them, and search the literature.</td><td>Common features, audit table</td><td class="done">Done</td></tr>
+    <tr><td class="n">2</td><td><b>Members and host view</b></td><td>Build the six organisations and the time split. Compute and check the host features.</td><td>Six data partitions</td><td class="done">Done</td></tr>
+    <tr><td class="n">3</td><td><b>Local detector</b></td><td>Train both layers for each member, set thresholds, run the hidden-family tests.</td><td>Experiments 1, 2</td><td class="done">Done</td></tr>
+    <tr><td class="n">4</td><td><b>Federation</b></td><td>Build the training loop with signed updates. Compare it with local and pooled training.</td><td>Working federation</td><td class="done">Done</td></tr>
+    <tr><td class="n">5</td><td><b>Immunity and sharing</b></td><td>Run the immunity protocol, then compare who shares with whom.</td><td>Experiments 3, 4</td><td class="done">Done</td></tr>
+    <tr><td class="n">6</td><td><b>Attacks and checks</b></td><td>Run the reconstruction, forgery and threshold attacks, then each defence.</td><td>Experiments 5, 6</td><td class="done">Done</td></tr>
+    <tr><td class="n">7</td><td><b>Everything together</b></td><td>Run the combined experiment, fix the weak points, and connect the demo to the saved results.</td><td>Experiments 7, 8, demo</td><td class="done">Done</td></tr>
+    <tr><td class="n">8</td><td><b>Report and presentation</b></td><td>Write the report, prepare the slides, record and rehearse the demo.</td><td>Submission, presentation</td><td class="done" style="color:var(--red)">To do</td></tr>
+  </table>
+  </section>
+  <section><h3 style="margin-bottom:2.4mm">Scope</h3>
+  <table><colgroup><col style="width:33%"><col style="width:33%"><col></colgroup><tr><th>Included</th><th>Removed since version 2</th><th>Extensions, not included</th></tr>
+    <tr><td>Experiments 1 to 8, signed updates, differential privacy, the calibration check, the update tests, the risk score and the demo</td><td>The cross-network claim, and the raw against cleaned comparison</td><td>Secure aggregation, evasion attacks on flow features, and a short analyst report written by a small language model</td></tr></table>
+  <p style="margin-top:3mm">Secure aggregation hides each update from the coordinator, so nobody can test an update for tampering. That is why it is an extension and not part of the main design.</p>
+  </section>
+</div>
+
+<div class="page">
+  <section><div class="num">12</div><h2>Tools and technologies</h2><p class="lead">Everything is free and runs on a laptop.</p>
+  <table><colgroup><col style="width:34%"><col></colgroup>
+    <tr><td style="border-top:1.3px solid var(--ink)"><b>Data handling</b></td><td style="border-top:1.3px solid var(--ink)">Python 3, pandas, NumPy, Numba, Parquet files</td></tr>
+    <tr><td><b>Baselines and metrics</b></td><td>scikit-learn, XGBoost</td></tr>
+    <tr><td><b>Detector models</b></td><td>PyTorch (small neural network and autoencoder)</td></tr>
+    <tr><td><b>Federated training</b></td><td>Our own FedAvg loop in PyTorch</td></tr>
+    <tr><td><b>Differential privacy</b></td><td>Opacus</td></tr>
+    <tr><td><b>Signed updates</b></td><td>Python cryptography library (Ed25519)</td></tr>
+    <tr><td><b>Explanation</b></td><td>SHAP</td></tr>
+    <tr><td><b>Demo</b></td><td>One HTML page, shown in Streamlit</td></tr>
+    <tr><td><b>Documentation</b></td><td>Six notebooks, a README and a log of every design decision</td></tr>
+  </table></section>
+  <section><div class="num">13</div><h2>Risks and how we handle them</h2>
+  <table><colgroup><col style="width:36%"><col></colgroup><tr><th>Risk</th><th>What we do</th></tr>
+    <tr><td><b>The two datasets come from different CICFlowMeter versions</b></td><td>Keep only columns whose benign ranges agree.</td></tr>
+    <tr><td><b>Reporting an attack gives little or no immunity</b></td><td>This happened for five of the six families. We compare with training alone and with pooled data, and it led us to experiments 4 and 8 and to the new target of experiment 3.</td></tr>
+    <tr><td><b>Sharing has side effects</b></td><td>Report false alarms and the score on known attacks next to every gain, and name the families where sharing does not help.</td></tr>
+    <tr><td><b>Privacy noise destroys detection</b></td><td>Report the curve from no privacy to ε = 1, and reduce the cost at the same ε (experiment 8).</td></tr>
+    <tr><td><b>Few runs give unstable averages</b></td><td>Report the 95% interval and show the separate runs.</td></tr>
+    <tr><td><b>Too many runs for free computing</b></td><td>Use a fixed sample of benign flows, fewer hidden families in experiments 5 to 7, and three runs, and say so.</td></tr>
+    <tr><td><b>A member is unavailable</b></td><td>Every experiment has a documented notebook, so another member can continue it.</td></tr>
+  </table></section>
+</div>
+
+<div class="page" data-end>
+  <section><div class="num">14</div><h2>Deliverables</h2>
+    <ul class="plain"><li>The code, with a README that explains how to reproduce the tables</li><li>The six organisation splits, the cleaning script and the audit table</li><li>The federated training loop, the attack scripts and six documented notebooks</li><li>The demo page and a short screen recording</li><li>The final report and presentation slides</li></ul>
+  </section>
+  <section style="margin-top:6mm"><div class="num">15</div><h2>References</h2>
+  <ol class="refs">
+    <li><i>1</i><span>M. Z. Younas. <b>Operationally calibrated open-world zero-day intrusion detection using hybrid conformal abstention.</b> Journal of Computer Virology and Hacking Techniques, 23:4, 2027.</span></li>
+    <li><i>2</i><span>S. Chennoufi, Y. Han, G. Blanc, E. De Cristofaro, C. Kiennert. <b>PROTEAN: Federated Intrusion Detection in Non-IID Environments through Prototype-Based Knowledge Sharing.</b> ESORICS, 2025. arXiv:2507.05524.</span></li>
+    <li><i>3</i><span>C. S. Abhijit, Y. A. Jerusha, S. P. Syed Ibrahim, V. Varadharajan. <b>Federated transfer learning for rare attack class detection in network intrusion detection systems.</b> Scientific Reports, 2025.</span></li>
+    <li><i>4</i><span>N. S. Alshammari, S. Mishra, M. Rathi, N. Goel, S. Tahzib. <b>SecureTrust-FL: trust-aware privacy-preserving federated learning for network intrusion detection.</b> Scientific Reports, 16:28050, 2026.</span></li>
+    <li><i>5</i><span>H. N. Noura, O. Salman. <b>When does federated intrusion detection help? Personalisation and robust aggregation under cross-testbed heterogeneity.</b> arXiv:2612.13972, 2026.</span></li>
+    <li><i>6</i><span>A. R. Tory, A. S. Ali, M. A. Layek, K. F. Hasan. <b>Privacy, Robustness, and Fairness Trade-offs in Federated Intrusion Detection.</b> arXiv:2609.03420, 2026.</span></li>
+    <li><i>7</i><span>J. Chen, Y. Zhao, Q. Li, X. Feng, K. Xu. <b>FedDef: Defense Against Gradient Leakage in Federated Learning-based Network Intrusion Detection Systems.</b> IEEE TIFS, 2023.</span></li>
+    <li><i>8</i><span>D. Ha Thanh. <b>A transfer-aware, deployment-oriented evaluation framework for NetFlow-based intrusion detection systems (TAN-IDS).</b> PLOS ONE, 21(4), 2026.</span></li>
+    <li><i>9</i><span>G. Engelen, V. Rimmer, W. Joosen. <b>Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study.</b> IEEE Security and Privacy Workshops, 2021.</span></li>
+    <li><i>10</i><span>N. Moustafa, J. Slay. <b>UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems.</b> MilCIS, 2015.</span></li>
+    <li><i>11</i><span>Canadian Institute for Cybersecurity. <b>CIC UNSW-NB15 Augmented Dataset.</b> University of New Brunswick, unb.ca/cic/datasets/cic-unsw-nb15.html.</span></li>
+    <li><i>12</i><span>I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. <b>Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.</b> ICISSP, 2018 (CIC-IDS2017).</span></li>
+    <li><i>13</i><span>B. McMahan et al. <b>Communication-Efficient Learning of Deep Networks from Decentralized Data.</b> AISTATS, 2017 (FedAvg).</span></li>
+    <li><i>14</i><span>P. Blanchard et al. <b>Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent.</b> NeurIPS, 2017 (Krum).</span></li>
+    <li><i>15</i><span>M. Abadi et al. <b>Deep Learning with Differential Privacy.</b> ACM CCS, 2016 (DP-SGD).</span></li>
+    <li><i>16</i><span>L. Zhu, Z. Liu, S. Han. <b>Deep Leakage from Gradients.</b> NeurIPS, 2019.</span></li>
+    <li><i>17</i><span>A. N. Angelopoulos, S. Bates. <b>Conformal Prediction: A Gentle Introduction.</b> Foundations and Trends in Machine Learning, 16(4), 2023.</span></li>
+    <li><i>18</i><span>S. Lundberg, S. Lee. <b>A Unified Approach to Interpreting Model Predictions.</b> NeurIPS, 2017 (SHAP).</span></li>
+    <li><i>19</i><span>J. Geiping, H. Bauermeister, H. Dröge, M. Moeller. <b>Inverting Gradients: How easy is it to break privacy in federated learning?</b> NeurIPS, 2020.</span></li>
+    <li><i>20</i><span>AID 413 Data Security, Lectures 1 and 2 (Dr. Ahmed Hamdy Ahmed Arafa), E-JUST.</span></li>
+  </ol></section>
+  <div class="end"><div class="u"><img src="logo.png" alt=""><div><b>EGYPT-JAPAN UNIVERSITY OF SCIENCE AND TECHNOLOGY</b>Faculty of Computer Science and Information Technology<br>AID 413 Data Security · Dr. Ahmed Arafa</div><em></em></div><div class="cols c4"><div><b>Nour Ezz</b><span>320230072</span></div><div><b>Marwan Ayman</b><span>320230061</span></div><div><b>Mahmoud Amr</b><span>320230087</span></div><div><b>Amer Mohamed</b><span>320230079</span></div></div></div>
+</div>
+
+<script>
+const P=[...document.querySelectorAll('.page')],N=P.length,two=n=>String(n).padStart(2,'0');
+P.forEach((p,i)=>{if('bare' in p.dataset)return;
+  p.insertAdjacentHTML('afterbegin','<div class="top"><img src="logo.png" alt=""><span>E-JUST · AID 413 DATA SECURITY</span><span>PROJECT PROPOSAL, VERSION 3</span></div>');
+  if('end' in p.dataset)p.querySelector('.end em').textContent=two(i+1)+' / '+N;
+  else p.insertAdjacentHTML('beforeend',`<div class="foot"><span>COLLECTIVE DEFENCE AGAINST UNKNOWN CYBERATTACKS</span><span>${two(i+1)} / ${N}</span></div>`)});
+addEventListener('load',()=>{const mm=innerWidth?document.querySelector('.page').getBoundingClientRect().height/297:3.78;
+  document.body.dataset.fit=P.map((p,i)=>{const r=p.getBoundingClientRect(),f=p.querySelector('.foot,.end,.meta'),s=[...p.querySelectorAll('section,.cover>svg')].at(-1)||p.querySelector('svg');return (i+1)+':'+Math.round((f.getBoundingClientRect().top-s.getBoundingClientRect().bottom)/mm)}).join(' ')});
+</script>
+</body>
+</html>

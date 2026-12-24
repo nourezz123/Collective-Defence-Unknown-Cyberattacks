@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collective defence demo</title>
+<style>
+:root{color-scheme:light;--ink:#101010;--paper:#fff;--soft:#5d5d5d;--rule:#d9d9d9;--stage:#101010;--panel:#1b1b1b;--line:#3a3a3a;--on:#fff;--dim:#a9a9a9;--red:#ff4a55;--deepred:#d3122b;--blue:#4b9bff;
+--display:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(32px,3.1vw,50px)/1.04 var(--display);letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 21px/1.2 var(--display)}
+[hidden]{display:none!important}
+
+header{display:flex;align-items:stretch;gap:28px;padding:0 28px;border-bottom:3px solid var(--ink)}
+header strong{align-self:center;font:700 19px/1.1 var(--display);white-space:nowrap}
+nav{display:flex;flex:1;justify-content:flex-end}
+nav button{border:0;background:none;padding:0 18px;min-height:58px;font:600 18px/1 var(--display);color:var(--soft)}
+nav button:hover{color:var(--ink)}
+nav button[aria-current]{background:var(--ink);color:#fff}
+
+main{display:grid;grid-template-columns:minmax(330px,31%) minmax(0,1fr);min-height:0}
+aside{padding:32px 28px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+aside>*{flex-shrink:0}aside>.seg{align-self:flex-start}
+aside p{max-width:46ch}
+.go{align-self:flex-start;border:0;background:var(--deepred);color:#fff;font:700 20px/1 var(--display);padding:17px 24px;border-radius:3px;min-height:54px}
+.go:hover{background:#ad0c21}.go:disabled{background:#8b8b8b;cursor:default}
+.go.next{background:var(--ink)}.go.next:hover{background:#3a3a3a}
+.fine{font-size:15px;line-height:1.45;color:var(--soft)}
+aside .foot{margin-top:auto;padding-top:10px}
+
+.stage{background:var(--stage);color:var(--on);padding:20px 28px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid currentColor;border-radius:3px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 15px;min-height:42px;font:600 16px/1.1 var(--display)}
+.seg button+button{border-left:1px solid currentColor}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage .seg button[aria-pressed=true]{background:#fff;color:#101010}
+.sw{display:inline-flex;align-items:center;gap:9px;font-size:16px;min-height:42px;cursor:pointer}
+.sw input{appearance:none;width:40px;height:22px;border-radius:11px;background:#4a4a4a;position:relative;margin:0;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--red)}.sw input:checked::after{transform:translateX(18px)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--dim)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:13px;height:13px;border-radius:2px;background:var(--red)}.key i.w{background:#fff}.key i.n{background:none;border:1px solid #6b6b6b}
+
+/* network */
+.net{flex:1;display:grid;grid-template-rows:auto minmax(18px,1fr) auto minmax(18px,1fr) auto;gap:0}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.org{background:var(--panel);padding:13px 15px 14px;border-radius:4px;display:flex;flex-direction:column;gap:9px;outline:2px solid transparent;transition:outline-color .3s}
+.org.victim{outline-color:var(--red)}
+.org header{all:unset;display:flex;align-items:flex-end;gap:11px}
+.org b{font:700 40px/.86 var(--display)}
+.org em{font-style:normal;font-size:15px;line-height:1.2;color:var(--dim);flex:1}
+.org output{font:700 40px/.86 var(--display);font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(25,1fr);gap:2px}
+.cells i{aspect-ratio:1;border-radius:1.5px;background:#343434}
+.cells i.m{background:var(--red)}.cells i.c{background:#fff}
+.cells i:hover{outline:2px solid var(--blue);outline-offset:1px}
+.org small{font-size:15px;color:var(--dim);line-height:1.35;min-height:2.7em}
+.wire{justify-self:center;width:2px;height:100%;background:var(--line);position:relative}
+.wire::after{content:"";position:absolute;left:-6px;width:14px;height:14px;border-radius:3px;background:#fff;opacity:0}
+.wire.v::after{background:var(--red)}
+.up .top .wire::after,.down .bot .wire::after{animation:fall .62s ease-in-out infinite}
+.up .bot .wire::after,.down .top .wire::after{animation:rise .62s ease-in-out infinite}
+.down .wire::after{background:#fff}
+@keyframes fall{0%{top:-7px;opacity:1}85%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
+@keyframes rise{0%{top:calc(100% - 7px);opacity:1}85%{opacity:1}100%{top:-7px;opacity:0}}
+.coord{border:1px solid #6b6b6b;border-radius:4px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:3px 16px;align-items:baseline;justify-content:center;font-size:16px;color:var(--dim)}
+.coord b{font:600 20px/1.2 var(--display);color:#fff}
+
+/* three runs */
+.runs{display:grid;gap:7px;font-size:15px}
+.runs div{display:grid;grid-template-columns:44px minmax(0,1fr) 92px;gap:10px;align-items:center}
+.trk{position:relative;height:14px}
+.trk::before{content:"";position:absolute;inset:6.5px 0;border-top:1px solid var(--rule)}
+.trk i{position:absolute;top:5px;height:4px;background:var(--ink)}.trk i.bad{background:var(--deepred)}
+.trk u,.trk s{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.trk s{background:var(--ink)}
+.runs span{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* explain */
+.strips{flex:1;display:grid;grid-auto-rows:minmax(60px,1fr);gap:12px;max-height:480px}
+.strip{display:grid;grid-template-columns:138px minmax(0,1fr);gap:14px}
+.strip p{align-self:center;font-size:16px;line-height:1.25}.strip p span{display:block;color:var(--dim);font-size:15px}
+.lane{position:relative;min-height:60px;background:var(--panel);border-radius:3px}
+.lane i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--panel);cursor:pointer}
+.lane i::after{content:"";position:absolute;inset:-5px}
+.lane i.m{background:var(--red)}.lane i.b{background:#7d7d7d}
+.lane i.on{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--blue);z-index:2}
+.axis{display:flex;justify-content:space-between;margin-left:152px;font-size:15px;color:var(--dim)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.25fr);gap:32px;border-top:1px solid var(--line);padding-top:20px}
+.huge{font:700 clamp(72px,8.4vw,128px)/.82 var(--display);font-variant-numeric:tabular-nums}
+.card h3,.block h3{font:600 18px/1.25 var(--display);margin-bottom:10px}
+.stack{display:flex;gap:2px;height:22px;margin:4px 0 10px;background:var(--panel)}
+.stack i{background:#fff}.stack i+i{background:var(--blue)}
+.lines{display:grid;gap:8px;font-size:16px}
+.lines div{display:flex;gap:10px;align-items:baseline}.lines div i{flex:none;width:12px;height:12px;border-radius:2px;background:#fff}.lines div+div i{background:var(--blue)}
+.lines b{margin-left:auto;font-variant-numeric:tabular-nums}
+.why{display:grid;gap:12px;font-size:16px;line-height:1.3}
+.why i{display:block;height:8px;margin-top:5px;background:#fff;border-radius:0 4px 4px 0}
+
+/* spy */
+.sig{width:100%;flex:1;min-height:130px;display:block}
+.block{display:flex;flex-direction:column}
+.spyrow{flex:1;display:flex;flex-direction:column}
+.spyrow h3{font:600 19px/1.2 var(--display);display:flex;gap:10px;align-items:center}
+.spyrow h3 i{width:13px;height:13px;border-radius:2px;background:#fff}.spyrow+.spyrow h3 i{background:var(--blue)}
+.price{display:grid;gap:4px;font-size:16px}
+.price button{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:0;background:none;padding:0 12px;min-height:38px;border-radius:3px}
+.price button:hover{background:#efefef}
+.price span{display:flex;align-items:center;gap:8px}
+.price i{height:14px;background:#8b8b8b;border-radius:0 4px 4px 0}
+.price button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}.price button[aria-pressed=true] i{background:#fff}
+.stat{display:flex;gap:16px;align-items:center}
+.stat b{flex:none;font:700 64px/.85 var(--display)}
+
+/* tamper */
+.mail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mail div{background:var(--panel);border-radius:4px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:16px;line-height:1.3;border-top:5px solid #6b6b6b;transition:border-color .2s}
+.mail b{font:700 20px/1 var(--display);color:var(--dim)}
+.mail .ok{border-color:#fff}.mail .ok b{color:#fff}
+.mail .no{border-color:var(--red)}.mail .no b{color:var(--red)}
+.act{border:1px solid #fff;background:none;color:#fff;border-radius:3px;min-height:44px;padding:0 18px;font:600 17px/1 var(--display)}
+.act:hover{background:#fff;color:#101010}
+.cal{flex:1;display:grid;grid-template-columns:minmax(210px,27%) minmax(0,1fr);gap:28px;min-height:230px}
+.cal .l{display:flex;flex-direction:column;gap:14px}
+.cal svg{width:100%;height:100%;min-height:220px;display:block}
+input[type=range]{width:100%;accent-color:var(--red);height:28px;margin:0}
+hr{width:100%;border:0;border-top:1px solid var(--line);margin:4px 0}
+
+/* results */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px 44px}
+.hb{display:grid;gap:clamp(8px,2vh,22px);font-size:16px}
+.hb>div{display:grid;grid-template-columns:146px minmax(0,1fr);gap:12px;align-items:center}
+.hb .p{display:grid;gap:2px}
+.hb .p span{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
+.hb i{height:clamp(11px,1.7vh,18px);border-radius:0 4px 4px 0;background:#7d7d7d}.hb span+span i{background:#fff}
+.im .t{position:relative;height:22px;font-size:15px}
+.im .t::before{content:"";position:absolute;left:12%;top:-6px;bottom:-6px;border-left:1px solid #6b6b6b}
+.im .t i{position:absolute;top:4px;height:14px;background:#fff}
+.im .t i.neg{background:var(--red)}
+.im .t em{position:absolute;top:0;font-style:normal;line-height:22px}
+.sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.sc div{display:flex;gap:14px;justify-content:space-between;border-top:1px solid var(--line);padding:clamp(8px,1.35vh,15px) 0;font-size:16px;line-height:1.3}
+.sc b{white-space:nowrap;font-weight:600}.sc .pt{color:var(--dim)}
+aside ul{margin:0;padding-left:20px;display:grid;gap:8px}
+
+#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#101010;border:2px solid #101010;border-radius:3px;padding:8px 11px;font-size:15px;line-height:1.35;max-width:270px}
+
+@media(min-height:780px) and (min-width:1100px) and (max-width:1699px){.big .cells{grid-template-columns:repeat(15,1fr);gap:3px}}
+@media(min-height:940px) and (min-width:1100px) and (max-width:1700px){.cells{grid-template-columns:repeat(15,1fr);gap:3px}}
+@media(min-width:1700px) and (min-height:880px){body{zoom:1.25}.big .cells{grid-template-columns:repeat(15,1fr);gap:3px}}
+@media(max-height:760px){aside{padding-top:22px;gap:13px}.stage{padding-block:14px 16px;gap:11px}.org{padding:10px 13px;gap:7px}.org b,.org output{font-size:33px}h1{font-size:clamp(30px,2.7vw,40px)}}
+@media(max-width:1180px){.stage .seg button{padding:0 9px;font-size:15px}header{gap:14px;padding:0 16px}nav button{padding:0 11px;font-size:16px}header strong{font-size:17px}.card{grid-template-columns:auto minmax(0,1fr);gap:22px}.card .w{grid-column:1/-1}}
+@media(max-width:900px){.seg{flex-wrap:wrap}body{overflow:auto;display:block}main{display:block}header{flex-wrap:wrap;gap:0;padding:12px 0 0}header strong{padding:0 16px 8px}nav{overflow-x:auto;justify-content:flex-start;flex-basis:100%}nav button{flex:none;min-height:46px}aside{padding:22px 16px}.stage{padding:16px;min-height:0}.two{grid-template-columns:minmax(0,1fr)}.mail{grid-template-columns:repeat(2,minmax(0,1fr))}.cal{grid-template-columns:minmax(0,1fr)}.sig{min-height:140px}}
+@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr);gap:12px}.wires{display:none}.net{display:grid;gap:12px;grid-template-rows:none}.card{grid-template-columns:minmax(0,1fr)}.sc{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}.hb>div{grid-template-columns:104px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>Collective defence</strong><nav id="nav" aria-label="Demo steps"></nav></header>
+<main><aside id="side"></aside><section class="stage" id="stage" aria-live="off"></section></main>
+<div id="tip" hidden></div>
+<script>
+{
+const D=/*DATA*/null;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FAM={password:'Password guessing',dos:'Denial of service',scan:'Port scanning',exploits:'Exploits',fuzzers:'Fuzzers',generic:'Generic',web:'Web attack',botnet:'Botnet',other:'Other attack',benign:'Normal traffic'};
+const LOW={exploits:'exploit attacks',fuzzers:'fuzzing attacks',generic:'generic cipher attacks'},low=k=>LOW[k]||FAM[k].toLowerCase(),NUM=['No','One','Two','Three','Four','Five','Six'],STEPS=['Hit','Share','Explain','Spy','Tamper','Results'];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const r0=Math.round,rate=o=>r0(100*o.v.filter(x=>x>0).length/o.v.length),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const S={step:0,fam:'password',hit:false,shared:false,view:'before',noise:0,pick:null,eps:'no privacy',sent:0,cal:'dos',check:false,poison:0,res:'share',busy:false};
+let run=0; // cancels an animation when the presenter moves on
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+const cur=()=>D.replay[S.fam],set=()=>cur().set[S.step&&cur().set[1]?S.noise:0];
+
+/* ---------- 1 Hit and 2 Share ---------- */
+const HOME={A:'CIC-IDS2017',B:'CIC-IDS2017',C:'CIC-IDS2017',D:'UNSW-NB15',E:'UNSW-NB15',F:'UNSW-NB15'};
+function org(o){
+  const d=set().orgs[o],v=o===cur().victim;
+  const role=v?'First victim':HOME[o];
+  return `<article class="org ${v?'victim':''}" data-o="${o}"><header><b>${o}</b><em>${role}</em>${d?'<output></output>':''}</header>${d?`<div class="cells">${'<i></i>'.repeat(d.before.v.length)}</div><small></small>`:`<small>${HOME[o]} contains no ${low(S.fam)}, so there is nothing to replay here. This member still helps train the shared model.</small>`}</article>`}
+function network(){
+  const w=(c,l)=>`<div class="row wires ${c}">${[...l].map(o=>`<div class="wire ${o===cur().victim?'v':''}"></div>`).join('')}</div>`;
+  $('#stage').innerHTML=`<div class="bar"><div class="seg" role="group" aria-label="Attack">${Object.keys(D.replay).map(f=>`<button data-fam="${f}" aria-pressed="${S.fam===f}">${FAM[f]}</button>`).join('')}</div>
+  ${S.step&&cur().set[1]?`<label class="sw"><input type="checkbox" id="noise" data-sw="noise" ${S.noise?'checked':''}>Privacy noise (ε 3)</label>`:''}</div>
+  <div class="net ${Object.keys(cur().set[0].orgs).length<4?"big":""}" id="net"><div class="row">${[...'ABC'].map(org).join('')}</div>${w('top','ABC')}
+  <div class="coord"><b>Coordinator</b><span id="say">Receives signed model updates. Never sees traffic.</span></div>${w('bot','DEF')}<div class="row">${[...'DEF'].map(org).join('')}</div></div>
+  <div class="key"><span><i></i>Got through</span><span><i class="w"></i>Caught</span><span><i class="n"></i>Not sent yet</span><span>Each square is one real test flow, replayed from run 1</span></div>`;
+  if(S.hit||S.step)paint(S.view)}
+function paint(view,upto=1e9){
+  for(const a of $$('.org')){const d=set().orgs[a.dataset.o];if(!d)continue;
+    const v=d[view].v,c=$('.cells',a).children,n=Math.min(upto,v.length);let k=0;
+    for(let i=0;i<v.length;i++){const cls=i<n?(v[i]?'c':'m'):'';if(c[i].className!==cls)c[i].className=cls;if(i<n&&v[i])k++}
+    $('output',a).textContent=n?r0(100*k/n)+'%':'';
+    $('small',a).textContent=n<v.length?`${n} flows sent`:`${k} of ${v.length} caught. False alarms: ${d[view].false} in ${d[view].benign} normal flows`}}
+async function pour(view){const me=++run,N=150;if(!still)for(let n=0;n<=N;n+=3){if(me!==run)return false;paint(view,n);await wait(34)}if(me!==run)return false;paint(view);return true}
+async function launch(){S.busy=true;side();const ok=await pour('before');S.busy=false;if(ok){S.hit=true;S.view='before';side()}}
+async function share(){
+  S.busy=true;side();const me=++run,n=$('#net'),say=t=>$('#say').textContent=t,v=cur().victim;
+  for(let k=1;k<=4;k++){n.classList.remove('down');n.classList.add('up');say(`Round ${k} of 4. Checking each signature, then averaging the updates.`);await wait(1240);if(me!==run)return;
+    n.classList.remove('up');n.classList.add('down');say(`Round ${k} of 4. Sending the shared model back.`);await wait(620);if(me!==run)return}
+  n.classList.remove('up','down');say(`Done. ${v}'s traffic never left ${v}.`);
+  if(await pour('after')){S.busy=false;S.shared=true;S.view='after';side()}}
+const list=a=>{const t=a.map((x,i)=>i?`${x[0]} ${x[1]}%`:`${x[0]} catches ${x[1]}%`);return t.length>1?t.slice(0,-1).join(', ')+' and '+t.at(-1):t[0]};
+function sideHit(){
+  const f=cur(),os=Object.entries(f.set[0].orgs).map(([o,d])=>[o,rate(d.before)]),blind=os.filter(x=>x[1]<10),t=low(S.fam);
+  const seen=os.filter(x=>x[1]>=10).sort((a,b)=>b[1]-a[1]);
+  if(!S.hit)return `<h1>A new attack hits every member at once</h1><p>We removed ${t} from everyone's training data, so no member has seen this attack before. Now each one faces 150 real flows of it.</p><button class="go" data-act="launch" ${S.busy?'disabled':''}>${S.busy?'Attack running':'Launch the attack'}</button><p class="fine foot">This is a replay of held-out test traffic, not a live capture. Use the arrow keys to move between steps and Space to press the main button.</p>`;
+  return `<h1>${blind.length?`${NUM[blind.length]} of ${NUM[os.length].toLowerCase()} members barely notice it`:'Every member lets part of it through'}</h1>
+  <p>${blind.length?`${list(blind)}. ${list(seen)}${S.fam==='password'?': its first layer already finds this traffic suspicious, without knowing what it is':''}.`:`The best member, ${seen[0][0]}, catches ${seen[0][1]}%. The weakest, ${seen.at(-1)[0]}, catches ${seen.at(-1)[1]}%.`}</p>
+  <p>This is the shared model before anyone has reported the attack. ${f.victim} is the first to confirm it.</p><button class="go next" data-act="next">Let ${f.victim} warn the others</button><p class="fine foot">Alarm thresholds are set so that about 1% of normal traffic raises a false alarm.</p>`}
+function sideShare(){
+  const f=cur(),x=set(),v=f.victim,t=low(S.fam);
+  if(!S.shared)return `<h1>${v} warns the others without showing its traffic</h1><p>An analyst at ${v} confirms the attack, and ${v} trains on ${f.flows} of its flows. For four rounds, every member sends only a signed model update.</p><button class="go" data-act="share" ${S.busy?'disabled':''}>${S.busy?'Sharing':'Share the update'}</button><p class="fine foot">Then we replay the same 150 flows at every member.</p>`;
+  const ch=Object.entries(x.orgs).filter(([o])=>o!==v).map(([o,d])=>[o,rate(d.before),rate(d.after)]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1])),b=ch[0],w=ch.at(-1);
+  const head=b[2]-b[1]>=10?`In run 1, ${b[0]} goes from ${b[1]}% to ${b[2]}%`:w[2]-w[1]<=-10?`In run 1, ${w[0]} drops from ${w[1]}% to ${w[2]}%`:'In run 1, sharing changes little';
+  const a=x.avg,worse=x.runs.map((r,i)=>r.after<r.before-1?i+1:0).filter(Boolean);
+  return `<h1>${head}</h1><div class="seg" role="group" aria-label="View"><button data-view="before" aria-pressed="${S.view==='before'}">Before sharing</button><button data-view="after" aria-pressed="${S.view==='after'}">After sharing</button></div>
+  <h2>All three runs, average of the other members</h2><div class="runs">${x.runs.map((r,i)=>`<div><span>Run ${i+1}</span><div class="trk"><i class="${r.after<r.before?'bad':''}" style="left:${Math.min(r.before,r.after)}%;width:${Math.abs(r.after-r.before)}%"></i><u style="left:${r.before}%"></u><s style="left:${r.after}%"></s></div><span>${r0(r.before)}% to ${r0(r.after)}%</span></div>`).join('')}</div>
+  <p>Over the three runs, the other members average ${r0(a.before)}% before and ${r0(a.after)}% after. The same extra training without ${v}'s attack flows gives ${r0(a.control)}%, so against that, sharing is worth ${a.after-a.control>0?'+':''}${r0(a.after-a.control)} points.</p>
+  ${worse.length?`<p class="fine">${worse.length===x.runs.length?'Every run':worse.length===1?`Run ${worse[0]}`:`Runs ${worse.join(' and ')}`} got worse after sharing, so the gain is not guaranteed.</p>`:''}
+  <button class="go next" data-act="next">See why a flow is flagged</button>`}
+
+/* ---------- 3 Explain ---------- */
+const W={hs:'this host',hp:'this pair of hosts'},FT={nflows:'Number of flows from',ndst:'Different destinations contacted by',nports:'Different ports tried by',fail:'Failed connections from',cv:'Timing regularity of'};
+const nice=f=>{const m=f.match(/^(hs|hp)_(60|300)s_(\w+)$/);return m?`${FT[m[3]]} ${W[m[1]]}, last ${m[2]==='60'?'minute':'5 minutes'}`:({'Dst Port':'Destination port','Down/Up Ratio':'Download to upload ratio'}[f]||f)};
+const verdict=v=>v==='benign'?'No alert':v==='suspicious-unknown'?'Alert: suspicious, unknown attack':`Alert: looks like ${low(v)}`;
+function explain(){
+  const R=D.risk,seen={};if(S.pick===null)S.pick=R.flows.findIndex(f=>f.t==='password'&&f.v==='suspicious-unknown'&&f.r>50);
+  const lane=t=>{const fs=R.flows.map((f,i)=>[f,i]).filter(x=>x[0].t===t),miss=fs.filter(x=>x[0].v==='benign').length;
+    return `<div class="strip"><p>${FAM[t]}<span>Median score ${R.median[t]}</span><span>${fs.length-miss} of ${fs.length} flagged</span></p><div class="lane">${fs.map(([f,i])=>{const b=t+r0(f.r/1.6),k=seen[b]=(seen[b]||0)+1,y=50+(k%2?1:-1)*Math.ceil((k-1)/2)*8.4;return `<i data-i="${i}" class="${t==='benign'?(f.v==='benign'?'b':''):f.v==='benign'?'m':''}" style="left:${1.5+f.r*.97}%;top:${Math.max(8,Math.min(92,y))}%"></i>`}).join('')}</div></div>`};
+  $('#stage').innerHTML=`<div class="strips">${['benign','password','dos'].map(lane).join('')}</div><div class="axis"><span>0, safe</span><span>Risk score</span><span>100, attack</span></div>
+  <div class="key"><span><i class="w"></i>Alert raised</span><span><i></i>Attack with no alert</span><span><i style="background:#7d7d7d"></i>Normal traffic, no alert</span></div><div class="card" id="card"></div>`;card()}
+function card(){
+  const f=D.risk.flows[S.pick],mx=Math.max(...f.why.map(w=>w[1]));$$('.lane i.on').forEach(e=>e.classList.remove('on'));$(`.lane i[data-i="${S.pick}"]`).classList.add('on');
+  $('#card').innerHTML=`<div><div class="huge">${r0(f.r)}</div></div><div><h3>${verdict(f.v)}</h3><p style="color:var(--dim);font-size:16px">Actually ${low(f.t)}</p><div class="stack"><i style="width:${f.l1}%"></i><i style="width:${f.l2}%"></i></div>
+  <div class="lines"><div><i></i>Looks like a known attack<b>${r0(f.l1)} of 50</b></div><div><i></i>Unlike normal traffic<b>${r0(f.l2)} of 50</b></div></div></div>
+  <div class="w"><h3>What looked most unusual</h3><div class="why">${f.why.map(w=>`<div>${nice(w[0])}<i style="width:${Math.max(3,100*w[1]/mx)}%"></i></div>`).join('')}</div></div>`}
+function sideExplain(){const m=D.risk.median,p=D.risk.flows.filter(f=>f.t==='password'),miss=p.filter(f=>f.v==='benign').length;
+  return `<h1>Every flow gets a score and a reason</h1><p>Layer 1 asks whether a flow looks like a known attack. Layer 2 asks whether it looks unlike normal traffic. Each gives up to 50 points.</p><p>At member ${D.risk.org}, after sharing, a typical password-guessing flow scores ${m.password}. Normal traffic scores ${m.benign}.</p><p>Click any dot to see its reasons.</p><button class="go" data-act="another">Show another attack flow</button><button class="go next" data-act="next">Now try to spy on the updates</button><p class="fine foot">${miss} of these ${p.length} password-guessing flows score higher than normal but still raise no alert.</p>`}
+
+/* ---------- 4 Spy ---------- */
+const PN={'no privacy':'Off','eps=8':'Light','eps=3':'Medium','eps=1':'Strong'};
+function spy(){
+  $('#stage').innerHTML=`<div class="spyrow"><h3><i></i>One real flow at member A</h3><svg class="sig" id="real" role="img" aria-label="The real flow, 98 measurements"></svg></div><div class="spyrow"><h3><i></i>What the spy rebuilt from A's update</h3><svg class="sig" id="fake" role="img" aria-label="The rebuilt flow, 98 measurements"></svg></div>
+  <div class="key"><span>98 measurements per flow, one bar each. If the two rows look the same, the spy has the flow. Point at a bar for its name.</span></div>`;bars()}
+function bars(){
+  const P=D.spy;for(const [id,v,c] of [['real',P.real,'#fff'],['fake',P.rebuilt[S.eps],'var(--blue)']]){const s=$('#'+id);if(!s)return;const w=s.clientWidth,h=s.clientHeight,n=v.length,b=w/n,k=(h/2-4)/(1.15*Math.max(...P.real.map(Math.abs)));
+    s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<line x1="0" x2="${w}" y1="${h/2}" y2="${h/2}" stroke="#6b6b6b"/>`+v.map((x,i)=>{const y=Math.min(Math.abs(x)*k,h/2-2);return `<rect x="${i*b+1}" width="${Math.max(1,b-2)}" y="${x>0?h/2-y:h/2}" height="${y}" fill="${c}"/><rect data-f="${i}" x="${i*b}" width="${b}" y="0" height="${h}" fill="transparent"/>`}).join('')}}
+function sideSpy(){const P=D.spy,off=S.eps==='no privacy',one=P.attack[S.eps][0],mx=Math.max(...Object.values(P.gain)),plain=P.attack['no privacy'],small=plain.filter(x=>x.n<=64),full=plain.find(x=>x.n===512),worst=Math.max(...Object.entries(P.attack).filter(([p])=>p!=='no privacy').flatMap(([,a])=>a.map(x=>x.wins)));
+  return `<h1>${off?'With no noise, the spy reads it all':'With noise, the spy gets nothing useful'}</h1><p>The coordinator takes an update made from one flow and tries to work the flow back out.</p><div class="stat"><b>${one.err<.01?one.err.toFixed(4):one.err.toFixed(2)}</b><p>error. The best guess gets ${one.guess.toFixed(2)}</p></div>
+  <h2>Points gained at each noise level</h2><div class="price" role="group" aria-label="Privacy noise">${Object.entries(P.gain).map(([p,g])=>`<button data-eps="${p}" aria-pressed="${p===S.eps}">${PN[p]}${p==='no privacy'?'':` (ε ${p.slice(4)})`}<span><i style="width:${Math.max(1,74*g/mx)}%"></i>${r0(g)}</span></button>`).join('')}</div>
+  <p class="fine">One training step only. Without noise the spy beats guessing on at least ${Math.min(...small.map(x=>x.wins))}% of updates from up to 64 flows, and ${full.wins}% at 512, our batch size. With noise: ${worst}%.</p>${off?'<button class="go" data-act="noise">Add privacy noise</button>':'<button class="go next" data-act="next">Now try to tamper</button>'}`}
+
+/* ---------- 5 Tamper ---------- */
+const MAIL=['A normal, honest update','The same update sent twice','An update changed on the way',"Signed with another member's key",'An old update with a new round number'];
+function tamper(){
+  const T=D.tamper;$('#stage').innerHTML=`<div class="bar"><h2>Fake updates</h2><button class="act" data-act="send">${S.sent?'Send again':'Send all five'}</button></div><div class="mail" id="mail"></div><hr>
+  <div class="bar"><h2>Attack flows hidden in the calibration data</h2><div class="seg" role="group" aria-label="Attack">${['dos','password','scan'].map(f=>`<button data-cal="${f}" aria-pressed="${S.cal===f}">${FAM[f]}</button>`).join('')}</div></div>
+  <div class="cal"><div class="l"><div class="huge" id="det"></div><p id="dett"></p><label>Poisoned share: <b id="psh"></b><input type="range" id="poison" min="0" max="${T.shares.length-1}" step="1" value="${S.poison}"></label><label class="sw"><input type="checkbox" id="check" ${S.check?'checked':''}>Check the calibration data first</label></div><svg id="line" role="img" aria-label="Share of attack flows caught as poisoning increases, with and without the check"></svg></div>`;mail();calib()}
+function mail(){$('#mail').innerHTML=D.tamper.sig.map((s,i)=>{const d=i<S.sent;return `<div class="${d?(s.accepted?'ok':'no'):''}">${MAIL[i]}<b>${d?(s.accepted?'Accepted':'Rejected'):'Waiting'}</b></div>`}).join('')}
+async function send(){const me=++run;for(S.sent=0;S.sent<=5;S.sent++){if(me!==run)return;mail();if(S.sent===5)break;await wait(S.sent?520:250)}side();const b=$('[data-act=send]');if(b)b.textContent='Send again'}
+function calib(){
+  const T=D.tamper,c=T.cal[S.cal],m=S.check?'on':'off',i=S.poison;$('#det').textContent=r0(c[m].det[i])+'%';$('#dett').textContent=`of ${low(S.cal)} flows caught. False alarms: ${c[m].fa[i].toFixed(1)}%`;$('#psh').textContent=T.shares[i]+'%';
+  const s=$('#line'),w=s.clientWidth,h=s.clientHeight,L=48,R=w<560?18:150,T0=16,B=h-46,x=k=>L+T.shares[k]/5*(w-L-R),y=v=>B-v/100*(B-T0),P=d=>d.map((v,k)=>`${k?'L':'M'}${x(k)} ${y(v)}`).join('');
+  const on=c.on.det,off=c.off.det,line=(d,a,k)=>`<path d="${P(d)}" fill="none" stroke="${k}" stroke-width="${a?3:2}" stroke-linejoin="round" opacity="${a?1:.7}"/>`;
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=[0,50,100].map(v=>`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="#3a3a3a"/><text x="${L-9}" y="${y(v)+5}" text-anchor="end" fill="#a9a9a9" font-size="15">${v}%</text>`).join('')
+   +T.shares.map((v,k)=>k===1?'':`<text x="${x(k)}" y="${B+21}" text-anchor="middle" fill="#a9a9a9" font-size="15">${v}%</text>`).join('')+`<text x="${L}" y="${B+41}" fill="#a9a9a9" font-size="15">Share of the calibration data that is really attack traffic</text>`
+   +`<line x1="${x(i)}" x2="${x(i)}" y1="${T0}" y2="${B}" stroke="#a9a9a9" stroke-dasharray="5 4"/>`+line(off,!S.check,'var(--red)')+line(on,S.check,'#fff')
+   +`<circle cx="${x(i)}" cy="${y(c[m].det[i])}" r="7" fill="${S.check?'#fff':'var(--red)'}" stroke="#101010" stroke-width="2"/>`
+   +(R>100?`<text x="${w-R+12}" y="${y(on[4])+5}" fill="#fff" font-size="16">With the check</text><text x="${w-R+12}" y="${y(off[4])+5}" fill="#fff" font-size="16">Without it</text>`:`<text x="${w-R}" y="${y(on[4])-9}" text-anchor="end" fill="#fff" font-size="15">With the check</text><text x="${w-R}" y="${y(off[4])-9}" text-anchor="end" fill="#fff" font-size="15">Without it</text>`)}
+function sideTamper(){const T=D.tamper,bad=T.sig.filter(s=>!s.accepted).length,ok=T.sig.slice(1).filter(s=>s.accepted).length,d=T.cal.dos;
+  return `<h1>${S.sent>=5&&!ok?`All ${NUM[bad].toLowerCase()} fake updates are rejected`:'Two ways to cheat, two checks'}</h1><p><strong>Fake updates.</strong> Each update is signed together with its sender and round number, so a copied, altered or forged one fails the check.</p><p><strong>Poisoned calibration.</strong> A cheater slips attack flows into the data that sets a member's alarm threshold. The alarm then learns to ignore them.</p>
+  <p>With 5% poison, denial-of-service detection falls from ${r0(d.off.det[0])}% to ${r0(d.off.det[4])}%. Checking the data first keeps it at ${r0(d.on.det[4])}%.</p><button class="go next" data-act="next">See all results</button><p class="fine foot">For port scanning, the check does not notice poison below 2%. A member that sends correctly signed but harmful updates is not covered.</p>`}
+
+/* ---------- 6 Results ---------- */
+function results(){
+  const R=D.results,im=Object.entries(R.immunity).sort((a,b)=>b[1]-a[1]),mx=Math.max(...im.map(x=>x[1]));
+  $('#stage').innerHTML=`<div class="two"><div class="block"><h3>Unseen attacks caught: flow data alone, then with host behaviour</h3><div class="hb">${R.host.map(h=>`<div>${FAM[h.h]}<div class="p"><span><i style="width:${h.flow*.84}%"></i>${r0(h.flow)}%</span><span><i style="width:${h.host*.84}%"></i>${r0(h.host)}%</span></div></div>`).join('')}</div><div class="key" style="margin-top:12px"><span><i style="background:#7d7d7d"></i>Flow data alone</span><span><i class="w"></i>With host behaviour</span></div></div>
+  <div class="block"><div class="seg" role="group" aria-label="Sharing result" style="align-self:flex-start;margin-bottom:8px"><button data-res="share" aria-pressed="${S.res==='share'}">Together</button><button data-res="imm" aria-pressed="${S.res==='imm'}">Reporting</button><button data-res="fix" aria-pressed="${S.res==='fix'}">Final system</button></div>${S.res!=='imm'?
+  `<h3>${S.res==='fix'?'Unseen attacks caught, new runs':'Unseen attacks caught'}</h3><div class="hb">${(S.res==='fix'?R.fixed:R.share).rows.map(h=>`<div>${FAM[h.h]}<div class="p"><span><i style="width:${h.alone*.8}%"></i>${r0(h.alone)}%</span><span><i style="width:${h.near*.8}%"></i>${r0(h.near)}%</span></div></div>`).join('')}</div><div class="key" style="margin-top:12px"><span><i style="background:#7d7d7d"></i>Alone</span><span><i class="w"></i>Same network</span></div>`:
+  `<h3>Points gained after one member reports the attack</h3><div class="hb im">${im.map(([k,v])=>{const u=66/mx,z=12;return `<div>${FAM[k]}<div class="t"><i class="${v<0?'neg':''}" style="left:${v<0?z+v*u:z}%;width:${Math.max(.6,Math.abs(v)*u)}%"></i><em style="left:calc(${v<0?z:z+v*u}% + 8px)">${v>0?'+':''}${v}</em></div></div>`}).join('')}</div>`}</div></div>
+  <div class="block"><h3>Results against the updated proposal</h3><div class="sc">${R.score.map(s=>`<div>${s.question}<b class="${s.result==='MET'?'':'pt'}">${s.result==='MET'?'Met':s.result==='PARTLY'?'Partially met':'Not proven'}</b></div>`).join('')}</div></div>`}
+function sideResults(){const R=D.results,m=R.share.mean,x=R.fixed;
+  return `<h1>Two things raise detection most</h1><p>Watching host behaviour lifts unseen attacks caught from ${r0(R.mean.flow)}% to ${r0(R.mean.host)}%, with ${R.fa[0].toFixed(1)}% to ${R.fa[1].toFixed(1)}% false alarms.</p><p>Training together in one network catches ${r0(m.near)}%, against ${r0(m.alone)}% alone. Across both networks: ${r0(m.all)}%.</p><p>Final system, new runs: ${r0(x.fixed)}%, against ${r0(x.alone)}% alone. With privacy noise and one bad member: ${r0(x.all)}%. ${x.met} of 5 fixes met their target; two others missed.</p>
+  <h2>What we do not claim</h2><ul class="fine"><li>Gains against fuzzers, or from every report</li><li>Protection from one network to the other</li><li>Defence against two bad members</li><li>Certainty: few runs, simulated members</li></ul><button class="go next" data-act="restart">Start again</button>`}
+
+/* ---------- shell ---------- */
+const SIDE=[sideHit,sideShare,sideExplain,sideSpy,sideTamper,sideResults],STAGE=[network,network,explain,spy,tamper,results];
+function side(){const el=$('#side');el.innerHTML=SIDE[S.step]()}
+function show(i){run++;S.busy=false;S.step=Math.max(0,Math.min(5,i));S.view=S.step===1&&S.shared?'after':'before';$('#nav').innerHTML=STEPS.map((t,k)=>`<button data-step="${k}" ${k===S.step?'aria-current="step"':''}>${t}</button>`).join('');side();STAGE[S.step]();$('#side').scrollTop=$('#stage').scrollTop=0;$('#tip').hidden=true}
+const ACT={launch,share,send,noise(){S.eps='eps=8';side();bars()},next:()=>show(S.step+1),restart(){Object.assign(S,{fam:'password',hit:false,shared:false,noise:0,sent:0,pick:null,eps:'no privacy',cal:'dos',check:false,poison:0});show(0)},
+  another(){const l=D.risk.flows.map((f,i)=>i).filter(i=>D.risk.flows[i].t!=='benign'&&D.risk.flows[i].v!=='benign');S.pick=l[(l.indexOf(S.pick)+37)%l.length];card()}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,.lane i');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.step)show(+d.step);else if(d.act)ACT[d.act]();
+  else if(d.fam){S.fam=d.fam;S.hit=S.shared=false;show(S.step)}
+  else if(d.view){S.view=d.view;paint(S.view);side()}
+  else if(d.i){S.pick=+d.i;card()}
+  else if(d.eps){S.eps=d.eps;side();bars()}
+  else if(d.res){S.res=d.res;results();$(`[data-res=${d.res}]`).focus()}
+  else if(d.cal){S.cal=d.cal;$$('[data-cal]').forEach(x=>x.setAttribute('aria-pressed',x===b));calib()}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.sw){S[t.dataset.sw]=+t.checked;run++;S.busy=false;S.view=S.shared?'after':'before';side();network();$('#'+t.id).focus()}
+  else if(t.id==='poison'){S.poison=+t.value;calib()}else if(t.id==='check'){S.check=t.checked;calib()}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(S.step+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(S.step-1)}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();($('#side .go:not(.next)')||$('#side .go'))?.click()}});
+document.addEventListener('pointermove',e=>{const t=e.target,tip=$('#tip');let s='';
+  if(t.matches('.cells i')&&t.className){const o=t.closest('.org').dataset.o,i=[...t.parentNode.children].indexOf(t),d=set().orgs[o];const k=S.view;s=`Flow ${i+1} at ${o}. ${verdict(D.verdicts[d[k].v[i]])}. Risk score ${d[k].r[i]}`}
+  else if(t.dataset&&t.dataset.f){const i=+t.dataset.f;s=`${nice(D.spy.features[i])}. Real ${D.spy.real[i]}, rebuilt ${D.spy.rebuilt[S.eps][i]} (scaled)`}
+  else if(t.matches('.lane i')){const f=D.risk.flows[t.dataset.i];s=`Score ${r0(f.r)}. ${verdict(f.v)}`}
+  tip.hidden=!s;if(s){tip.textContent=s;const z=parseFloat(getComputedStyle(document.body).zoom)||1,x=e.clientX/z,y=e.clientY/z;tip.style.left=Math.min(x+14,innerWidth/z-tip.offsetWidth-10)+'px';tip.style.top=(y+tip.offsetHeight+24>innerHeight/z?y-tip.offsetHeight-12:y+18)+'px'}});
+addEventListener('resize',()=>{if(S.step===3)bars();if(S.step===4)calib()});
+show(0);window.focus();
+}
+</script>
+</body>
+</html>
