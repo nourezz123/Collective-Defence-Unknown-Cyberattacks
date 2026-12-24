@@ -12,6 +12,17 @@ K = len(C.CLASSES)
 _SIGMA_CACHE = {}
 
 
+def _opacus():
+    """Import Opacus. Version 1.6 looks for DTensor where PyTorch 2.6 and later keep it; older versions have the same class one module away."""
+    import torch.distributed.tensor as t
+    if not hasattr(t, "DTensor"):
+        from torch.distributed._tensor import DTensor
+        t.DTensor = DTensor
+    import opacus
+    return opacus
+
+
+
 class Scaler:
     """Signed log transform, then standardise with the organisation's OWN benign statistics (never shared)."""
     @staticmethod
@@ -49,6 +60,7 @@ def dp_sigma(eps, n, bs, total_epochs, delta=1e-5):
     """Noise multiplier that reaches (eps, delta) after total_epochs of DP-SGD (Opacus RDP accountant)."""
     key = (eps, n, bs, total_epochs)
     if key not in _SIGMA_CACHE:
+        _opacus()
         from opacus.accountants.utils import get_noise_multiplier
         _SIGMA_CACHE[key] = get_noise_multiplier(target_epsilon=eps, target_delta=delta,
                                                  sample_rate=min(1.0, bs / n), epochs=total_epochs)
@@ -70,7 +82,7 @@ def local_train(model, X, y, epochs=1, lr=None, bs=None, mu=0.0, dp=None, seed=0
     w = torch.where(cnt > 0, (cnt.sum() / (cnt.clamp(min=1) * present)) ** 0.5, torch.ones_like(cnt))
     opt = torch.optim.Adam(m.parameters(), lr=lr)
     if dp:
-        from opacus import PrivacyEngine
+        PrivacyEngine = _opacus().PrivacyEngine
         from torch.utils.data import DataLoader, TensorDataset
         sigma = dp_sigma(dp["eps"], len(X), bs, dp["total_epochs"])
         loader = DataLoader(TensorDataset(X, y), batch_size=bs, shuffle=True)
