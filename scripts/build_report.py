@@ -191,12 +191,15 @@ def numbers():
     N.update(ev=100 * mean(ev), ev_alone=100 * mean(al), noise_old=nz("old"), noise_new=nz("new"), f1_alone=f1("alone", "f1_own_names"), f1_old=f1("shared, before the fixes", "f1_model_names"), f1_new=f1("shared, fixed", "f1_own_names"),
              scan_a=by(alone)["scan"], scan_o=by(old)["scan"], scan_s=by(fixed)["scan"], rep=(run(fixed) - run(norep)).mean(), rep_lo=(run(fixed) - run(norep)).min(), spy_w=len(win), spy_n=len(new), spy_err=win.err.max(), spy_guess=win.guess.max(),
              bad=at["with the check"].min(), bad_ref=at["honest group"].min(), bad_scale=at["without the check"].min())
-    out = []; reps = []
+    out = []; reps = []; scan = []
     for r, kind in (("Runs 5 to 7", "fix"), ("Runs 8 to 10", "fin"), ("Runs 11 to 13", "last")):
         T = R.collect_exp8(kind); G = R.judge_exp8(*T); met = lambda d: int((d.result == "MET").sum()); m8 = G["runs"].mean(); p = T[0][(T[0].attack == "none") & ~T[0].check & (T[0].noise == "none")]
         reps += list(100 * (run(p[p.arm == "shared, fixed"].groupby(["hidden", "seed"]).detection.mean()) - run(p[p.arm == "shared, no report"].groupby(["hidden", "seed"]).detection.mean())))
+        by_run = lambda arm: 100 * p[(p.arm == arm) & (p.hidden == "scan")].groupby("seed").detection.mean()
+        scan += list(by_run("shared, fixed") - by_run("alone"))
         out.append(f"<tr><td><b>{r}</b></td><td>{m8['alone']:.0f}%</td><td>{m8['shared, before']:.0f}%</td><td>{m8['shared, fixed']:.0f}%</td><td>{met(G['table'])} of 5</td><td>{met(G['table']) + met(G['tried'])} of 7</td></tr>")
-    N.update(e8_rounds="".join(out), rep_all=np.mean(reps), rep_pos=sum(q > 0 for q in reps), rep_n=len(reps))
+    N.update(e8_rounds="".join(out), rep_all=np.mean(reps), rep_pos=sum(q > 0 for q in reps), rep_n=len(reps), sc_last=", ".join(f"{v:+.0f}" if abs(v) >= .5 else "0" for v in scan[-3:]), sc_all=np.mean(scan), sc_pos=sum(v > .5 for v in scan), sc_n=len(scan))
+    rc1 = load("exp1_recall"); N["fuzz_known"] = 100 * rc1[rc1.family == "fuzzers"].recall_at_1pct.mean()
 
     # risk score
     rs = load("risk_samples"); ct = pd.crosstab(rs.truth, rs.verdict); md = rs.groupby("truth").risk.median(); h = rs[rs.truth == "password"]; un = h[h.verdict == "suspicious-unknown"]

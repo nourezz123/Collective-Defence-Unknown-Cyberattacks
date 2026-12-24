@@ -116,8 +116,10 @@
     1 of 1,404 tries, target never). They stay in the system, their results stay in the notebooks, and they are listed as "tried, target missed" wherever experiment 8 is reported.
     Counted on these five fixes, the three rounds met 3, 4 and 5 targets; counted on all seven, 4, 6 and 5.
 
-37. **Two limits found while writing the report** (24 December 2026). No result changed. The report, the proposal and notebook 06 state both; the demo and notebook 04 state the first.
+37. **Three limits found while writing the report** (24 December 2026). No result changed. The report, the proposal and notebook 06 state both; the demo and notebook 04 state the first.
     - **Calibration check (experiment 6):** it also rejects the clean window in 5 of 9 cases (DoS 3 of 3, password 2 of 3, scan 0 of 3). A likely reason is that the trusted window comes from training flows,
       which get lower anomaly scores. For DoS the fallback raises false alarms from 1.4% to 2.5%. In 4 of the 9 cases the member detected almost nothing even with clean data, so there was nothing to
       protect; in the other 5, detection stayed at its clean level or above at 5% poison. The target is still met on average.
     - **Differential privacy (experiments 5, 7 and 8):** the class weights in the loss come from exact label counts, which the accountant does not cover.
+    - **Port scanning fix (experiment 8):** the target is met on average (73% against 63% alone), but the last round rests on one run (gains +40, 0 and -8 points). Over the nine runs of the three rounds
+      the gain is +14 points on average and above zero in 7 of 9. Only the report states this one.
