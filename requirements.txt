@@ -1,0 +1,16 @@
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==21.0.0
+scikit-learn==1.7.2
+xgboost==3.2.0
+torch==2.4.1
+opacus==1.6.0
+cryptography==51.0.1
+shap==0.49.1
+numba==0.65.0
+scipy==1.15.3
+matplotlib==3.10.7
+plotly==6.5.0
+streamlit==1.50.0
+jupyter==1.1.1
+nbformat==5.10.4

@@ -1,0 +1,13 @@
+# datasets and everything built from them (several GB, downloaded separately)
+data/
+*.parquet
+
+# checkpoints and logs of finished jobs; their results are in results/shards/*.csv
+results/shards/*.pkl
+results/logs/
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.streamlit/secrets.toml
+.claude/
