@@ -363,7 +363,7 @@ def build(out="notebooks"):
     if any(p for p in Path(out).glob("0[1-5]_*.ipynb")) and "--force" not in sys.argv:
         sys.exit("notebooks 01-05 already exist and are newer than the texts in this script: they were edited and run by hand afterwards.\n"
                  "Nothing was written. Use --force only if you want to throw those versions away.")
-    for old in [p for p in Path(out).glob("*.ipynb") if not p.name.startswith("06_")]:
+    for old in Path(out).glob("0[1-5]_*.ipynb"):                      # notebooks 06-14 are written by other scripts
         old.unlink()
     for name, cells in NB.items():
         nb = nbf.v4.new_notebook()

@@ -9,7 +9,7 @@ import os, re, shutil, subprocess, sys, tempfile, warnings
 from html import escape
 from pathlib import Path
 warnings.filterwarnings("ignore")
-ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 import numpy as np
 import pandas as pd
 import config as C
@@ -221,6 +221,9 @@ def numbers():
     rs = load("risk_samples"); ct = pd.crosstab(rs.truth, rs.verdict); md = rs.groupby("truth").risk.median(); h = rs[rs.truth == "password"]; un = h[h.verdict == "suspicious-unknown"]
     N.update(rk_n=len(h), rk_unknown=len(un), rk_missed=int((h.verdict == "benign").sum()), rk_named=int((h.verdict == "password").sum()), rk_wrong=int((~h.verdict.isin(["benign", "password", "suspicious-unknown"])).sum()), rk_ben=int(ct.loc["benign", "suspicious-unknown"]), rk_ben_n=int(ct.loc["benign"].sum()), rk_dos=int(ct.loc["dos", "dos"]), rk_dos_n=int(ct.loc["dos"].sum()), rk_m_b=md["benign"], rk_m_p=md["password"], rk_m_d=md["dos"],
              rk_top=int((un.top1 == "hs_300s_fail").sum()))
+    import report_architecture                                          # section 04, continued: architecture, the seven nodes, federated learning
+    N["arch_pages"] = report_architecture.pages()
+    N["guide_page"] = report_architecture.p_guide(); N["lab_pages"] = report_architecture.p_labs()      # notebook guide; appendix A (notebooks 15-19)
     return N
 
 
@@ -248,8 +251,13 @@ if __name__ == "__main__":
             sys.exit("no Edge or Chrome found: open report/report.html in a browser and print it to PDF")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             base = [exe, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={tmp}", "--window-size=1200,1700", "--virtual-time-budget=4000"]
-            dom = subprocess.run(base + ["--dump-dom", page.as_uri()], capture_output=True, timeout=90).stdout.decode("utf-8", "replace")
+            dom = subprocess.run(base + ["--dump-dom", page.as_uri()], capture_output=True, timeout=180).stdout.decode("utf-8", "replace")
             fit = re.search(r'data-fit="([^"]*)"', dom); fit = fit.group(1) if fit else ""
             print("free space per page (mm):", fit or "unknown"); full = [p for p in fit.split() if int(p.split(":")[1]) < 1]
-            subprocess.run(base + ["--no-pdf-header-footer", f"--print-to-pdf={PDF}", page.as_uri()], capture_output=True, timeout=90, check=True)
+            tmp_pdf = Path(tmp) / PDF.name
+            subprocess.run(base + ["--no-pdf-header-footer", f"--print-to-pdf={tmp_pdf}", page.as_uri()], capture_output=True, timeout=180, check=True)
+            try:                                                       # the browser says nothing when the target is locked, so print to a temporary file first
+                shutil.copyfile(tmp_pdf, PDF)
+            except PermissionError:
+                sys.exit(f"{PDF.name} is open in another program: close it and run this again (report/report.html is up to date)")
         print("written", PDF.name); sys.exit(f"text runs into the footer on page(s) {full}" if full else 0)
