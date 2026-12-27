@@ -161,3 +161,28 @@
     The two fixes that experiment 8 does not claim (item 36) are covered here: a report now adds 15.7 points and helps in every run (target unchanged: 5 points, every run), and the noise costs 2 points (limit 5). The spy part of that target was replaced before
     these runs (item 38): the spy may win no more often than the same attack on an unrelated update. Under the old wording ("never") 2 wins in 25,380 tries would still be too many.
     From here on "final system" means experiment 9 (runs 30 to 32), and "repaired system" means experiment 8 (runs 11 to 13).
+
+40. **Architecture and node notebooks** (27 December 2026, after the instructor asked for the details of every node and an overview of the architecture). Notebook 07 draws every part of the
+    architecture (`src/diagrams.py`); notebook 08 describes the coordinator node and notebooks 09 to 14 describe organisations A to F. They train real models on each node's own data with seed 0
+    (coordinator: seed 30, group A-B-C, password hidden) to show every model, threshold and message of a node. **They are descriptions, not experiments:** no target is judged on them and no
+    result of experiments 1 to 9 changed. Their summaries are saved in `results/nodes/` and fill section 04 of the report (`scripts/report_architecture.py`). One thing they show that the report
+    states: in the live run through the coordinator, design 1 at member B lost the hidden attack after the report (2% in rounds 9 and 10), while design 4 on the same run detected 100%.
+
+41. **Hands-on notebooks 15 to 20** (27 December 2026). Data exploration, thresholds, federated-learning mechanics, a security lab, the risk score and a glossary. Like item 40 they describe and
+    demonstrate with seed 0; no target is judged on them. Their summaries are in `results/labs/` and fill appendix A of the report. Every model in them is created after `torch.manual_seed`, so a rerun
+    gives the same numbers (a first version did not seed the initial weights and two runs differed). The design-4 detector at a node *without* sharing can miss a family that design 1 catches
+    (scanning at organisation A: 0.5% against 94% in notebook 16, 0.1% against 74% in notebook 09); the final system is not meant to run alone, and experiment 9 judges it with sharing.
+
+42. **Every result file now has its code in a notebook** (27 December 2026, instructor's request). Notebooks 02-05 start with a cell that holds the exact code of every result shard (the code
+    `scripts/run_full.py` runs in parallel); cells lost in hand edits were restored (`exp4_cross_network.csv`, `exp6_aggregation.csv`) and cells were added for the direct spy attack,
+    the risk score with SHAP, and the extra demo replays. Notebook 21 lists every result file with the cell that writes it and shows its numbers. **Two jobs are recomputed live:** the
+    spy attack (password, run 0) and the threshold-poisoning job (password, run 0). Single numbers differ slightly from the shards saved on 22 December, because floating-point rounding
+    in the pretraining has moved since (README: thread count and library versions change rounding). The numbers the report uses are unchanged: the spy's medians agree to 0.007 and its
+    wins are identical; detection and the refusal of the calibration window are identical and false alarms differ by at most 0.05 points. The threshold ratio of the old check moves from
+    1.85 to 2.33, both far above its limit of 1.5. The saved shards are kept; they are the ones the report was judged on.
+
+43. **Federated learning, model by model: notebook 22** (28 December 2026). The federated-learning pages of the report named no model. Notebook 22 lists all thirteen models of the
+    project by name and code location and says which one is federated: only the shared two-head model (`models.Detector`, 15,700 numbers), trained in five ways (FedAvg, DP-SGD, FedProx,
+    robust aggregation, behind the update tests), plus the average of the last three released models. The other seven never leave a node. It also shows the update tensor by tensor
+    with its byte positions in the message, one live round of network 1 member by member with FedAvg checked by hand, every federated setting of experiments 1-9, and what each node
+    keeps to itself. Like items 40 and 41 it describes and demonstrates; no saved result changes. Its summary (`results/nodes/fl_models.json`) fills seven new pages of report section 04 and names the model in the round steps.

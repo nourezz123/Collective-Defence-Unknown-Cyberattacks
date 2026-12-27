@@ -9,6 +9,23 @@ Course project for AID 413 Data Security, E-JUST, December 2026.
 
 ![Demo, Share step: a hidden password-guessing attack replayed at the six organisations](proposal/demo_share.png)
 
+## Research gap and contributions
+
+Each part of this system exists in the literature: federated intrusion detection, detection of unseen attacks, leakage from updates, robust aggregation.
+**No study we found measures whether organisations that train a detector together, without sharing traffic, protect each other against an attack family
+none of them has seen, at a fixed false-alarm rate, while also showing whom they should share with and testing the privacy, authenticity and integrity of
+the same federated system.** The closest study (PROTEAN, ESORICS 2025) reports no false-alarm rate and leaves malicious members open; others measure the
+benefit on known attacks, send data of a new class to the server, or test one defence at a time. Report section 03 compares eight studies column by column.
+
+| | Contribution | Evidence |
+|---|---|---|
+| C1 | A stricter test: hide a family from everyone, one member reports it, the others are measured at a fixed 1% false-alarm rate against a control and against training alone | experiments 3 and 9 |
+| C2 | Host behaviour over time for unseen families | 29% → 70% detected (experiment 2) |
+| C3 | Whom to share with: members of the same network | 77% same network, 59% all six, 60% alone (experiment 4) |
+| C4 | A detector that adds up evidence under one threshold, so every family gains | 58% → 93%, each family +21 to +79 points, 1.15% false alarms (experiment 9) |
+| C5 | Privacy, authenticity, integrity and the alert threshold attacked on the same system, alone and together | experiments 5 to 9 |
+| C6 | Every node and design documented and run in 22 notebooks; targets written before the runs that judge them, changes reported | `DECISIONS.md`, report section 06 |
+
 ## Results
 
 | # | Question | What we found | Our target |
@@ -63,10 +80,12 @@ python scripts/run_full.py status             # which jobs are finished
 
 4. The direct spy attack of experiment 5 is separate: `python scripts/spy_attack.py password 0` for each of `password`, `dos`
    and `scan` with runs 0, 1 and 2, then `python scripts/spy_attack.py merge`.
-5. Run notebooks 02 to 06, then `scripts/build_demo.py` and `scripts/build_report.py`.
+5. Run notebooks 02 to 06, then `python scripts/build_node_notebooks.py --run` (notebooks 07 to 14, about 15 minutes) and `python scripts/build_extra_notebooks.py --run` (15 to 20, about 40 minutes; run 16 before 18), `python scripts/build_fl_notebook.py --run` (22, about a minute), `scripts/build_demo.py` and `scripts/build_report.py`.
 
 It needs no graphics card, but it takes many hours on a laptop. Keep the default number of threads (`IDS_THREADS`, 2): another
 number changes the rounding, and that moved some detection rates by up to 50 points.
+
+Every number in `results/` is computed by a code cell in a notebook: notebooks 02 to 05 start with the exact code of every result shard, and notebook 21 maps each file to its cell.
 
 | Notebook | What it does |
 |---|---|
@@ -76,14 +95,26 @@ number changes the rounding, and that moved some detection rates by up to 50 poi
 | `04_privacy_and_poisoning` | Experiments 5 and 6 |
 | `05_everything_together_and_demo` | Experiments 7, 8 and 9, risk score, scorecard, demo data |
 | `06_results_and_plots` | Reads `results/` only: every table and figure |
+| `07_architecture_overview` | Every part of the architecture with a drawing: system, data pipeline, nodes, models, the four detector designs, federated rounds, coordinator, threats, privacy, all settings |
+| `08_node_coordinator` | The server node: keys, signed messages, a full 10-round training of A-B-C through it with the Guard, a malicious member, aggregation rules, the privacy spy |
+| `09_node_A` to `14_node_F` | One organisation node each: its role, data, hosts, scaling, every model it runs (with sizes), live training, thresholds, detection by model, one signed round, DP noise, and its rows in experiments 1-9 |
+| `15_data_exploration` | The two datasets: families, sub-types, time, feature distributions, redundant inputs, mutual information, the shift between networks, host behaviour by family |
+| `16_thresholds_and_conformal` | The 1% threshold at every node: measured against target, drift, calibration size, design 1 against design 4, poisoned calibration and both checks |
+| `17_federated_learning_mechanics` | Non-IID nodes; FedAvg, FedProx, one group per network, alone and pooled, measured after every round; update geometry; communication cost |
+| `18_security_lab` | Signature cost and bit flips, a malicious member against every aggregation rule and the Guard, the spy at every privacy level |
+| `19_risk_score_and_explanations` | The 0-100 risk score, choosing w, verdicts, per-feature reconstruction error, SHAP |
+| `20_concepts_and_glossary` | Every concept of the project with its formula, its place in the code and a small runnable example |
+| `21_every_result_file` | Register: every file in `results/` with the notebook cell that computes it, and its numbers |
+| `22_federated_learning_every_model` | Federated learning model by model: every model by name and whether it is federated, the update tensor by tensor, one live round of network 1 member by member, FedAvg checked by hand, every federated setting of experiments 1-9, what each node keeps to itself |
 
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `config.py` | All settings: organisations, hidden families, sizes, rounds |
-| `src/` | The logic. `models.py` detector and thresholds, `features.py` host behaviour, `federated.py` signed training, `experiments.py` experiments 1 to 7, `improve.py` the fixes of experiment 8, `evidence.py` the final system of experiment 9, `privacy.py` and `attacks.py` the attacks, `report.py` the verdicts |
-| `scripts/` | Job runner, spy attack, and the builders of the notebooks, demo and report |
+| `src/` | The logic. `models.py` detector and thresholds, `features.py` host behaviour, `federated.py` signed training, `experiments.py` experiments 1 to 7, `improve.py` the fixes of experiment 8, `evidence.py` the final system of experiment 9, `privacy.py` and `attacks.py` the attacks, `report.py` the verdicts, `diagrams.py` the architecture drawings |
+| `scripts/` | Job runner, spy attack, and the builders of the notebooks, demo and report (`report_architecture.py` writes the architecture and node pages) |
+| `results/nodes/`, `results/labs/` | Summaries of notebooks 08-14 and 15-19, read by the report |
 | `results/` | Saved tables, figures, and one file per finished job in `shards/` |
 | `report/`, `proposal/` | Sources of the two PDF files |
 | `demo/`, `app/` | The demo page and its Streamlit wrapper |
