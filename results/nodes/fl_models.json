@@ -1,0 +1,529 @@
+{
+ "models": [
+  {
+   "n": 1,
+   "model": "Shared two-head model",
+   "code": "src/models.py \u00b7 Detector",
+   "what": "Layer 1: MLP classifier 98-64-32-10 (supervised); Layer 2: autoencoder 98-32-8-32-98 (one-class, benign rows only)",
+   "params": 15700,
+   "federated": "yes: FedAvg over the members of a group, one local pass per round",
+   "leaves": "its update \u0394, signed",
+   "used": "every experiment; designs 1 to 4"
+  },
+  {
+   "n": 2,
+   "model": "Shared model with DP-SGD",
+   "code": "src/models.py \u00b7 local_train(dp=...) (Opacus); src/improve.py \u00b7 dp_train",
+   "what": "the same network; every flow's gradient is clipped and Gaussian noise is added",
+   "params": 15700,
+   "federated": "yes, with noise",
+   "leaves": "its noised update \u0394, signed",
+   "used": "experiments 5 and 7 (first setting), 8 and 9 (final setting)"
+  },
+  {
+   "n": 3,
+   "model": "Shared model with FedProx",
+   "code": "src/models.py \u00b7 local_train(mu=0.01)",
+   "what": "the same network; the local loss adds \u03bc/2\u00b7\u2016w \u2212 g\u2016\u00b2 to stay near the global model",
+   "params": 15700,
+   "federated": "yes",
+   "leaves": "its update \u0394, signed",
+   "used": "federation check"
+  },
+  {
+   "n": 4,
+   "model": "Shared model with robust aggregation",
+   "code": "src/federated.py \u00b7 aggregate(method=...)",
+   "what": "the same network; the coordinator combines the updates by clipping, coordinate median or Multi-Krum instead of FedAvg",
+   "params": 15700,
+   "federated": "yes",
+   "leaves": "its update \u0394, signed",
+   "used": "experiments 6 and 7"
+  },
+  {
+   "n": 5,
+   "model": "Shared model behind the update tests",
+   "code": "src/improve.py \u00b7 train_group(guard=True), Guard",
+   "what": "the same network; the coordinator drops an update that is too large or that makes the others' normal flows look like attacks",
+   "params": 15700,
+   "federated": "yes",
+   "leaves": "its update \u0394, signed",
+   "used": "experiments 8 and 9 (final system)"
+  },
+  {
+   "n": 6,
+   "model": "Average of the last three released models",
+   "code": "src/improve.py \u00b7 train_group (NOISE_NEW['last'] = 3); src/evidence.py \u00b7 parts",
+   "what": "the mean of the shared models of rounds 8, 9 and 10, which every member has already received",
+   "params": 15700,
+   "federated": "built from federated models; no extra training",
+   "leaves": "nothing",
+   "used": "design 4 (final detector), final privacy setting"
+  },
+  {
+   "n": 7,
+   "model": "Fine-tuned member copy",
+   "code": "src/models.py \u00b7 finalize",
+   "what": "the shared model after one more local pass at the member",
+   "params": 15700,
+   "federated": "no: local after federation",
+   "leaves": "nothing",
+   "used": "federation check"
+  },
+  {
+   "n": 8,
+   "model": "Own two-head model (alone)",
+   "code": "src/models.py \u00b7 Detector + local_train",
+   "what": "the same network trained by one member alone (8 passes in experiments 1-2, 10 elsewhere)",
+   "params": 15700,
+   "federated": "no: the 'alone' / 'local only' baseline",
+   "leaves": "nothing",
+   "used": "experiments 2, 4, 8, 9, federation check; design 4 ('own 1', 'own 2')"
+  },
+  {
+   "n": 9,
+   "model": "Pooled model",
+   "code": "src/experiments.py \u00b7 federation_check",
+   "what": "the same network trained on all six members' rows put together",
+   "params": 15700,
+   "federated": "no: an upper limit that breaks privacy, measured only for comparison",
+   "leaves": "(all raw data, in the lab only)",
+   "used": "federation check, experiment 3 at 200 flows"
+  },
+  {
+   "n": 10,
+   "model": "Own large model",
+   "code": "src/improve.py \u00b7 OwnModel",
+   "what": "MLP 196-256-128-10 on 98 scaled inputs plus their 98 ranks (quantile transform of the member's own data)",
+   "params": 84618,
+   "federated": "no",
+   "leaves": "nothing",
+   "used": "designs 3 and 4: names the family of an alarm; runs 11-13 against XGBoost"
+  },
+  {
+   "n": 11,
+   "model": "XGBoost",
+   "code": "xgboost \u00b7 XGBClassifier",
+   "what": "150 rounds of trees per class, depth 6, histogram method",
+   "params": null,
+   "federated": "no: baseline",
+   "leaves": "nothing",
+   "used": "experiment 1, runs 11-13"
+  },
+  {
+   "n": 12,
+   "model": "Logistic regression",
+   "code": "sklearn \u00b7 LogisticRegression",
+   "what": "linear, 10 classes, 300 iterations",
+   "params": 990,
+   "federated": "no: baseline",
+   "leaves": "nothing",
+   "used": "experiment 1"
+  },
+  {
+   "n": 13,
+   "model": "Isolation Forest",
+   "code": "sklearn \u00b7 IsolationForest",
+   "what": "100 trees on benign flows, flow measurements only",
+   "params": null,
+   "federated": "no: baseline",
+   "leaves": "nothing",
+   "used": "experiment 2"
+  }
+ ],
+ "params": {
+  "shared": 15700,
+  "layer1": 8746,
+  "layer2": 6954,
+  "own_large": 84618,
+  "logreg": 990
+ },
+ "tensors": [
+  {
+   "tensor": "clf.0.weight",
+   "part": "Layer 1 (classifier)",
+   "shape": "64 x 98",
+   "numbers": 6272,
+   "first_byte": 5,
+   "last_byte": 25092
+  },
+  {
+   "tensor": "clf.0.bias",
+   "part": "Layer 1 (classifier)",
+   "shape": "64",
+   "numbers": 64,
+   "first_byte": 25093,
+   "last_byte": 25348
+  },
+  {
+   "tensor": "clf.2.weight",
+   "part": "Layer 1 (classifier)",
+   "shape": "32 x 64",
+   "numbers": 2048,
+   "first_byte": 25349,
+   "last_byte": 33540
+  },
+  {
+   "tensor": "clf.2.bias",
+   "part": "Layer 1 (classifier)",
+   "shape": "32",
+   "numbers": 32,
+   "first_byte": 33541,
+   "last_byte": 33668
+  },
+  {
+   "tensor": "clf.4.weight",
+   "part": "Layer 1 (classifier)",
+   "shape": "10 x 32",
+   "numbers": 320,
+   "first_byte": 33669,
+   "last_byte": 34948
+  },
+  {
+   "tensor": "clf.4.bias",
+   "part": "Layer 1 (classifier)",
+   "shape": "10",
+   "numbers": 10,
+   "first_byte": 34949,
+   "last_byte": 34988
+  },
+  {
+   "tensor": "ae.0.weight",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "32 x 98",
+   "numbers": 3136,
+   "first_byte": 34989,
+   "last_byte": 47532
+  },
+  {
+   "tensor": "ae.0.bias",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "32",
+   "numbers": 32,
+   "first_byte": 47533,
+   "last_byte": 47660
+  },
+  {
+   "tensor": "ae.2.weight",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "8 x 32",
+   "numbers": 256,
+   "first_byte": 47661,
+   "last_byte": 48684
+  },
+  {
+   "tensor": "ae.2.bias",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "8",
+   "numbers": 8,
+   "first_byte": 48685,
+   "last_byte": 48716
+  },
+  {
+   "tensor": "ae.4.weight",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "32 x 8",
+   "numbers": 256,
+   "first_byte": 48717,
+   "last_byte": 49740
+  },
+  {
+   "tensor": "ae.4.bias",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "32",
+   "numbers": 32,
+   "first_byte": 49741,
+   "last_byte": 49868
+  },
+  {
+   "tensor": "ae.6.weight",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "98 x 32",
+   "numbers": 3136,
+   "first_byte": 49869,
+   "last_byte": 62412
+  },
+  {
+   "tensor": "ae.6.bias",
+   "part": "Layer 2 (autoencoder)",
+   "shape": "98",
+   "numbers": 98,
+   "first_byte": 62413,
+   "last_byte": 62804
+  }
+ ],
+ "message_bytes": 62805,
+ "round": {
+  "group": [
+   "A",
+   "B",
+   "C"
+  ],
+  "members": [
+   {
+    "member": "A",
+    "rows": 121807,
+    "seconds": 3.2,
+    "norm": 9.84500789642334,
+    "norm_layer1": 5.158128405365155,
+    "norm_layer2": 8.385578916527425,
+    "accepted": true
+   },
+   {
+    "member": "B",
+    "rows": 140007,
+    "seconds": 1.7,
+    "norm": 9.886749267578125,
+    "norm_layer1": 4.804478623800464,
+    "norm_layer2": 8.640878957634742,
+    "accepted": true
+   },
+   {
+    "member": "C",
+    "rows": 102146,
+    "seconds": 1.2,
+    "norm": 9.252259254455566,
+    "norm_layer1": 5.255160055587168,
+    "norm_layer2": 7.614957949390661,
+    "accepted": true
+   }
+  ],
+  "weights": {
+   "A": 0.33467139246071,
+   "B": 0.38467688757006263,
+   "C": 0.2806517199692274
+  },
+  "fedavg_norm": 8.176568984985352,
+  "rules": [
+   {
+    "rule": "fedavg",
+    "norm": 8.176568984985352,
+    "distance_to_fedavg": 0.0
+   },
+   {
+    "rule": "clip",
+    "norm": 8.162396430969238,
+    "distance_to_fedavg": 0.016057031229138374
+   },
+   {
+    "rule": "median",
+    "norm": 8.461038589477539,
+    "distance_to_fedavg": 2.3647334575653076
+   },
+   {
+    "rule": "multikrum",
+    "norm": 8.721166610717773,
+    "distance_to_fedavg": 2.9274609088897705
+   },
+   {
+    "rule": "clip+multikrum",
+    "norm": 8.702025413513184,
+    "distance_to_fedavg": 2.921963930130005
+   }
+  ]
+ },
+ "settings": [
+  {
+   "exp": "1",
+   "question": "known attacks",
+   "group": "none: each member alone",
+   "model": "own two-head, XGBoost, logistic regression",
+   "rule": "\u2013",
+   "privacy": "\u2013",
+   "attacker": "\u2013",
+   "rounds": "8 local passes",
+   "code": "experiments.exp1_known"
+  },
+  {
+   "exp": "2",
+   "question": "unseen family, alone",
+   "group": "none: each member alone",
+   "model": "own two-head, Isolation Forest",
+   "rule": "\u2013",
+   "privacy": "\u2013",
+   "attacker": "\u2013",
+   "rounds": "8 local passes",
+   "code": "experiments.exp2_unseen"
+  },
+  {
+   "exp": "check",
+   "question": "does federation work?",
+   "group": "all six",
+   "model": "shared two-head",
+   "rule": "FedAvg; FedProx (\u03bc = 0.01); against local only and pooled",
+   "privacy": "\u2013",
+   "attacker": "\u2013",
+   "rounds": "10",
+   "code": "experiments.federation_check"
+  },
+  {
+   "exp": "3",
+   "question": "immunity after a report",
+   "group": "all six",
+   "model": "shared two-head",
+   "rule": "FedAvg",
+   "privacy": "\u2013",
+   "attacker": "\u2013",
+   "rounds": "6 + 4 (report from round 7), and a control without the report",
+   "code": "experiments.exp3_job"
+  },
+  {
+   "exp": "4",
+   "question": "who should share with whom",
+   "group": "alone / own network (3) / all six",
+   "model": "shared two-head",
+   "rule": "FedAvg",
+   "privacy": "\u2013",
+   "attacker": "\u2013",
+   "rounds": "6 + 4",
+   "code": "experiments.share_job"
+  },
+  {
+   "exp": "5",
+   "question": "privacy",
+   "group": "all six",
+   "model": "shared two-head with DP-SGD",
+   "rule": "FedAvg",
+   "privacy": "none; \u03b5 = 8, 3, 1 (DP-SGD with Opacus, clip 1)",
+   "attacker": "curious coordinator (spy)",
+   "rounds": "6 + 4",
+   "code": "experiments.exp5_job"
+  },
+  {
+   "exp": "6",
+   "question": "malicious member",
+   "group": "all six",
+   "model": "shared two-head",
+   "rule": "FedAvg, clip, median, Multi-Krum, clip + Multi-Krum",
+   "privacy": "\u2013",
+   "attacker": "label flip, reversed, scaled 20x",
+   "rounds": "6 + 4",
+   "code": "experiments.exp6_job"
+  },
+  {
+   "exp": "7",
+   "question": "everything together",
+   "group": "all six",
+   "model": "shared two-head with DP-SGD",
+   "rule": "FedAvg, clip + Multi-Krum",
+   "privacy": "none; first setting: \u03b5 = 3, clip 1, batch 512 (DP-SGD with Opacus)",
+   "attacker": "none, reversed",
+   "rounds": "6 + 4",
+   "code": "experiments.exp7_job"
+  },
+  {
+   "exp": "8",
+   "question": "the fixes",
+   "group": "own network (3)",
+   "model": "shared two-head + own large model",
+   "rule": "FedAvg, with and without the update tests",
+   "privacy": "none; first setting: \u03b5 = 3, clip 1, batch 512; final setting: \u03b5 = 3, clip 32, batch 8,192, lr 0.02, last 3 models averaged (both DP-SGD in improve.dp_train)",
+   "attacker": "reversed, scaled 20x, label flip",
+   "rounds": "6 + 4",
+   "code": "improve.fix_job, train_group"
+  },
+  {
+   "exp": "9",
+   "question": "the final system",
+   "group": "own network (3)",
+   "model": "shared two-head (last 3 averaged) + own large + own two-head",
+   "rule": "FedAvg behind the update tests",
+   "privacy": "none; final setting: \u03b5 = 3, clip 32, batch 8,192, lr 0.02, last 3 models averaged (DP-SGD in improve.dp_train)",
+   "attacker": "reversed, scaled 20x, label flip",
+   "rounds": "6 + 4",
+   "code": "evidence.round4_job, train_group"
+  }
+ ],
+ "home": [
+  [
+   "its raw flows and their labels",
+   "the flows it trains on; only \u0394 is computed from them"
+  ],
+  [
+   "its scaler",
+   "mean and spread of the log of each of its 98 benign measurements (196 numbers)"
+  ],
+  [
+   "its calibration flows and thresholds",
+   "the benign flows that set its alarm threshold, and the threshold itself"
+  ],
+  [
+   "its own two-head model",
+   "15,700 numbers, trained alone"
+  ],
+  [
+   "its own large model and rank table",
+   "84,618 numbers + a table of 1,000 quantiles for each of 98 inputs"
+  ],
+  [
+   "its confirmed report (victim only)",
+   "the analyst-confirmed attack flows; they only change the victim's \u0394"
+  ],
+  [
+   "its private signing key",
+   "Ed25519; the coordinator holds only the public key"
+  ]
+ ],
+ "home_sizes": [
+  {
+   "node": "A",
+   "raw_training_flows": 121807,
+   "calibration_flows": 30000,
+   "scaler_numbers": 196,
+   "own_two_head": 15700,
+   "own_large": 84618,
+   "rank_table": 98000,
+   "thresholds": "\u03c41, \u03c42 (design 1) or \u03c4 on the evidence (design 4)"
+  },
+  {
+   "node": "B",
+   "raw_training_flows": 140007,
+   "calibration_flows": 30000,
+   "scaler_numbers": 196,
+   "own_two_head": 15700,
+   "own_large": 84618,
+   "rank_table": 98000,
+   "thresholds": "\u03c41, \u03c42 (design 1) or \u03c4 on the evidence (design 4)"
+  },
+  {
+   "node": "C",
+   "raw_training_flows": 102146,
+   "calibration_flows": 30000,
+   "scaler_numbers": 196,
+   "own_two_head": 15700,
+   "own_large": 84618,
+   "rank_table": 98000,
+   "thresholds": "\u03c41, \u03c42 (design 1) or \u03c4 on the evidence (design 4)"
+  },
+  {
+   "node": "D",
+   "raw_training_flows": 110569,
+   "calibration_flows": 30000,
+   "scaler_numbers": 196,
+   "own_two_head": 15700,
+   "own_large": 84618,
+   "rank_table": 98000,
+   "thresholds": "\u03c41, \u03c42 (design 1) or \u03c4 on the evidence (design 4)"
+  },
+  {
+   "node": "E",
+   "raw_training_flows": 116301,
+   "calibration_flows": 30000,
+   "scaler_numbers": 196,
+   "own_two_head": 15700,
+   "own_large": 84618,
+   "rank_table": 98000,
+   "thresholds": "\u03c41, \u03c42 (design 1) or \u03c4 on the evidence (design 4)"
+  },
+  {
+   "node": "F",
+   "raw_training_flows": 117919,
+   "calibration_flows": 30000,
+   "scaler_numbers": 196,
+   "own_two_head": 15700,
+   "own_large": 84618,
+   "rank_table": 98000,
+   "thresholds": "\u03c41, \u03c42 (design 1) or \u03c4 on the evidence (design 4)"
+  }
+ ]
+}

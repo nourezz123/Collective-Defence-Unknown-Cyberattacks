@@ -1,0 +1,10 @@
+{
+ "redundant_pairs": 73,
+ "constant_inputs_benign": 3,
+ "host_in_top20": {
+  "cic": 0,
+  "unsw": 3
+ },
+ "ks_median": 0.38539999999999996,
+ "ks_above_half": 25
+}

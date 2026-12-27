@@ -1,0 +1,147 @@
+{
+ "node": "A",
+ "network": "cic",
+ "peers": [
+  "B",
+  "C"
+ ],
+ "trains_on": [
+  "dos",
+  "password"
+ ],
+ "tested_on": [
+  "botnet",
+  "dos",
+  "other",
+  "password",
+  "scan",
+  "web"
+ ],
+ "victim_of": [
+  "scan",
+  "password"
+ ],
+ "bad_in": [],
+ "bad_in_exp9": [],
+ "rows": {
+  "train": 121807,
+  "test": 71369,
+  "calib": 30000
+ },
+ "train_by_family": {
+  "benign": 100000,
+  "dos": 20000,
+  "password": 1800,
+  "other": 7
+ },
+ "benign_hosts": 13,
+ "params": {
+  "two_head": 15700,
+  "layer1": 8746,
+  "layer2": 6954,
+  "own_large": 84618
+ },
+ "train_loss_final": {
+  "classifier_loss": 4.1828766834124066e-05,
+  "autoencoder_loss_on_benign": 0.08343730058670044
+ },
+ "tau1": 0.00022977590560913086,
+ "tau2": 1.1950361728668213,
+ "false_alarm": 0.010533333333333334,
+ "detection_alone": {
+  "botnet": 0.0543,
+  "dos": 1.0,
+  "other": 1.0,
+  "password": 1.0,
+  "scan": 0.738,
+  "web": 1.0
+ },
+ "macro_f1_alone": 0.8499645865794602,
+ "models": [
+  {
+   "model": "large own model",
+   "macro_f1_known": 0.9833,
+   "train_seconds": 100.7086,
+   "false_alarm": 0.0072,
+   "det_botnet": 0.0233,
+   "det_dos": 1.0,
+   "det_other": 1.0,
+   "det_password": 1.0,
+   "det_scan": 0.7518,
+   "det_web": 1.0
+  },
+  {
+   "model": "XGBoost",
+   "macro_f1_known": 0.8496,
+   "train_seconds": 14.5619,
+   "false_alarm": 0.0104,
+   "det_botnet": 0.0465,
+   "det_dos": 1.0,
+   "det_other": 0.875,
+   "det_password": 1.0,
+   "det_scan": 1.0,
+   "det_web": 1.0
+  },
+  {
+   "model": "logistic regression",
+   "macro_f1_known": 0.7498,
+   "train_seconds": 0.6458,
+   "false_alarm": 0.0131,
+   "det_botnet": 0.0543,
+   "det_dos": 1.0,
+   "det_other": 0.375,
+   "det_password": 1.0,
+   "det_scan": 0.8391,
+   "det_web": 1.0
+  },
+  {
+   "model": "two-head (section 6)",
+   "macro_f1_known": 0.85,
+   "train_seconds": NaN,
+   "false_alarm": 0.0105,
+   "det_botnet": 0.0543,
+   "det_dos": 1.0,
+   "det_other": 1.0,
+   "det_password": 1.0,
+   "det_scan": 0.738,
+   "det_web": 1.0
+  },
+  {
+   "model": "Isolation Forest (flow only)",
+   "macro_f1_known": NaN,
+   "train_seconds": 0.5048,
+   "false_alarm": 0.0079,
+   "det_botnet": 0.0543,
+   "det_dos": 0.0006,
+   "det_other": 0.25,
+   "det_password": 0.0,
+   "det_scan": 0.0423,
+   "det_web": 0.0
+  }
+ ],
+ "design4_alone": {
+  "threshold_on_evidence": 7.67407493027816,
+  "false_alarm": 0.007366666666666666,
+  "det_botnet": 0.05426356589147287,
+  "det_dos": 1.0,
+  "det_other": 1.0,
+  "det_password": 1.0,
+  "det_scan": 0.0008,
+  "det_web": 1.0
+ },
+ "update_norm": 9.715940475463867,
+ "message_bytes": 62805,
+ "local_pass_seconds": 1.8811702728271484,
+ "sigma_first": 0.740966796875,
+ "sigma_final": 1.533203125,
+ "dp_update_norm": 12.79155158996582,
+ "signature_checks": {
+  "genuine update, round 0": true,
+  "one number changed by 0.0001": false,
+  "same message sent again (replay)": false,
+  "signed with another member's key": false
+ },
+ "exp1_first_f1": 0.8954316303328786,
+ "exp8_own_f1": 0.925199787389507,
+ "exp8_xgb_f1": 0.8496498741118802
+}

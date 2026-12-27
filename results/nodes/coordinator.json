@@ -1,0 +1,113 @@
+{
+ "node": "coordinator",
+ "group": [
+  "A",
+  "B",
+  "C"
+ ],
+ "hidden": "password",
+ "victim": "A",
+ "seed": 30,
+ "signature_tests": {
+  "legitimate update": true,
+  "replayed update (same round)": false,
+  "altered update": false,
+  "forged: signed with another member's key": false,
+  "forged: old round number re-labelled": false
+ },
+ "rounds": 10,
+ "updates_received": 30,
+ "updates_accepted": 30,
+ "detection_round6": 0.9979166666666667,
+ "detection_round10": 0.5120833333333333,
+ "false_alarm_round10": 0.012433333333333334,
+ "max_harm_honest": 0.11010823398828506,
+ "max_size_ratio_honest": 1.3815671402717513,
+ "design4": [
+  {
+   "member": "B",
+   "detector": "design 1, shared model after round 10",
+   "detection": 0.0242,
+   "false_alarm": 0.0044
+  },
+  {
+   "member": "B",
+   "detector": "design 4, alone (own model only)",
+   "detection": 0.0,
+   "false_alarm": 0.0064
+  },
+  {
+   "member": "B",
+   "detector": "design 4, shared (last 3 models) + report",
+   "detection": 1.0,
+   "false_alarm": 0.0011
+  },
+  {
+   "member": "C",
+   "detector": "design 1, shared model after round 10",
+   "detection": 1.0,
+   "false_alarm": 0.0204
+  },
+  {
+   "member": "C",
+   "detector": "design 4, alone (own model only)",
+   "detection": 1.0,
+   "false_alarm": 0.0119
+  },
+  {
+   "member": "C",
+   "detector": "design 4, shared (last 3 models) + report",
+   "detection": 1.0,
+   "false_alarm": 0.0155
+  }
+ ],
+ "guard": {
+  "none": "kept",
+  "reverse": "normal traffic",
+  "scale": "size",
+  "flip": "normal traffic"
+ },
+ "aggregation_distance": {
+  "flip": {
+   "Guard + fedavg": 0.0,
+   "clip": 0.473,
+   "clip+multikrum": 0.067,
+   "fedavg": 0.467,
+   "median": 0.493,
+   "multikrum": 0.056
+  },
+  "none": {
+   "Guard + fedavg": 0.404,
+   "clip": 0.401,
+   "clip+multikrum": 0.689,
+   "fedavg": 0.404,
+   "median": 0.511,
+   "multikrum": 0.692
+  },
+  "reverse": {
+   "Guard + fedavg": 0.0,
+   "clip": 0.757,
+   "clip+multikrum": 0.056,
+   "fedavg": 0.761,
+   "median": 0.52,
+   "multikrum": 0.056
+  },
+  "scale": {
+   "Guard + fedavg": 0.0,
+   "clip": 0.401,
+   "clip+multikrum": 0.689,
+   "fedavg": 9.171,
+   "median": 0.636,
+   "multikrum": 0.056
+  }
+ },
+ "spy": {
+  "DP-SGD, eps 3 / 1 flows": "0 of 10",
+  "DP-SGD, eps 3 / 4 flows": "0 of 10",
+  "DP-SGD, eps 3 / 16 flows": "0 of 10",
+  "no noise / 1 flows": "10 of 10",
+  "no noise / 4 flows": "10 of 10",
+  "no noise / 16 flows": "2 of 10"
+ },
+ "sigma_A_final": 1.54296875
+}

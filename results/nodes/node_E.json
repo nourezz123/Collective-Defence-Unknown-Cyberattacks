@@ -1,0 +1,161 @@
+{
+ "node": "E",
+ "network": "unsw",
+ "peers": [
+  "D",
+  "F"
+ ],
+ "trains_on": [
+  "scan",
+  "fuzzers"
+ ],
+ "tested_on": [
+  "dos",
+  "exploits",
+  "fuzzers",
+  "generic",
+  "other",
+  "scan"
+ ],
+ "victim_of": [
+  "fuzzers"
+ ],
+ "bad_in": [
+  "generic"
+ ],
+ "bad_in_exp9": [
+  "dos (run 30)",
+  "dos (run 32)",
+  "exploits (run 30)",
+  "exploits (run 32)",
+  "generic (run 31)"
+ ],
+ "rows": {
+  "train": 116301,
+  "test": 45044,
+  "calib": 30000
+ },
+ "train_by_family": {
+  "benign": 100000,
+  "scan": 8367,
+  "fuzzers": 7406,
+  "other": 528
+ },
+ "benign_hosts": 13,
+ "params": {
+  "two_head": 15700,
+  "layer1": 8746,
+  "layer2": 6954,
+  "own_large": 84618
+ },
+ "train_loss_final": {
+  "classifier_loss": 0.059665775595504164,
+  "autoencoder_loss_on_benign": 0.04005358366250992
+ },
+ "tau1": 0.9844996929168701,
+ "tau2": 0.9885205030441284,
+ "false_alarm": 0.012166666666666666,
+ "detection_alone": {
+  "dos": 0.5376,
+  "exploits": 0.5667,
+  "fuzzers": 0.3614,
+  "generic": 0.6101,
+  "other": 0.7708,
+  "scan": 0.9189
+ },
+ "macro_f1_alone": 0.9001963506604935,
+ "models": [
+  {
+   "model": "large own model",
+   "macro_f1_known": 0.9031,
+   "train_seconds": 95.2521,
+   "false_alarm": 0.0126,
+   "det_dos": 0.5013,
+   "det_exploits": 0.4992,
+   "det_fuzzers": 0.6808,
+   "det_generic": 0.522,
+   "det_other": 0.8182,
+   "det_scan": 0.9639
+  },
+  {
+   "model": "XGBoost",
+   "macro_f1_known": 0.9038,
+   "train_seconds": 28.3269,
+   "false_alarm": 0.0107,
+   "det_dos": 0.3952,
+   "det_exploits": 0.3748,
+   "det_fuzzers": 0.5742,
+   "det_generic": 0.3679,
+   "det_other": 0.7178,
+   "det_scan": 0.965
+  },
+  {
+   "model": "logistic regression",
+   "macro_f1_known": 0.8919,
+   "train_seconds": 8.485,
+   "false_alarm": 0.0133,
+   "det_dos": 0.5242,
+   "det_exploits": 0.4881,
+   "det_fuzzers": 0.6294,
+   "det_generic": 0.6023,
+   "det_other": 0.7898,
+   "det_scan": 0.9536
+  },
+  {
+   "model": "two-head (section 6)",
+   "macro_f1_known": 0.9002,
+   "train_seconds": NaN,
+   "false_alarm": 0.0122,
+   "det_dos": 0.5376,
+   "det_exploits": 0.5667,
+   "det_fuzzers": 0.3614,
+   "det_generic": 0.6101,
+   "det_other": 0.7708,
+   "det_scan": 0.9189
+  },
+  {
+   "model": "Isolation Forest (flow only)",
+   "macro_f1_known": NaN,
+   "train_seconds": 0.4783,
+   "false_alarm": 0.0128,
+   "det_dos": 0.0927,
+   "det_exploits": 0.0204,
+   "det_fuzzers": 0.2044,
+   "det_generic": 0.2785,
+   "det_other": 0.2159,
+   "det_scan": 0.2868
+  }
+ ],
+ "design4_alone": {
+  "threshold_on_evidence": 8.361177837815392,
+  "false_alarm": 0.0161,
+  "det_dos": 0.760752688172043,
+  "det_exploits": 0.739423076923077,
+  "det_fuzzers": 0.5474,
+  "det_generic": 0.7849740932642487,
+  "det_other": 0.8484848484848485,
+  "det_scan": 0.9525
+ },
+ "update_norm": 9.253296852111816,
+ "message_bytes": 62805,
+ "local_pass_seconds": 1.4447417259216309,
+ "sigma_first": 0.745849609375,
+ "sigma_final": 1.56005859375,
+ "dp_update_norm": 12.311809539794922,
+ "signature_checks": {
+  "genuine update, round 0": true,
+  "one number changed by 0.0001": false,
+  "same message sent again (replay)": false,
+  "signed with another member's key": false
+ },
+ "exp9": {
+  "alone": 0.5147,
+  "alone, same detector": 0.6991,
+  "shared": 0.9196,
+  "shared, no report": 0.8772,
+  "shared, tests on": 0.9196
+ },
+ "exp1_first_f1": 0.8882984970470847,
+ "exp8_own_f1": 0.9043793115959687,
+ "exp8_xgb_f1": 0.9037581637188735
+}
