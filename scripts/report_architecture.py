@@ -419,12 +419,12 @@ NOTEBOOKS = [
 def p_guide():
     rows = [[f"<b>{n}</b>", f"<b>{t}</b>", w] for n, t, w in NOTEBOOKS]
     body = table(["Notebook", "Title", "What it shows"], rows, [10, 26, 64], 8.6)
-    body += soft("Every number in results/ is computed by a code cell in a notebook: notebooks 02 to 05 start with the exact code of every result shard, and notebook 21 maps every file to the cell that writes it. "
-                 "Notebooks 01 to 05 run the experiments and collect their saved results; 06 draws every result. Notebooks 07 to 20 describe and demonstrate: they train models live on the nodes' own data, but no target is "
+    body += soft("Every number in results/ is computed by a code cell in a notebook: notebooks 02 to 05 start with the exact code of every result shard, and notebook 21 maps every file and figure to the cell that writes it. "
+                 "Notebooks 01 to 05 run the experiments and collect their saved results; 06 draws every result. Notebooks 07 to 20 and 22 describe and demonstrate: they train models live on the nodes' own data, but no target is "
                  "judged on them and no saved result changes. Their outputs are saved inside each notebook, and their summaries in <code style='display:inline;font-size:8.4pt'>results/nodes/</code> and "
-                 "<code style='display:inline;font-size:8.4pt'>results/labs/</code>. Rebuild them with <code style='display:inline;font-size:8.4pt'>python scripts/build_node_notebooks.py --run</code> and "
-                 "<code style='display:inline;font-size:8.4pt'>python scripts/build_extra_notebooks.py --run</code>.", "How they fit together.")
-    return page("12 · CONTINUED", "Guide to the twenty-one notebooks", body, "Each notebook covers one part of the project in full. All of them are in the notebooks folder, already run, with their outputs.")
+                 "<code style='display:inline;font-size:8.4pt'>results/labs/</code>. Rebuild them with <code style='display:inline;font-size:8.4pt'>python scripts/build_node_notebooks.py --run</code>, "
+                 "<code style='display:inline;font-size:8.4pt'>python scripts/build_extra_notebooks.py --run</code> and <code style='display:inline;font-size:8.4pt'>python scripts/build_fl_notebook.py --run</code>.", "How they fit together.")
+    return page("12 · CONTINUED", "Guide to the twenty-two notebooks", body, "Each notebook covers one part of the project in full. All of them are in the notebooks folder, already run, with their outputs.")
 
 
 LABS = C.RES / "labs"

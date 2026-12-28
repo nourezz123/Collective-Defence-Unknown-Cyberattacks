@@ -475,12 +475,14 @@ pre{font:8.6pt/1.55 var(--mono);background:var(--soft);border:.8px solid var(--l
   <p><b>Next steps.</b> The most useful one is to repeat the test on traffic from real, separate organisations. After that: better detection of fuzzers with every defence on, a spy that attacks a full round of training, a member that turns bad later, and a way to group similar networks before they share.</p>
   </section>
   <section><div class="num">12</div><h2>Reproducing the results</h2>
-  <p>The project folder contains the code, twenty-one notebooks (01 to 06 for the experiments, 07 for the architecture, 08 to 14 for the seven nodes, 15 to 20 for hands-on labs, 21 as the register of every result file), all saved results, the demo and a log of every design decision (<span style="font-family:var(--mono);font-size:9pt">DECISIONS.md</span>). The numbers and charts in the results sections are filled in from the saved result files by a script. Everything ran on a laptop without a graphics card.</p>
+  <p>The project folder contains the code, twenty-two notebooks (01 to 06 for the experiments, 07 for the architecture, 08 to 14 for the seven nodes, 15 to 20 for hands-on labs, 21 as the register of every result file and figure, 22 for federated learning model by model), all saved results, the demo and a log of every design decision (<span style="font-family:var(--mono);font-size:9pt">DECISIONS.md</span>). The numbers and charts in the results sections are filled in from the saved result files by a script. Everything ran on a laptop without a graphics card.</p>
   <pre>pip install -r requirements.txt
 python scripts/run_full.py prepare            # six organisations from the raw data
 python scripts/run_full.py run --workers 3    # the experiments, resumable
 python scripts/spy_attack.py password 0       # direct spy: each family and run, then "merge"
 python scripts/build_node_notebooks.py --run  # architecture and node notebooks 07-14
+python scripts/build_extra_notebooks.py --run # hands-on notebooks 15-20
+python scripts/build_fl_notebook.py --run     # federated learning, model by model (22)
 python scripts/build_report.py                # this report</pre>
   </section>
 </div>
