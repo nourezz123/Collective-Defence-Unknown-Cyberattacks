@@ -192,3 +192,7 @@
     Notebook 06 now draws both from their result tables (section 4 and section 6c; 6c covers all three families of experiment 6). Notebook 21 registered every
     data file but no figure and not `nodes/fl_models.json` of notebook 22, so a rerun would have failed its own check; it now registers all of them and fails
     when a figure is missing, has no producing notebook or shows no data. No result changed. The report now says twenty-two notebooks everywhere.
+
+45. **The research paper is released as a PDF** (28 December 2026). `Collective_Defence_Paper.pdf` is the IEEE-format paper written from this project: research gap,
+    contributions C1-C6, the nine experiments, 58 references. Its numbers come from the same files in `results/` as the report, so the two agree. Only the PDF is
+    in the repository; its LaTeX source is kept by the authors. No result changed.

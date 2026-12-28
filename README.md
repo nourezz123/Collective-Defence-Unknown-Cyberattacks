@@ -6,6 +6,7 @@ what privacy costs, and whether tampering is caught.
 
 Course project for AID 413 Data Security, E-JUST, December 2026.
 **Start with the report: [AID_413_Project_Report.pdf](AID_413_Project_Report.pdf).**
+The research paper written from the project, in IEEE format (26 pages, 58 references): [Collective_Defence_Paper.pdf](Collective_Defence_Paper.pdf).
 
 ![Demo, Share step: a hidden password-guessing attack replayed at the six organisations](proposal/demo_share.png)
 
@@ -116,7 +117,9 @@ Every number in `results/` is computed by a code cell in a notebook: notebooks 0
 | `scripts/` | Job runner, spy attack, and the builders of the notebooks, demo and report (`report_architecture.py` writes the architecture and node pages) |
 | `results/nodes/`, `results/labs/` | Summaries of notebooks 08-14 and 22, and of 15-19, read by the report and registered in notebook 21 |
 | `results/` | Saved tables, figures, and one file per finished job in `shards/` |
-| `report/`, `proposal/` | Sources of the two PDF files |
+| `AID_413_Project_Report.pdf`, `AID_413_Project_Proposal_Revised_v3.pdf` | The report and the proposal |
+| `Collective_Defence_Paper.pdf` | The research paper (IEEE format). Only the PDF is released; its LaTeX source is not in the repository |
+| `report/`, `proposal/` | Sources of the report and proposal PDFs |
 | `demo/`, `app/` | The demo page and its Streamlit wrapper |
 | `tests/` | End-to-end check on fake data |
 
