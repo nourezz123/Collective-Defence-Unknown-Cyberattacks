@@ -104,7 +104,7 @@ Every number in `results/` is computed by a code cell in a notebook: notebooks 0
 | `18_security_lab` | Signature cost and bit flips, a malicious member against every aggregation rule and the Guard, the spy at every privacy level |
 | `19_risk_score_and_explanations` | The 0-100 risk score, choosing w, verdicts, per-feature reconstruction error, SHAP |
 | `20_concepts_and_glossary` | Every concept of the project with its formula, its place in the code and a small runnable example |
-| `21_every_result_file` | Register: every file in `results/` with the notebook cell that computes it, and its numbers |
+| `21_every_result_file` | Register: every file and figure in `results/` with the notebook cell that computes it, its numbers, and a check that no figure is missing or empty |
 | `22_federated_learning_every_model` | Federated learning model by model: every model by name and whether it is federated, the update tensor by tensor, one live round of network 1 member by member, FedAvg checked by hand, every federated setting of experiments 1-9, what each node keeps to itself |
 
 ## Layout

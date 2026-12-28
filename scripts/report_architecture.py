@@ -411,7 +411,7 @@ NOTEBOOKS = [
     ("18", "Security lab", "signature cost and bit flips, a malicious member against every rule and the Guard, the spy at every ε"),
     ("19", "Risk score and explanations", "choosing w, scores and verdicts, per-feature reconstruction error, SHAP"),
     ("20", "Concepts and glossary", "every concept with its formula, its place in the code and a small runnable example"),
-    ("21", "Every result file", "the register: every file in results/ with the notebook cell that computes it, and its numbers"),
+    ("21", "Every result file", "the register: every file and figure in results/ with the notebook cell that computes it, its numbers, and a check that no figure is missing or empty"),
     ("22", "Federated learning, every model", "every model by name and whether it is federated, the update tensor by tensor, one live round member by member, every federated setting, what stays home"),
 ]
 
