@@ -112,9 +112,9 @@ Every number in `results/` is computed by a code cell in a notebook: notebooks 0
 | Path | Contents |
 |---|---|
 | `config.py` | All settings: organisations, hidden families, sizes, rounds |
-| `src/` | The logic. `models.py` detector and thresholds, `features.py` host behaviour, `federated.py` signed training, `experiments.py` experiments 1 to 7, `improve.py` the fixes of experiment 8, `evidence.py` the final system of experiment 9, `privacy.py` and `attacks.py` the attacks, `report.py` the verdicts, `diagrams.py` the architecture drawings |
+| `src/` | The logic. `models.py` detector and thresholds, `features.py` host behaviour, `federated.py` signed training, `experiments.py` experiments 1 to 7, `improve.py` the fixes of experiment 8, `evidence.py` the final system of experiment 9, `privacy.py` and `attacks.py` the attacks, `report.py` the verdicts, `diagrams.py` the architecture drawings, `data.py`, `partitions.py` and `pipeline.py` the data audit and the six organisations, `risk.py` the risk score |
 | `scripts/` | Job runner, spy attack, and the builders of the notebooks, demo and report (`report_architecture.py` writes the architecture and node pages) |
-| `results/nodes/`, `results/labs/` | Summaries of notebooks 08-14 and 15-19, read by the report |
+| `results/nodes/`, `results/labs/` | Summaries of notebooks 08-14 and 22, and of 15-19, read by the report and registered in notebook 21 |
 | `results/` | Saved tables, figures, and one file per finished job in `shards/` |
 | `report/`, `proposal/` | Sources of the two PDF files |
 | `demo/`, `app/` | The demo page and its Streamlit wrapper |

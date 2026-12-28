@@ -186,3 +186,9 @@
     robust aggregation, behind the update tests), plus the average of the last three released models. The other seven never leave a node. It also shows the update tensor by tensor
     with its byte positions in the message, one live round of network 1 member by member with FedAvg checked by hand, every federated setting of experiments 1-9, and what each node
     keeps to itself. Like items 40 and 41 it describes and demonstrates; no saved result changes. Its summary (`results/nodes/fl_models.json`) fills seven new pages of report section 04 and names the model in the round steps.
+
+44. **Every figure has a producing cell, and notebook 21 checks it** (28 December 2026). An audit of every file in `results/` found two figures that no cell
+    drew any more: `exp4_cross_network.png` (left over from an early version, it came out empty) and `exp6_update_poisoning.png` (correct, but password only).
+    Notebook 06 now draws both from their result tables (section 4 and section 6c; 6c covers all three families of experiment 6). Notebook 21 registered every
+    data file but no figure and not `nodes/fl_models.json` of notebook 22, so a rerun would have failed its own check; it now registers all of them and fails
+    when a figure is missing, has no producing notebook or shows no data. No result changed. The report now says twenty-two notebooks everywhere.
